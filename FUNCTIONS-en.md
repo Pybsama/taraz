@@ -1,33 +1,33 @@
 # Taraz Function Reference (English)
 
-Taraz is a MATLAB successor for industrial engineering. This reference is generated from the built-in help registry (Taraz 2.0.0-alpha.1); it lists 2616 functions. Signatures and examples are shown exactly as the interpreter accepts them, and the original Persian description of each function is kept in a labelled block.
+Taraz is a MATLAB successor for industrial engineering. This reference is generated from the built-in help registry (Taraz 2.0.0-alpha.1); it lists 2691 functions. Signatures and examples are shown exactly as the interpreter accepts them, and the original Persian description of each function is kept in a labelled block.
 
 ## Contents
 
-- **Matrices and numbers** (183): `zeros`, `ones`, `eye`, `size`, `length`, `isempty`, `sum`, `mean`, `prod`, `cumsum`, `cumprod`, `cummin`, `cummax`, `movmean`, `movsum`, `movprod`, `movmedian`, `movmin`, `movmax`, `movstd`, `movvar`, `movmad`, `isoutlier`, `filloutliers`, `rmoutliers`, `smoothdata`, `rescale`, `standardizeMissing`, `min`, `max`, `bounds`, `accumarray`, `blkdiag`, `kron`, `sqrt`, `abs`, `round`, `floor`, `ceil`, `mod`, `inv`, `det`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `atan2`, `sinh`, `cosh`, `tanh`, `exp`, `log`, `log2`, `log10`, `hypot`, `sign`, `complex`, `angle`, `unwrap`, `cplxpair`, `rem`, `fix`, `eps`, `realmax`, `realmin`, `flintmax`, `intmax`, `isequal`, `isequaln`, `flip`, `fliplr`, `flipud`, `rot90`, `tril`, `triu`, `linspace`, `logspace`, `isnan`, `isinf`, `isfinite`, `gcd`, `lcm`, `dot`, `cross`, `pow2`, `bitand`, `bitor`, `bitxor`, `bitcmp`, `bitget`, `bitset`, `bitshift`, `dec2bin`, `bin2dec`, `dec2hex`, `hex2dec`, `dec2base`, `base2dec`, `sind`, `cosd`, `tand`, `secd`, `cscd`, `cotd`, `asind`, `acosd`, `atand`, `atan2d`, `asecd`, `acscd`, `acotd`, `sec`, `csc`, `cot`, `asec`, `acsc`, `acot`, `coth`, `sech`, `csch`, `asinh`, `acosh`, `atanh`, `acoth`, `asech`, `acsch`, `expm1`, `log1p`, `nthroot`, `realpow`, `reallog`, `realsqrt`, `deg2rad`, `rad2deg`, `cart2pol`, `pol2cart`, `cart2sph`, `sph2cart`, `factorial`, `nchoosek`, `perms`, `primes`, `isprime`, `factor`, `gamma`, `gammaln`, `beta`, `betaln`, `erf`, `erfc`, `erfinv`, `erfcinv`, `psi`, `besselj`, `bessely`, `besseli`, `besselk`, `besselh`, `airy`, `legendre`, `betainc`, `gammainc`, `erfcx`, `ellipke`, `ellipj`, `ellipkinc`, `ellipeinc`, `expint`, `sinint`, `cosint`, `fresnelc`, `fresnels`, `dawson`, `erfi`, `betaincinv`, `gammaincinv`, `gallery`, `hadamard`, `pascal`, `magic`, `unitconv`
+- **Matrices and numbers** (183): `zeros`, `ones`, `eye`, `size`, `length`, `isempty`, `sum`, `mean`, `prod`, `cumsum`, `cumprod`, `cummin`, `cummax`, `movmean`, `movsum`, `movprod`, `movmedian`, `movmin`, `movmax`, `movstd`, `movvar`, `movmad`, `isoutlier`, `filloutliers`, `rmoutliers`, `smoothdata`, `rescale`, `min`, `max`, `bounds`, `accumarray`, `blkdiag`, `kron`, `sqrt`, `abs`, `round`, `floor`, `ceil`, `mod`, `inv`, `det`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `atan2`, `sinh`, `cosh`, `tanh`, `exp`, `log`, `log2`, `log10`, `hypot`, `sign`, `complex`, `angle`, `unwrap`, `cplxpair`, `rem`, `fix`, `eps`, `realmax`, `realmin`, `flintmax`, `intmax`, `isequal`, `isequaln`, `flip`, `fliplr`, `flipud`, `rot90`, `tril`, `triu`, `linspace`, `logspace`, `isnan`, `isinf`, `isfinite`, `gcd`, `lcm`, `dot`, `cross`, `pow2`, `bitand`, `bitor`, `bitxor`, `bitcmp`, `bitget`, `bitset`, `bitshift`, `dec2bin`, `bin2dec`, `dec2hex`, `hex2dec`, `dec2base`, `base2dec`, `sind`, `cosd`, `tand`, `secd`, `cscd`, `cotd`, `asind`, `acosd`, `atand`, `atan2d`, `asecd`, `acscd`, `acotd`, `sec`, `csc`, `cot`, `asec`, `acsc`, `acot`, `coth`, `sech`, `csch`, `asinh`, `acosh`, `atanh`, `acoth`, `asech`, `acsch`, `expm1`, `log1p`, `nthroot`, `realpow`, `reallog`, `realsqrt`, `deg2rad`, `rad2deg`, `cart2pol`, `pol2cart`, `cart2sph`, `sph2cart`, `factorial`, `nchoosek`, `perms`, `primes`, `isprime`, `factor`, `gamma`, `gammaln`, `beta`, `betaln`, `erf`, `erfc`, `erfinv`, `erfcinv`, `psi`, `besselj`, `bessely`, `besseli`, `besselk`, `besselh`, `airy`, `legendre`, `betainc`, `gammainc`, `erfcx`, `ellipke`, `ellipj`, `ellipkinc`, `ellipeinc`, `expint`, `sinint`, `cosint`, `fresnelc`, `fresnels`, `dawson`, `erfi`, `betaincinv`, `gammaincinv`, `gallery`, `hadamard`, `pascal`, `magic`, `unitconv`, `movfun`
 - **Multidimensional arrays** (23): `reshape`, `permute`, `ipermute`, `squeeze`, `cat`, `horzcat`, `vertcat`, `repmat`, `repelem`, `circshift`, `shiftdim`, `flipdim`, `sub2ind`, `ind2sub`, `mat2cell`, `pagefun`, `ndims`, `numel`, `isscalar`, `isvector`, `ismatrix`, `isrow`, `iscolumn`
-- **Strings and printing** (50): `disp`, `sprintf`, `fprintf`, `strcat`, `num2str`, `str2double`, `strcmp`, `strcmpi`, `lower`, `upper`, `strtrim`, `ischar`, `string`, `strings`, `isstring`, `strlength`, `contains`, `startsWith`, `endsWith`, `count`, `erase`, `replace`, `split`, `join`, `strip`, `ismissing`, `missing`, `char`, `cellstr`, `regexp`, `regexpi`, `regexprep`, `regexptranslate`, `strfind`, `strrep`, `strncmp`, `strncmpi`, `strtok`, `deblank`, `blanks`, `int2str`, `mat2str`, `str2num`, `hex2num`, `num2hex`, `sscanf`, `strsplit`, `strjoin`, `iscellstr`, `stringarray`
+- **Strings and printing** (49): `disp`, `sprintf`, `fprintf`, `strcat`, `num2str`, `str2double`, `strcmp`, `strcmpi`, `lower`, `upper`, `strtrim`, `ischar`, `string`, `strings`, `isstring`, `strlength`, `contains`, `startsWith`, `endsWith`, `count`, `erase`, `replace`, `split`, `strip`, `missing`, `char`, `cellstr`, `regexp`, `regexpi`, `regexprep`, `regexptranslate`, `strfind`, `strrep`, `strncmp`, `strncmpi`, `strtok`, `deblank`, `blanks`, `int2str`, `mat2str`, `str2num`, `hex2num`, `num2hex`, `sscanf`, `strsplit`, `strjoin`, `iscellstr`, `stringarray`, `join`
 - **Categorical arrays** (14): `categorical`, `categories`, `iscategorical`, `isordinal`, `isundefined`, `addcats`, `removecats`, `renamecats`, `reordercats`, `mergecats`, `setcats`, `countcats`, `double`, `categorical2`
 - **gpuArray and CPU transfer** (6): `gpuArray`, `existsOnGPU`, `classUnderlying`, `gpuDevice`, `gpuDeviceCount`, `wait`
 - **Tall arrays and datastores** (11): `tall`, `istall`, `gather`, `preview`, `datastore`, `tabularTextDatastore`, `spreadsheetDatastore`, `readall`, `read`, `hasdata`, `reset`
-- **Tables** (21): `table`, `istable`, `timetable`, `istimetable`, `retime`, `height`, `width`, `summary`, `head`, `tail`, `readtable`, `writetable`, `addvars`, `removevars`, `renamevars`, `table2array`, `array2table`, `struct2table`, `table2struct`, `tablejoin`, `pivot_table`
-- **Dates and time** (30): `datetime`, `duration`, `isdatetime`, `isduration`, `NaT`, `years`, `days`, `hours`, `minutes`, `seconds`, `milliseconds`, `year`, `month`, `day`, `hour`, `minute`, `second`, `weekday`, `isbusday`, `busday`, `busdate`, `cronnext`, `busdaycount`, `eomdate`, `yearfrac`, `timetable2`, `synchronize`, `datetime2`, `duration2`, `calconvert`
-- **Logical operations** (11): `logical`, `islogical`, `any`, `all`, `and`, `or`, `xor`, `not`, `nnz`, `true`, `false`
-- **Sets** (7): `unique`, `union`, `intersect`, `setdiff`, `setxor`, `uniquetol`, `ismembertol`
-- **Sorting and searching** (9): `sort`, `sortrows`, `find`, `ismember`, `issorted`, `issortedrows`, `mink`, `maxk`, `topkrows`
-- **Linear algebra** (102): `eig`, `eigs`, `svd`, `svds`, `sparse`, `issparse`, `full`, `nzmax`, `nonzeros`, `speye`, `sprand`, `sprandn`, `spdiags`, `pcg`, `gmres`, `bicgstab`, `minres`, `symmlq`, `bicg`, `cgs`, `qmr`, `tfqmr`, `amd`, `symamd`, `colamd`, `colperm`, `dmperm`, `sprank`, `etree`, `spconvert`, `spones`, `spalloc`, `spfun`, `sprandsym`, `qr`, `lu`, `chol`, `norm`, `rank`, `pinv`, `cond`, `diag`, `trace`, `expm`, `logm`, `sqrtm`, `funm`, `linsolve`, `lsqminnorm`, `mldivide`, `mrdivide`, `hilb`, `invhilb`, `rosser`, `wilkinson`, `peaks`, `hist`, `histc`, `rat`, `rats`, `wrapToPi`, `wrapTo2Pi`, `wrapTo180`, `wrapTo360`, `pagemldivide`, `pagemrdivide`, `real`, `imag`, `conj`, `isreal`, `spsolve`, `ilu`, `schur`, `hess`, `balance`, `rsf2csf`, `orth`, `null`, `rcond`, `qz`, `polyeig`, `ordschur`, `ordeig`, `condeig`, `subspace`, `hankel`, `toeplitz`, `vander`, `compan`, `gsvd`, `lsqr`, `ichol`, `symrcm`, `bandwidth`, `qrupdate`, `cholupdate`, `ldl`, `condest`, `normest`, `cdf2rdf`, `ordqz`, `spaugment`
+- **Tables** (35): `table`, `istable`, `timetable`, `istimetable`, `retime`, `height`, `width`, `summary`, `head`, `tail`, `readtable`, `writetable`, `addvars`, `removevars`, `renamevars`, `table2array`, `array2table`, `struct2table`, `table2struct`, `tablejoin`, `pivot_table`, `stack`, `unstack`, `rowfun`, `varfun`, `groupfilter`, `table2timetable`, `timetable2table`, `movevars`, `convertvars`, `splitvars`, `mergevars`, `vartype`, `timerange`, `withtol`
+- **Dates and time** (43): `datetime`, `duration`, `isdatetime`, `isduration`, `NaT`, `years`, `days`, `hours`, `minutes`, `seconds`, `milliseconds`, `year`, `month`, `day`, `hour`, `minute`, `second`, `weekday`, `isbusday`, `busday`, `busdate`, `cronnext`, `busdaycount`, `eomdate`, `yearfrac`, `timetable2`, `synchronize`, `datetime2`, `duration2`, `calconvert`, `caldays`, `calweeks`, `calmonths`, `calquarters`, `calyears`, `calendarDuration`, `iscalendarduration`, `dateshift`, `between`, `caldiff`, `isbetween`, `eomday`, `etime`
+- **Logical operations** (19): `logical`, `islogical`, `any`, `all`, `and`, `or`, `xor`, `not`, `nnz`, `true`, `false`, `isnumeric`, `isfloat`, `isinteger`, `isfile`, `isfolder`, `isvarname`, `iskeyword`, `namelengthmax`
+- **Sets** (7): `uniquetol`, `ismembertol`, `unique`, `intersect`, `union`, `setdiff`, `setxor`
+- **Sorting and searching** (9): `sort`, `sortrows`, `find`, `issorted`, `issortedrows`, `mink`, `maxk`, `topkrows`, `ismember`
+- **Linear algebra** (108): `eig`, `eigs`, `svd`, `svds`, `sparse`, `issparse`, `full`, `nzmax`, `nonzeros`, `speye`, `sprand`, `sprandn`, `spdiags`, `pcg`, `gmres`, `bicgstab`, `minres`, `symmlq`, `bicg`, `cgs`, `qmr`, `tfqmr`, `amd`, `symamd`, `colamd`, `colperm`, `dmperm`, `sprank`, `etree`, `spconvert`, `spones`, `spalloc`, `spfun`, `sprandsym`, `qr`, `lu`, `chol`, `norm`, `rank`, `pinv`, `cond`, `diag`, `trace`, `expm`, `logm`, `sqrtm`, `funm`, `linsolve`, `lsqminnorm`, `mldivide`, `mrdivide`, `hilb`, `invhilb`, `rosser`, `wilkinson`, `peaks`, `hist`, `histc`, `rat`, `rats`, `wrapToPi`, `wrapTo2Pi`, `wrapTo180`, `wrapTo360`, `pagemldivide`, `pagemrdivide`, `real`, `imag`, `conj`, `isreal`, `spsolve`, `ilu`, `schur`, `hess`, `balance`, `rsf2csf`, `orth`, `null`, `rcond`, `qz`, `polyeig`, `ordschur`, `ordeig`, `condeig`, `subspace`, `hankel`, `toeplitz`, `vander`, `compan`, `gsvd`, `lsqr`, `ichol`, `symrcm`, `bandwidth`, `qrupdate`, `cholupdate`, `ldl`, `condest`, `normest`, `cdf2rdf`, `ordqz`, `spaugment`, `issymmetric`, `ishermitian`, `isbanded`, `isdiag`, `istril`, `istriu`
 - **Interpolation and fitting** (28): `interp1`, `interp2`, `griddata`, `scatteredInterpolant`, `griddedInterpolant`, `meshgrid`, `ndgrid`, `polyfit`, `polyval`, `polyder`, `polyint`, `roots`, `poly`, `deconv`, `residue`, `spline`, `csape`, `pchip`, `ppval`, `mkpp`, `unmkpp`, `fnval`, `fnder`, `chebfun`, `chebfit`, `chebval`, `chebpol`, `csaps`
-- **Numerical calculus** (72): `diff`, `gradient`, `trapz`, `cumtrapz`, `quad`, `integral`, `integral2`, `quad2d`, `dblquad`, `integral3`, `quad3d`, `fzero`, `fsolve`, `fminsearch`, `fminbnd`, `fmincon`, `quadprog`, `lsqlin`, `lsqnonneg`, `nnls`, `kalman`, `kalmansmooth`, `lsqnonlin`, `lsqcurvefit`, `ga`, `gamultiobj`, `simulannealbnd`, `gaoptimset`, `saoptimset`, `optimset`, `ode45`, `ode23`, `ode15s`, `ode23s`, `ode23t`, `ode23tb`, `dde23`, `ddeset`, `pdepe`, `ellipticpde`, `odeset`, `deval`, `bvp4c`, `bvpinit`, `bvpset`, `integral2d`, `gauss2d`, `polyroots`, `polyfromroots`, `polycompanion`, `mcint`, `quadgk`, `odebdf`, `rosenbrock23`, `ode15i`, `bvpcoll`, `ddesd`, `pdepe2`, `ode45ev`, `sde`, `fracode`, `delaydde`, `stiffchem`, `orbit`, `heat2d`, `wave1d`, `burgers`, `fem1d`, `fem2d`, `fdmlaplace`, `spectralmethod`, `boundarylayer`
+- **Numerical calculus** (81): `diff`, `gradient`, `trapz`, `cumtrapz`, `quad`, `integral`, `integral2`, `quad2d`, `dblquad`, `integral3`, `quad3d`, `fzero`, `fsolve`, `fminsearch`, `fminbnd`, `fmincon`, `quadprog`, `lsqlin`, `lsqnonneg`, `nnls`, `kalman`, `kalmansmooth`, `lsqnonlin`, `lsqcurvefit`, `ga`, `gamultiobj`, `simulannealbnd`, `gaoptimset`, `saoptimset`, `optimset`, `ode45`, `ode23`, `ode15s`, `ode23s`, `ode23t`, `ode23tb`, `dde23`, `ddeset`, `pdepe`, `ellipticpde`, `odeset`, `deval`, `bvp4c`, `bvpinit`, `bvpset`, `ode113`, `ode78`, `ode89`, `odeget`, `odextend`, `bvp5c`, `bvpget`, `bvpxtend`, `del2`, `integral2d`, `gauss2d`, `polyroots`, `polyfromroots`, `polycompanion`, `mcint`, `quadgk`, `odebdf`, `rosenbrock23`, `ode15i`, `bvpcoll`, `ddesd`, `pdepe2`, `ode45ev`, `sde`, `fracode`, `delaydde`, `stiffchem`, `orbit`, `heat2d`, `wave1d`, `burgers`, `fem1d`, `fem2d`, `fdmlaplace`, `spectralmethod`, `boundarylayer`
 - **Signals and FFT** (345): `fft`, `ifft`, `fft2`, `ifft2`, `fftn`, `ifftn`, `fftshift`, `ifftshift`, `conv`, `filter`, `nextpow2`, `fir1`, `butter`, `freqz`, `freqspace`, `dftmtx`, `detrend`, `ischange`, `hampel`, `medfilt1`, `sgolay`, `sgolayfilt`, `chirp`, `square`, `sawtooth`, `gauspuls`, `rectpuls`, `tripuls`, `pulstran`, `upsample`, `downsample`, `resample`, `filtfilt`, `filter2`, `dct`, `idct`, `goertzel`, `czt`, `autocorr`, `parcorr`, `crosscorr`, `convn`, `cconv`, `findpeaks`, `islocalmax`, `islocalmin`, `islocalextrema`, `hamming`, `hann`, `blackman`, `bartlett`, `triang`, `rectwin`, `gausswin`, `tukeywin`, `kaiser`, `bohmanwin`, `flattopwin`, `nuttallwin`, `blackmanharris`, `barthannwin`, `window`, `grpdelay`, `phasez`, `impz`, `stepz`, `freqs`, `tf2zp`, `zp2tf`, `tf2ss`, `ss2tf`, `bilinear`, `residuez`, `cheby2`, `zp2sos`, `tf2sos`, `sos2tf`, `sos2zp`, `zp2ss`, `sos2ss`, `ss2sos`, `cheb2ord`, `besself`, `firls`, `firpm`, `firpmord`, `fir2`, `kaiserord`, `chebwin`, `mag2db`, `db2mag`, `pow2db`, `db2pow`, `aryule`, `arburg`, `arcov`, `armcov`, `pburg`, `pcov`, `pmcov`, `rssq`, `rms`, `peak2peak`, `peak2rms`, `bandpower`, `obw`, `powerbw`, `meanfreq`, `medfreq`, `snr`, `thd`, `sinad`, `sfdr`, `toi`, `enbw`, `statelevels`, `midcross`, `risetime`, `falltime`, `slewrate`, `pulsewidth`, `pulseperiod`, `pulsesep`, `dutycycle`, `filtord`, `filternorm`, `isfir`, `isminphase`, `ismaxphase`, `isallpass`, `islinphase`, `firtype`, `finddelay`, `alignsignals`, `dtw`, `edr`, `findsignal`, `ac2poly`, `ac2rc`, `poly2rc`, `rc2poly`, `poly2ac`, `rc2ac`, `rc2lar`, `lar2rc`, `rc2is`, `is2rc`, `poly2lsf`, `lsf2poly`, `cceps`, `icceps`, `rceps`, `dct2`, `idct2`, `dctmtx`, `fwht`, `ifwht`, `pwelch`, `periodogram`, `spectrogram`, `dwt`, `idwt`, `wfilters`, `ss`, `zpk`, `pid`, `feedback`, `series`, `parallel`, `pole`, `zero`, `freqresp`, `evalfr`, `frd`, `getPeakGain`, `allmargin`, `sigma`, `minreal`, `gensig`, `ssdata`, `tfdata`, `zpkdata`, `frdata`, `isct`, `isdt`, `isproper`, `tzero`, `balreal`, `hsvd`, `modred`, `xelim`, `balred`, `stabsep`, `augstate`, `append`, `canon`, `ss2zp`, `d2d`, `modsep`, `freqsep`, `sminreal`, `issiso`, `order`, `lqry`, `lqrd`, `lqi`, `reg`, `lqe`, `ctrbf`, `obsvf`, `lyapchol`, `esort`, `dsort`, `lsiminfo`, `covar`, `hinfnorm`, `l2gain`, `pade`, `getDelayMargin`, `sinc`, `diric`, `gmonopuls`, `buffer`, `uencode`, `udecode`, `compand`, `quantiz`, `ammod`, `amdemod`, `ssbmod`, `ssbdemod`, `fmmod`, `fmdemod`, `pmmod`, `pmdemod`, `pammod`, `pamdemod`, `pskmod`, `pskdemod`, `qammod`, `qamdemod`, `bi2de`, `de2bi`, `genqammod`, `genqamdemod`, `dpskmod`, `dpskdemod`, `awgn`, `biterr`, `symerr`, `convertSNR`, `poly2trellis`, `istrellis`, `convenc`, `vitdec`, `hammgen`, `cyclpoly`, `cyclgen`, `gen2par`, `syndtable`, `gfweight`, `encode`, `decode`, `intrlv`, `deintrlv`, `matintrlv`, `matdeintrlv`, `randintrlv`, `randdeintrlv`, `convintrlv`, `convdeintrlv`, `helintrlv`, `heldeintrlv`, `qfunc`, `qfuncinv`, `berawgn`, `berfading`, `berconfint`, `fskmod`, `fskdemod`, `mskmod`, `mskdemod`, `ofdmmod`, `ofdmdemod`, `apskmod`, `apskdemod`, `int2bit`, `bit2int`, `rsgenpoly`, `rsenc`, `rsdec`, `bchgenpoly`, `bchenc`, `bchdec`, `bchnumerr`, `primpoly`, `huffmandict`, `huffmanenco`, `huffmandeco`, `arithenco`, `arithdeco`, `lloyds`, `dpcmenco`, `dpcmdeco`, `dpcmopt`, `distspec`, `iscatastrophic`, `bercoding`, `oct2dec`, `gfadd`, `gfsub`, `gfconv`, `gfdeconv`, `gfmul`, `gfdiv`, `gftuple`, `gftrunc`, `gfpretty`, `gfprimdf`, `gfminpol`, `wavedec`, `waverec`, `butter2`, `cheby1`, `freqz2`, `spectrogram2`, `pwelch2`, `xcorr`, `conv2`, `buttord`, `sosfilt`, `ellip`, `ellipord`, `cheb1ord`, `invfreqz`, `cpsd`, `mscohere`, `pyulear`, `lpc`, `levinson`, `xcov`, `hilbert`, `envelope`, `upfirdn`, `decimate`
 - **Image processing** (157): `imread`, `imwrite`, `imfilter`, `rgb2gray`, `rgb2hsv`, `hsv2rgb`, `rgb2ycbcr`, `ycbcr2rgb`, `ind2rgb`, `mat2gray`, `im2double`, `im2uint8`, `graythresh`, `imbinarize`, `immse`, `psnr`, `strel`, `getnhood`, `imerode`, `imdilate`, `imopen`, `imclose`, `imtophat`, `imbothat`, `imfill`, `imclearborder`, `bwperim`, `bwareaopen`, `imregionalmax`, `imregionalmin`, `bwdist`, `bweuler`, `bwlabeln`, `bwconvhull`, `bwpropfilt`, `bwselect`, `labelmatrix`, `imreconstruct`, `imhmax`, `imhmin`, `imextendedmax`, `imextendedmin`, `imadd`, `imsubtract`, `immultiply`, `imdivide`, `imabsdiff`, `imlincomb`, `imcomplement`, `im2bw`, `stretchlim`, `bwareafilt`, `imcrop`, `imtranslate`, `imnoise`, `wiener2`, `entropy`, `stdfilt`, `rangefilt`, `imboxfilt`, `im2gray`, `gray2ind`, `ind2gray`, `label2rgb`, `rgb2lab`, `lab2rgb`, `rgb2xyz`, `xyz2rgb`, `rgb2ntsc`, `ntsc2rgb`, `rgb2ind`, `whitepoint`, `im2uint16`, `im2int16`, `im2single`, `im2logical`, `multithresh`, `imquantize`, `padarray`, `im2col`, `col2im`, `blockproc`, `nlfilter`, `colfilt`, `bestblk`, `watershed`, `imimposemin`, `bwboundaries`, `bwarea`, `bwskel`, `bwdistgeodesic`, `bwlookup`, `makelut`, `applylut`, `conndef`, `offsetstrel`, `bwfill`, `affine2d`, `projective2d`, `imref2d`, `imwarp`, `fitgeotrans`, `transformPointsForward`, `transformPointsInverse`, `invert`, `outputLimits`, `intrinsicToWorld`, `worldToIntrinsic`, `maketform`, `tformfwd`, `tforminv`, `imtransform`, `imgradientxy`, `entropyfilt`, `ordfilt2`, `modefilt`, `integralImage`, `integralBoxFilter`, `imguidedfilter`, `imbilatfilt`, `imdiffusefilt`, `imhistmatch`, `adaptthresh`, `deconvlucy`, `deconvwnr`, `deconvreg`, `edgetaper`, `psf2otf`, `otf2psf`, `hough`, `houghpeaks`, `houghlines`, `imfindcircles`, `corner`, `detectHarrisFeatures`, `detectMinEigenFeatures`, `detectFASTFeatures`, `extractFeatures`, `matchFeatures`, `imresize`, `imrotate`, `fspecial`, `imgradient`, `otsuthresh`, `bicubicresize`, `lanczosresize`, `imgaussfilt`, `medfilt2`, `imsharpen`, `edge`, `bwlabel`, `bwconncomp`, `regionprops`, `histeq`, `imadjust`, `adapthisteq`, `imhist`
-- **Statistics and probability** (293): `rng`, `rand`, `randn`, `randi`, `randperm`, `normpdf`, `normcdf`, `norminv`, `normrnd`, `poisspdf`, `poisscdf`, `poissinv`, `poissrnd`, `exppdf`, `expcdf`, `expinv`, `exprnd`, `unifpdf`, `unifcdf`, `unifinv`, `unifrnd`, `tpdf`, `tcdf`, `tinv`, `chi2pdf`, `chi2cdf`, `chi2inv`, `ttest`, `ttest2`, `chi2gof`, `crosstab`, `fpdf`, `fcdf`, `finv`, `regress`, `ridge`, `lasso`, `factoran`, `rotatefactors`, `fitlme`, `multcompare`, `kmfit`, `coxphfit`, `fitlm`, `glmfit`, `fitglm`, `glmval`, `kmeans`, `pdist`, `pdist2`, `squareform`, `linkage`, `cluster`, `dendrogram`, `cophenet`, `pca`, `pcacov`, `pcares`, `classify`, `knnsearch`, `fitcknn`, `fitctree`, `mvnrnd`, `mvnpdf`, `mvncdf`, `copularnd`, `copulapdf`, `copulacdf`, `copulafit`, `copulastat`, `hotellingt2`, `t2chart`, `mewma`, `predict`, `anova1`, `anova2`, `anovan`, `fullfact`, `ff2n`, `ccdesign`, `bbdesign`, `rsmfit`, `rsmpredict`, `steepest`, `montecarlo`, `bootstrp`, `lhsdesign`, `std`, `var`, `median`, `mode`, `prctile`, `quantile`, `iqr`, `skewness`, `kurtosis`, `range`, `mad`, `geomean`, `harmmean`, `trimmean`, `zscore`, `moment`, `cov`, `corrcoef`, `corr`, `binopdf`, `binocdf`, `binoinv`, `binornd`, `geopdf`, `geocdf`, `geoinv`, `geornd`, `hygepdf`, `hygecdf`, `hygeinv`, `hygernd`, `betapdf`, `betacdf`, `betainv`, `betarnd`, `gampdf`, `gamcdf`, `gaminv`, `gamrnd`, `lognpdf`, `logncdf`, `logninv`, `lognrnd`, `wblpdf`, `wblcdf`, `wblinv`, `wblrnd`, `signrank`, `ranksum`, `kruskalwallis`, `fitdist`, `normfit`, `expfit`, `poissfit`, `unifit`, `gamfit`, `betafit`, `lognfit`, `binofit`, `mle`, `raylpdf`, `raylcdf`, `raylinv`, `raylrnd`, `raylfit`, `evpdf`, `evcdf`, `evinv`, `evrnd`, `evfit`, `gevpdf`, `gevcdf`, `gevinv`, `gevrnd`, `gppdf`, `gpcdf`, `gpinv`, `gprnd`, `gpfit`, `nctpdf`, `nctcdf`, `nctinv`, `nctrnd`, `ncfpdf`, `ncfcdf`, `ncfinv`, `ncfrnd`, `ncx2pdf`, `ncx2cdf`, `ncx2inv`, `ncx2rnd`, `nbinpdf`, `nbincdf`, `nbininv`, `nbinrnd`, `unidpdf`, `unidcdf`, `unidinv`, `unidrnd`, `mnpdf`, `mnrnd`, `frnd`, `vartest`, `vartest2`, `vartestn`, `signtest`, `runstest`, `lillietest`, `friedman`, `fishertest`, `ztest`, `lbqtest`, `tabulate`, `grp2idx`, `dummyvar`, `grpstats`, `ecdf`, `bootci`, `jackknife`, `mahal`, `manova1`, `kmedoids`, `cmdscale`, `procrustes`, `clusterdata`, `qqplot`, `acf`, `pacf`, `arima`, `dtmc`, `asymptotics`, `simulate`, `isergodic`, `mfpt`, `fracfact`, `fracfactgen`, `stepwisefit`, `stepwiselm`, `canoncorr`, `stepwise`, `robustfit`, `nlinfit`, `nlparci`, `garch`, `garchforecast`, `hmmviterbi`, `hmmdecode`, `hmmtrain`, `tobit`, `discretize`, `groupsummary`, `lscov`, `pca2`, `kmeans2`, `silhouette`, `glmfit2`, `kmcurve`, `logrank`, `kstest`, `kstest2`, `kernelpca`, `dbscan`, `mnrfit`, `kaplanmeier`, `coxph`, `adtest`, `jbtest`, `gevfit`, `gmmfit`, `distancecorr`, `partialcorr`, `kalmanfilter`, `varmodel`, `gjrgarch`, `metropolis`, `crossval`, `lassoglm`, `groupcounts`, `histcounts2`, `pivot`, `gibbs`, `hmc`, `nuts`, `slice`, `bayeslinreg`, `bayeslogreg`, `gpReg`, `dirichletprocess`, `vb`, `abc`, `smc`, `particlefilter2`, `kalmansmoother`, `bayesfactor`, `postpred`, `groupsummary2`, `fillmissing`, `rmmissing`, `normalize`, `discretize2`, `x2fx`, `candgen`, `cordexch`, `rowexch`, `candexch`, `dcovary`
+- **Statistics and probability** (301): `rng`, `rand`, `randn`, `randi`, `randperm`, `normpdf`, `normcdf`, `norminv`, `normrnd`, `poisspdf`, `poisscdf`, `poissinv`, `poissrnd`, `exppdf`, `expcdf`, `expinv`, `exprnd`, `unifpdf`, `unifcdf`, `unifinv`, `unifrnd`, `tpdf`, `tcdf`, `tinv`, `chi2pdf`, `chi2cdf`, `chi2inv`, `ttest`, `ttest2`, `chi2gof`, `crosstab`, `fpdf`, `fcdf`, `finv`, `regress`, `ridge`, `lasso`, `factoran`, `rotatefactors`, `fitlme`, `multcompare`, `kmfit`, `coxphfit`, `fitlm`, `glmfit`, `fitglm`, `glmval`, `kmeans`, `pdist`, `pdist2`, `squareform`, `linkage`, `cluster`, `dendrogram`, `cophenet`, `pca`, `pcacov`, `pcares`, `classify`, `knnsearch`, `fitcknn`, `fitctree`, `mvnrnd`, `mvnpdf`, `mvncdf`, `copularnd`, `copulapdf`, `copulacdf`, `copulafit`, `copulastat`, `hotellingt2`, `t2chart`, `mewma`, `predict`, `anova1`, `anova2`, `anovan`, `fullfact`, `ff2n`, `ccdesign`, `bbdesign`, `rsmfit`, `rsmpredict`, `steepest`, `montecarlo`, `bootstrp`, `lhsdesign`, `std`, `var`, `median`, `mode`, `prctile`, `quantile`, `iqr`, `skewness`, `kurtosis`, `range`, `mad`, `geomean`, `harmmean`, `trimmean`, `zscore`, `moment`, `cov`, `corrcoef`, `corr`, `binopdf`, `binocdf`, `binoinv`, `binornd`, `geopdf`, `geocdf`, `geoinv`, `geornd`, `hygepdf`, `hygecdf`, `hygeinv`, `hygernd`, `betapdf`, `betacdf`, `betainv`, `betarnd`, `gampdf`, `gamcdf`, `gaminv`, `gamrnd`, `lognpdf`, `logncdf`, `logninv`, `lognrnd`, `wblpdf`, `wblcdf`, `wblinv`, `wblrnd`, `signrank`, `ranksum`, `kruskalwallis`, `fitdist`, `normfit`, `expfit`, `poissfit`, `unifit`, `gamfit`, `betafit`, `lognfit`, `binofit`, `mle`, `raylpdf`, `raylcdf`, `raylinv`, `raylrnd`, `raylfit`, `evpdf`, `evcdf`, `evinv`, `evrnd`, `evfit`, `gevpdf`, `gevcdf`, `gevinv`, `gevrnd`, `gppdf`, `gpcdf`, `gpinv`, `gprnd`, `gpfit`, `nctpdf`, `nctcdf`, `nctinv`, `nctrnd`, `ncfpdf`, `ncfcdf`, `ncfinv`, `ncfrnd`, `ncx2pdf`, `ncx2cdf`, `ncx2inv`, `ncx2rnd`, `nbinpdf`, `nbincdf`, `nbininv`, `nbinrnd`, `unidpdf`, `unidcdf`, `unidinv`, `unidrnd`, `mnpdf`, `mnrnd`, `frnd`, `vartest`, `vartest2`, `vartestn`, `signtest`, `runstest`, `lillietest`, `friedman`, `fishertest`, `ztest`, `lbqtest`, `tabulate`, `grp2idx`, `dummyvar`, `grpstats`, `ecdf`, `bootci`, `jackknife`, `mahal`, `manova1`, `kmedoids`, `cmdscale`, `procrustes`, `clusterdata`, `qqplot`, `acf`, `pacf`, `arima`, `dtmc`, `asymptotics`, `simulate`, `isergodic`, `mfpt`, `fracfact`, `fracfactgen`, `stepwisefit`, `stepwiselm`, `ksdensity`, `randsample`, `datasample`, `canoncorr`, `stepwise`, `robustfit`, `nlinfit`, `nlparci`, `garch`, `garchforecast`, `hmmviterbi`, `hmmdecode`, `hmmtrain`, `tobit`, `lscov`, `pca2`, `kmeans2`, `silhouette`, `glmfit2`, `kmcurve`, `logrank`, `kstest`, `kstest2`, `kernelpca`, `dbscan`, `mnrfit`, `kaplanmeier`, `coxph`, `adtest`, `jbtest`, `gevfit`, `gmmfit`, `distancecorr`, `partialcorr`, `kalmanfilter`, `varmodel`, `gjrgarch`, `metropolis`, `crossval`, `lassoglm`, `groupcounts`, `histcounts2`, `pivot`, `gibbs`, `hmc`, `nuts`, `slice`, `bayeslinreg`, `bayeslogreg`, `gpReg`, `dirichletprocess`, `vb`, `abc`, `smc`, `particlefilter2`, `kalmansmoother`, `bayesfactor`, `postpred`, `groupsummary2`, `fillmissing`, `discretize2`, `x2fx`, `candgen`, `cordexch`, `rowexch`, `candexch`, `dcovary`, `normalize`, `findgroups`, `splitapply`, `grouptransform`, `discretize`, `groupsummary`, `rmmissing`, `ismissing`, `standardizeMissing`
 - **Cell arrays** (6): `cell`, `iscell`, `cellfun`, `cell2mat`, `num2cell`, `cellstr2`
 - **Structures** (13): `struct`, `isstruct`, `fieldnames`, `isfield`, `rmfield`, `orderfields`, `structfun`, `getfield`, `setfield`, `struct2cell`, `cell2struct`, `deal`, `structfun2`
 - **containers.Map and dictionary** (11): `keys`, `values`, `isKey`, `remove`, `dictionary`, `entries`, `numEntries`, `lookup`, `insert`, `configureDictionary`, `isConfigured`
 - **Classes and objects** (43): `isa`, `class`, `isobject`, `properties`, `methods`, `isprop`, `ismethod`, `enumeration`, `addlistener`, `notify`, `copy`, `onCleanup`, `clear`, `clearvars`, `builtin`, `superclasses`, `classInfo`, `methodInfo`, `propertyInfo`, `sameHandle`, `handleId`, `isHandleClass`, `deepCopy`, `objectGraph`, `events`, `listeners`, `listenerCount`, `clearListeners`, `setListenersEnabled`, `enumNames`, `enumValues`, `isenum`, `enumMember`, `enumOrdinal`, `enumFromName`, `enumFromOrdinal`, `enumFromValue`, `enumInfo`, `metaClass`, `metaProperty`, `metaMethod`, `metaEvent`, `classGraph`
 - **Functions** (87): `help`, `nargin`, `nargout`, `arrayfun`, `bsxfun`, `plus`, `minus`, `uminus`, `uplus`, `times`, `rdivide`, `ldivide`, `mtimes`, `mpower`, `power`, `eq`, `ne`, `lt`, `le`, `gt`, `ge`, `transpose`, `ctranspose`, `colon`, `toolboxinfo`, `mustBePositive`, `mustBeNegative`, `mustBeNonpositive`, `mustBeNonnegative`, `mustBeNonzero`, `mustBeInteger`, `mustBeFinite`, `mustBeNonNan`, `mustBeReal`, `mustBeNonempty`, `mustBeNumeric`, `mustBeNumericOrLogical`, `mustBeText`, `mustBeTextScalar`, `mustBeScalarOrEmpty`, `mustBeVector`, `mustBeNonmissing`, `mustBeGreaterThan`, `mustBeLessThan`, `mustBeGreaterThanOrEqual`, `mustBeLessThanOrEqual`, `mustBeInRange`, `mustBeMember`, `mustBeA`, `validateattributes`, `narginchk`, `nargoutchk`, `packageList`, `packageMembers`, `qualifiedName`, `packageOf`, `importList`, `resolveName`, `feval`, `func2str`, `str2func`, `functions`, `composeFunction`, `partialApply`, `flipFunction`, `memoize`, `memoizedCall`, `memoizeInfo`, `clearAllMemoizedCaches`, `closureInfo`, `sharedVariables`, `setSharedVariable`, `isClosure`, `makeCounter`, `counterCall`, `globalVars`, `persistentVars`, `persistentInfo`, `clearPersistent`, `clearGlobals`, `setGlobal`, `getGlobal`, `isGlobal`, `setPersistent`, `getPersistent`, `generateC`, `codegenInfo`
 - **Errors and warnings** (13): `error`, `warning`, `MException`, `rethrow`, `lastwarn`, `lasterror`, `assert`, `getReport`, `addCause`, `throwAsCaller`, `errorInfo`, `exceptionChain`, `tryCatch`
-- **Industrial engineering toolbox** (333): `eoq`, `eoqshort`, `eoqjoint`, `elsp`, `jobshop`, `slinebal`, `multiechelon`, `dynprice`, `bcmp`, `phm`, `phmpolicy`, `facloc`, `agentsim`, `newsvendor`, `rop`, `epq`, `mm1`, `mmc`, `mg1`, `mmck`, `erlangb`, `erlangc`, `jackson`, `linprog`, `cpm`, `pert`, `mrp`, `rccp`, `crp`, `linebal`, `takt`, `johnson`, `jobsched`, `gantt`, `transport`, `assignment`, `intprog`, `intlinprog`, `desqueue`, `dijkstra`, `floyd`, `dynprog`, `knapsack`, `maxflow`, `mst`, `tsp`, `rcpsp`, `pmedian`, `weber`, `priqueue`, `vacqueue`, `agerep`, `grouprep`, `sspolicy`, `periodicrev`, `robustopt`, `prodplan`, `vrp`, `qap`, `flowshop`, `ulinebal`, `gordonnewell`, `relnet`, `fmea`, `fta`, `dea`, `revmgmt`, `overbook`, `dectree`, `emv`, `ahp`, `movavg`, `expsmooth`, `xbarr`, `controlchart`, `wblfit`, `wblrel`, `mtbf`, `avail`, `sysrel`, `pchart`, `npchart`, `cchart`, `uchart`, `capability`, `holt`, `holtwinters`, `trendfc`, `seasidx`, `pareto`, `histogram`, `histcounts`, `mcapability`, `dpmo`, `sigmalevel`, `polyshape`, `polyarea`, `polyperimeter`, `polycentroid`, `polyintersect`, `polyunion`, `polycontains`, `centrality`, `conncomp`, `minspantree`, `toposort`, `aggplan`, `clsp`, `rcpspsched`, `vrptw`, `lpsens`, `prioqueue`, `seasinv`, `hotelling`, `taguchi`, `snratio`, `taguchieffects`, `multiobj`, `deaccr`, `deabcc`, `flowshopneh`, `flowshopcds`, `vrpsavings`, `echelon`, `inspopt`, `agereplace`, `abcclass`, `queuenet2`, `relblock`, `spcrule`, `doe2k`, `rsm`, `sixsigma`, `forecastsel`, `simopt`, `riskvar`, `knap01`, `setcover`, `graphcolor`, `maxflow2`, `shortestpath`, `mstkruskal`, `hungarian2`, `binpack`, `schedpm`, `projectcrash`, `deasbm`, `flowshopexact`, `vrpcw`, `fairshare`, `preemptqueue`, `delayinspect`, `robustdesign`, `paretofront`, `facilityloc`, `wagnerwhitin`, `assemblyline`, `mvaclosed`, `redundalloc`, `emsrb`, `desim`, `factorysim`, `hospitalsim`, `callcenter`, `trafficsim`, `epidemicsim`, `supplychainsim`, `inventorysim`, `maintsim`, `ports_sim`, `airportsim`, `warehoussim`, `productionsim`, `servicesim`, `simopt2`, `heatexchanger`, `pipeflow`, `pumpcurve`, `reactorcstr`, `distillation`, `jobshop2`, `openshop`, `singlemachine`, `parallelmachine`, `batchsched`, `nowait`, `blockingflow`, `reentrant`, `maintenancewindow`, `workforce`, `nurserostering`, `examtimetabling`, `coursetimetabling`, `sportssched`, `airlinesched`, `mpnewsvendor`, `base_stock`, `rqpolicy`, `perishable`, `spareparts`, `vendor_managed`, `consignment`, `dropship`, `crossdock`, `milk_run`, `hubspoke`, `greenlogistics`, `coldchain`, `returns`, `procurement`, `queueingexact`, `retrial`, `vacationqueue`, `polling`, `tandemqueue`, `lossnetwork`, `fluidqueue`, `heavytailed`, `weibullfit`, `acceleratedlife`, `burnin`, `warranty`, `phm2`, `faulttree`, `markovreliability`, `spccharts`, `cusum2`, `ewma2`, `capability2`, `msastudy`, `doe_full`, `rsm2`, `mixturedesign`, `splitplot`, `robustparam`, `acceptsampling`, `oc_curve`, `sixsigma2`, `fmea2`, `qfd`, `decisiontree`, `ahp2`, `topsis`, `electre`, `promethee`, `vikor`, `gametheory`, `auction`, `bargaining`, `leanflow`, `kanban`, `smed`, `oee`, `timestudy`, `work_sampling`, `linebalance2`, `facilitylayout`, `materialhandling`, `ergonomics`, `posture`, `noiseexposure`, `lighting`, `safetyrisk`, `humanerror`, `demandforecast`, `aggregateplan`, `mrp2`, `crp2`, `aps`, `bom2`, `routings`, `costaccounting`, `jobcost`, `activitycost`, `valueengineering`, `lwrflow`, `webstersignal`, `logitroute`, `tripgravity`, `transitfreq`, `vrpgensavings`, `tsp3opt`, `tdshortest`, `parkingqueue`, `congestionprice`, `alonsoland`, `accessibility`, `freightmode`, `runwaycap`, `berthcap`, `minimaxregret`, `shapleyvalue`, `stablematching`, `voting`, `envyfree`, `adjustedwinner`, `knapsackmd`, `multiknapsack`, `binpack2`, `puzzle15`, `taxishare`, `jointcost`, `inequality`, `threadpoolmap`, `processpoolmap`, `asyncfutures`, `cspchannel`, `actormodel`, `lockfreequeue`, `parallelsort`, `parallelreduce`, `workstealing`, `pipelineproc`, `pubsubbroker`, `tokenbucket`, `circuitbreaker`, `retrybackoff`, `rwlockfair`, `lexgen`, `parsercomb`, `prattparse`, `hindleymilner`, `abstractinterp`, `dataflow`, `ssabuild`, `regalloc`, `insnsched`, `markandsweep`, `gengc`, `bytecodevm`, `thompsonregex`, `dfaminimize`, `lrparse`
+- **Industrial engineering toolbox** (336): `eoq`, `eoqshort`, `eoqjoint`, `elsp`, `jobshop`, `slinebal`, `multiechelon`, `dynprice`, `bcmp`, `phm`, `phmpolicy`, `facloc`, `agentsim`, `newsvendor`, `rop`, `epq`, `mm1`, `mmc`, `mg1`, `mmck`, `erlangb`, `erlangc`, `jackson`, `linprog`, `cpm`, `pert`, `mrp`, `rccp`, `crp`, `linebal`, `takt`, `johnson`, `jobsched`, `gantt`, `transport`, `assignment`, `intprog`, `intlinprog`, `desqueue`, `dijkstra`, `floyd`, `dynprog`, `knapsack`, `maxflow`, `mst`, `tsp`, `rcpsp`, `pmedian`, `weber`, `priqueue`, `vacqueue`, `agerep`, `grouprep`, `sspolicy`, `periodicrev`, `robustopt`, `prodplan`, `vrp`, `qap`, `flowshop`, `ulinebal`, `gordonnewell`, `relnet`, `fmea`, `fta`, `dea`, `revmgmt`, `overbook`, `dectree`, `emv`, `ahp`, `movavg`, `expsmooth`, `xbarr`, `controlchart`, `wblfit`, `wblrel`, `mtbf`, `avail`, `sysrel`, `pchart`, `npchart`, `cchart`, `uchart`, `capability`, `holt`, `holtwinters`, `trendfc`, `seasidx`, `pareto`, `histogram`, `histcounts`, `mcapability`, `dpmo`, `sigmalevel`, `polyshape`, `polyarea`, `polyperimeter`, `polycentroid`, `area`, `perimeter`, `centroid`, `polyintersect`, `polyunion`, `polycontains`, `centrality`, `conncomp`, `minspantree`, `toposort`, `aggplan`, `clsp`, `rcpspsched`, `vrptw`, `lpsens`, `prioqueue`, `seasinv`, `hotelling`, `taguchi`, `snratio`, `taguchieffects`, `multiobj`, `deaccr`, `deabcc`, `flowshopneh`, `flowshopcds`, `vrpsavings`, `echelon`, `inspopt`, `agereplace`, `abcclass`, `queuenet2`, `relblock`, `spcrule`, `doe2k`, `rsm`, `sixsigma`, `forecastsel`, `simopt`, `riskvar`, `knap01`, `setcover`, `graphcolor`, `maxflow2`, `shortestpath`, `mstkruskal`, `hungarian2`, `binpack`, `schedpm`, `projectcrash`, `deasbm`, `flowshopexact`, `vrpcw`, `fairshare`, `preemptqueue`, `delayinspect`, `robustdesign`, `paretofront`, `facilityloc`, `wagnerwhitin`, `assemblyline`, `mvaclosed`, `redundalloc`, `emsrb`, `desim`, `factorysim`, `hospitalsim`, `callcenter`, `trafficsim`, `epidemicsim`, `supplychainsim`, `inventorysim`, `maintsim`, `ports_sim`, `airportsim`, `warehoussim`, `productionsim`, `servicesim`, `simopt2`, `heatexchanger`, `pipeflow`, `pumpcurve`, `reactorcstr`, `distillation`, `jobshop2`, `openshop`, `singlemachine`, `parallelmachine`, `batchsched`, `nowait`, `blockingflow`, `reentrant`, `maintenancewindow`, `workforce`, `nurserostering`, `examtimetabling`, `coursetimetabling`, `sportssched`, `airlinesched`, `mpnewsvendor`, `base_stock`, `rqpolicy`, `perishable`, `spareparts`, `vendor_managed`, `consignment`, `dropship`, `crossdock`, `milk_run`, `hubspoke`, `greenlogistics`, `coldchain`, `returns`, `procurement`, `queueingexact`, `retrial`, `vacationqueue`, `polling`, `tandemqueue`, `lossnetwork`, `fluidqueue`, `heavytailed`, `weibullfit`, `acceleratedlife`, `burnin`, `warranty`, `phm2`, `faulttree`, `markovreliability`, `spccharts`, `cusum2`, `ewma2`, `capability2`, `msastudy`, `doe_full`, `rsm2`, `mixturedesign`, `splitplot`, `robustparam`, `acceptsampling`, `oc_curve`, `sixsigma2`, `fmea2`, `qfd`, `decisiontree`, `ahp2`, `topsis`, `electre`, `promethee`, `vikor`, `gametheory`, `auction`, `bargaining`, `leanflow`, `kanban`, `smed`, `oee`, `timestudy`, `work_sampling`, `linebalance2`, `facilitylayout`, `materialhandling`, `ergonomics`, `posture`, `noiseexposure`, `lighting`, `safetyrisk`, `humanerror`, `demandforecast`, `aggregateplan`, `mrp2`, `crp2`, `aps`, `bom2`, `routings`, `costaccounting`, `jobcost`, `activitycost`, `valueengineering`, `lwrflow`, `webstersignal`, `logitroute`, `tripgravity`, `transitfreq`, `vrpgensavings`, `tsp3opt`, `tdshortest`, `parkingqueue`, `congestionprice`, `alonsoland`, `accessibility`, `freightmode`, `runwaycap`, `berthcap`, `minimaxregret`, `shapleyvalue`, `stablematching`, `voting`, `envyfree`, `adjustedwinner`, `knapsackmd`, `multiknapsack`, `binpack2`, `puzzle15`, `taxishare`, `jointcost`, `inequality`, `threadpoolmap`, `processpoolmap`, `asyncfutures`, `cspchannel`, `actormodel`, `lockfreequeue`, `parallelsort`, `parallelreduce`, `workstealing`, `pipelineproc`, `pubsubbroker`, `tokenbucket`, `circuitbreaker`, `retrybackoff`, `rwlockfair`, `lexgen`, `parsercomb`, `prattparse`, `hindleymilner`, `abstractinterp`, `dataflow`, `ssabuild`, `regalloc`, `insnsched`, `markandsweep`, `gengc`, `bytecodevm`, `thompsonregex`, `dfaminimize`, `lrparse`
 - **Text plotting** (19): `plot`, `title`, `xlabel`, `ylabel`, `hold`, `grid`, `clf`, `drawnow`, `saveas`, `exportgraphics`, `print`, `figure`, `gcf`, `close`, `subplot`, `legend`, `sgtitle`, `openfig`, `savefig`
 - **Text user interface** (12): `uifigure`, `uibutton`, `uilabel`, `uieditfield`, `uislider`, `uidropdown`, `uicheckbox`, `uitextarea`, `uishow`, `uiclick`, `uichange`, `isvalid`
 - **Files and time** (99): `readmatrix`, `writematrix`, `readcell`, `writecell`, `jsonencode`, `jsondecode`, `xmlread`, `xmlwrite`, `readstruct`, `writestruct`, `yamlencode`, `yamldecode`, `webread`, `webwrite`, `weboptions`, `fopen`, `fclose`, `fgetl`, `fgets`, `feof`, `frewind`, `ftell`, `fseek`, `fread`, `fwrite`, `dir`, `ls`, `pwd`, `cd`, `mkdir`, `rmdir`, `delete`, `exist`, `fileparts`, `fullfile`, `filesep`, `pathsep`, `tempdir`, `tempname`, `getenv`, `now`, `date`, `clock`, `datestr`, `datenum`, `datevec`, `pause`, `run`, `eval`, `addpath`, `rmpath`, `path`, `which`, `mlxcode`, `xml2struct`, `struct2xml`, `webfetch`, `webpost`, `timer`, `timerstart`, `timerstop`, `timerrun`, `timerstatus`, `timerdelete`, `audioread`, `audiowrite`, `audioinfo`, `zip`, `unzip`, `tar`, `untar`, `md5`, `sha1`, `sha256`, `crc32`, `filehash`, `yamlread`, `yamlwrite`, `jsonpath`, `csvsummary`, `gzip`, `gunzip`, `innerjoin`, `outerjoin`, `readtable2`, `writetable2`, `readmatrix2`, `jsonencode2`, `xmlread2`, `yaml2`, `parquet`, `hdf5`, `matfile`, `excelio`, `imageio`, `audioio`, `videoio`, `webapi`, `database`
@@ -35,6 +35,8 @@ Taraz is a MATLAB successor for industrial engineering. This reference is genera
 - **Workspace and debugging** (18): `save`, `load`, `whos`, `diary`, `echo`, `format`, `dbstop`, `dbclear`, `dbstatus`, `dbstack`, `dbcont`, `dbstep`, `dbquit`, `keyboard`, `breakpointList`, `callStackInfo`, `traceCalls`, `debugInfo`
 - **Unit testing** (19): `runtests`, `assertSuccess`, `verifyEqual`, `assertEqual`, `verifyTrue`, `verifyFalse`, `verifyEmpty`, `verifyNotEmpty`, `verifySize`, `verifyLength`, `verifyClass`, `verifySubstring`, `verifyGreaterThan`, `verifyGreaterThanOrEqualTo`, `verifyLessThan`, `verifyLessThanOrEqualTo`, `verifyError`, `propertyTest`, `testReport`
 - **اقتصاد مهندسی و مالی** (20): `cfprice`, `cfyield`, `prdisc`, `discrate`, `pvvar`, `fvvar`, `pvfix`, `fvfix`, `payper`, `annurate`, `annuterm`, `amortize`, `effrr`, `nomrr`, `depstln`, `depfixdb`, `depgendb`, `depsoyd`, `bndprice`, `bndyield`
+- **Text and strings** (39): `strjust`, `textstats`, `levenshtein`, `neareststr`, `base64encode`, `base64decode`, `urlencode`, `urldecode`, `extractBetween`, `extractAfter`, `extractBefore`, `insertAfter`, `insertBefore`, `pad`, `reverse`, `tokenize`, `tfidf`, `word2vec`, `sentiment`, `textclass`, `topicmodel`, `summarizer`, `ner`, `pos_tagger`, `spellcheck`, `stemmer`, `languagedetect`, `readability`, `regex2`, `stringdist`, `compose`, `matches`, `extract`, `eraseBetween`, `replaceBetween`, `isStringScalar`, `convertCharsToStrings`, `convertStringsToChars`, `convertContainedStringsToChars`
+- **عدد و ماتریس** (13): `uint8`, `uint16`, `uint32`, `uint64`, `int8`, `int16`, `int32`, `int64`, `single`, `cast`, `intmin`, `swapbytes`, `typecast`
 - **Developer tools** (43): `releasecertificate`, `semverparse`, `semvercmp`, `semvervalid`, `alphacheck`, `sha512`, `hmac`, `pbkdf2`, `enreference`, `matlabcompat`, `migrationlint`, `examplegallery`, `changeloggen`, `versionbump`, `wheelbuild`, `installscriptgen`, `errcatalog`, `fuzzyhelp`, `doclint`, `apistability`, `deprecations`, `releasechecklist`, `doccoverage`, `oneclickinstall`, `sdistbuild`, `pypimetacheck`, `entrypointgen`, `selftestcmd`, `doctorcheck`, `updatecheck`, `uninstallplan`, `portablezip`, `releasemanifest`, `errhelpaudit`, `releasenotesgen`, `alphagate`, `knownlimitsgen`, `roadmapgen`, `contribguidegen`, `licenseaudit`, `codesecurityscan`, `dependencyaudit`, `finalsmokesuite`
 - **Linear systems and control** (7): `stepinfo`, `lsim`, `impulse`, `tf`, `bode`, `nyquist`, `margin`
 - **Control systems** (41): `lyap`, `dlyap`, `care`, `dare`, `place`, `acker`, `lqr`, `nichols`, `rlocus`, `c2d`, `d2c`, `step`, `initial`, `sysbandwidth`, `dcgain`, `damp`, `pidtune`, `kalmd`, `estim`, `lqg`, `dlqr`, `pzmap`, `ctrb`, `obsv`, `gram`, `isstable`, `mpc`, `hinfsyn`, `musyn`, `lmi`, `slidingmode`, `backstepping`, `adaptivecontrol`, `fuzzycontrol`, `neuralcontrol`, `repetitivecontrol`, `internalmodel`, `smithpredictor`, `gain_scheduling`, `faulttolerant`, `eventtriggered`
@@ -42,7 +44,6 @@ Taraz is a MATLAB successor for industrial engineering. This reference is genera
 - **Finance and econometrics** (78): `blackscholes`, `bondprice`, `npv`, `irr`, `xirr`, `portopt`, `garchfc`, `blsprice`, `blsdelta`, `blsgamma`, `blsvega`, `blstheta`, `blsrho`, `impvol`, `maxsharpe`, `minvar`, `riskparity`, `xnpv`, `mirr`, `payback`, `adftest`, `kpsstest`, `johansen`, `vecm`, `archtest`, `egarch`, `tgarch`, `dcc`, `statespace`, `structuralts`, `hwforecast`, `theta`, `prophetlike`, `changepoint`, `spectralgranger`, `npv2`, `irr2`, `benefitcost`, `replacement`, `depreciation`, `breakeven`, `binomopt`, `mcoption`, `greeks`, `impliedvol`, `nelsonsiegel`, `bondduration`, `varcvar`, `efffrontier`, `capm`, `apt`, `garch11`, `englegranger`, `varselect`, `grangercausality`, `mertoncredit`, `vasicek`, `cir`, `barrieropt`, `asianopt`, `ardl`, `panel`, `iv2sls`, `gmm`, `logit`, `probit`, `tobithet`, `heckman`, `did`, `rdd`, `synthcontrol`, `rbc`, `solow`, `leontief`, `taylorrule`, `phillipscurve`, `hpfilter`, `bkfilter`
 - **Signal and image processing** (18): `rtsmooth`, `particlefilter`, `svdimg`, `compressed_sensing`, `sparsecoding`, `dictionarylearn`, `ica`, `nmf`, `robustpca`, `tensordecomp`, `graphsignal`, `wavelet2`, `emd`, `vmd`, `synchrosqueeze`, `chirplet`, `fractionalft`, `hilbert2`
 - **Graphs and optimization** (41): `pagerank`, `tsp2opt`, `fminunc`, `fminimax`, `patternsearch`, `bintprog`, `particleswarm`, `hits`, `katzCentrality`, `harmonicCentrality`, `bridges`, `articulationpoints`, `biconnectedcomponents`, `secondmst`, `maxspantree`, `boruvka`, `daglongestpath`, `isdag`, `reachability`, `floydwarshall`, `kshortestpaths`, `astarpath`, `stoerWagner`, `gomoryHu`, `disjointPaths`, `differentialevolution`, `basinhopping`, `dualannealing`, `shgo`, `cmaes`, `firefly`, `cuckoo`, `bat`, `greywolf`, `whale`, `harmonysearch`, `tabusearch`, `vns`, `grasp`, `nsga2`, `roadroute`
-- **Text and strings** (29): `textstats`, `levenshtein`, `neareststr`, `base64encode`, `base64decode`, `urlencode`, `urldecode`, `extractBetween`, `extractAfter`, `extractBefore`, `insertAfter`, `insertBefore`, `pad`, `reverse`, `tokenize`, `tfidf`, `word2vec`, `sentiment`, `textclass`, `topicmodel`, `summarizer`, `ner`, `pos_tagger`, `spellcheck`, `stemmer`, `languagedetect`, `readability`, `regex2`, `stringdist`
 - **Time and place** (7): `geodist`, `geodest`, `sunpos`, `gispoints`, `mapproj`, `revgeocode`, `planetpos`
 - **Statistical quality control** (1): `mcusum`
 - **Machine learning** (42): `fitcdiscr`, `predictDiscr`, `fitcensemble`, `predictEnsemble`, `fitcsvm`, `predictSVM`, `fitcgp`, `predictGP`, `fitcnb`, `predictNB`, `fitgmdist`, `posteriorGMM`, `clusterGMM`, `pdfGMM`, `tsne`, `hdbscan`, `spectralcluster`, `fitrlinear`, `fitrtree`, `predictRTree`, `cvpartition`, `cvTraining`, `cvTest`, `confusionmat`, `perfcurve`, `fitnet`, `predictNet`, `qlearning`, `dqn`, `policygradient`, `actorcritic`, `ppo`, `mcts`, `bandit`, `bayesopt`, `hyperparam`, `automl`, `featureeng`, `imbalanced`, `anomaly2`, `recommender`, `matrixfactor`
@@ -194,7 +195,7 @@ Persian description (original help):
 `mean` belongs to the Matrices and numbers group. Its call form is shown below together with a worked, self-contained example.
 
 ```matlab
-m = mean(A)  یا  m = mean(A, dim)  یا  mean(A, 'all', 'omitnan')
+m = mean(A)  یا  m = mean(A, dim)  یا  mean(A, w, dim)  یا  mean(A, w, 'all')
 ```
 
 Example:
@@ -205,7 +206,7 @@ m = mean([10 NaN 14], 'omitnan')
 
 Persian description (original help):
 
-> بدون dim میانگین روی نخستین بعد ناتکی (ماتریس ستون‌به‌ستون، چون متلب)؛ mean(A,dim) میانگین روی همان بعد و vecdim روی چند بعد و 'all' همهٔ عنصرها است. 'omitnan' NaNها را از صورت و مخرج هر دو حذف می‌کند.
+> بدون dim میانگین روی نخستین بعد ناتکی (ماتریس ستون‌به‌ستون، چون متلب)؛ mean(A,dim) میانگین روی همان بعد و vecdim روی چند بعد و 'all' همهٔ عنصرها است. وزن نامنفی w با mean(A,w,dim) یا mean(A,w,'all') می‌آید و بردار دومی که vecdim نتواند باشد و طولش اندازهٔ بعد عملیاتی باشد نیز وزن است؛ بردار عددهای صحیح مثبت متمایز vecdim می‌ماند. 'omitnan' NaNها را از صورت و مخرج هر دو حذف می‌کند.
 
 ### `prod`
 
@@ -548,24 +549,6 @@ B = rescale(1:5)
 Persian description (original help):
 
 > عنصرها را به بازهٔ [l, u] می‌برد (پیش‌فرض [0, 1])؛ پیش از مقیاس، داده به ['InputMin', 'InputMax'] بریده می‌شود (پیش‌فرض کمینه و بیشینهٔ خود داده) و ورودی ثابت کران پایین را می‌دهد. کران‌ها می‌توانند برداری باشند تا هر ستون یا سطر جدا مقیاس شود.
-
-### `standardizeMissing`
-
-`standardizeMissing` belongs to the Matrices and numbers group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-B = standardizeMissing(A, -999)  یا  B = standardizeMissing(A, [-99 999])
-```
-
-Example:
-
-```matlab
-B = standardizeMissing([2 5 -999 4], -999)
-```
-
-Persian description (original help):
-
-> مقادیر نگهبانِ داده‌شده را به مقدار گمشدهٔ نوع داده بدل می‌کند: NaN برای عددی و <missing> برای رشته و NaT برای datetime، تا ismissing و fillmissing و rmmissing آن‌ها را ببینند.
 
 ### `min`
 
@@ -1483,7 +1466,7 @@ y = logspace(0, 2, 3)
 
 Persian description (original help):
 
-> n نقطهٔ لگاریتمی از 10^a تا 10^b؛ اگر b برابر pi باشد تا pi.
+> n نقطهٔ لگاریتمی از 10^a تا 10^b (پیش‌فرض 50)؛ اگر b برابر pi باشد تا pi.
 
 ### `isnan`
 
@@ -3357,6 +3340,24 @@ Persian description (original help):
 
 > تبدیل واحد طول (mm cm m km in ft yd mi nmi)، جرم (mg g kg t oz lb)، دما (C F K) و فشار (Pa kPa MPa bar atm psi mmHg torr) با ضرایب تعریفی دقیق؛ روی ماتریس درایه‌به‌درایه اعمال می‌شود و تبدیل میان دسته‌ها یا دمای زیر صفر مطلق خطاست.
 
+### `movfun`
+
+`movfun` belongs to the Matrices and numbers group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+B = movfun(func, A, k)  یا  movfun(func, A, [kb kf], dim, 'omitnan')
+```
+
+Example:
+
+```matlab
+B = movfun(@(x) max(x)-min(x), [1 5 2 8], 3)
+```
+
+Persian description (original help):
+
+> func را روی پنجرهٔ لغزان kتایی A اعمال می‌کند؛ k فرد مرکز روی عنصر جاری و k زوج مرکز روی جاری و پیشین است و [kb kf] به‌اندازهٔ kb پس و kf پیش می‌رود. سرها پیش‌فرض کوچک می‌شوند ('Endpoints' با 'discard' یا 'fill' یا عدد هم هست) و NaN پیش‌فرض در پنجره می‌ماند مگر 'omitnan'. func برای هر پنجره یک اسکالر برمی‌گرداند.
+
 ## Multidimensional arrays
 
 ### `reshape`
@@ -4189,24 +4190,6 @@ Persian description (original help):
 
 > رشته را می‌شکند: اسکالر ستون می‌شود و آرایه هر عنصر را در ستون خودش می‌شکند. بی جداکننده روی فاصله می‌شکند.
 
-### `join`
-
-`join` belongs to the Strings and printing group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-t = join(s)  یا  t = join(s, delim)
-```
-
-Example:
-
-```matlab
-t = join(["a" "b"], "-")
-```
-
-Persian description (original help):
-
-> بردار رشته را با جداکننده (پیش‌فرض فاصله) یک رشته می‌کند؛ ماتریس ستون‌به‌ستون چسبانده می‌شود.
-
 ### `strip`
 
 `strip` belongs to the Strings and printing group. Its call form is shown below together with a worked, self-contained example.
@@ -4224,24 +4207,6 @@ t = strip("  abc  ")
 Persian description (original help):
 
 > فاصله‌های دو سر (یا یک سر با 'left'/'right') هر عنصر را می‌تراشد؛ نویسهٔ دلخواه هم داده می‌شود.
-
-### `ismissing`
-
-`ismissing` belongs to the Strings and printing group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-b = ismissing(x)
-```
-
-Example:
-
-```matlab
-b = ismissing(["a" strings(1,1)])
-```
-
-Persian description (original help):
-
-> عنصرهای گمشده: رشتهٔ <missing>، NaT، duration گمشده و NaN عددی؛ برای جدول هر ستون یک ستون منطقی می‌دهد.
 
 ### `missing`
 
@@ -4674,6 +4639,24 @@ Example:
 Persian description (original help):
 
 > ساخت و قالب‌بندی آرایهٔ رشته: char و cellstr و عدد و منطقی و categorical را string می‌کند و در یک گذر قالب عددی printf، 'Trim'، حالت حروف 'Case' (upper و lower و title)، پد تا پهنای 'Pad' با هم‌ترازی left و right و center و نویسهٔ 'PadChar'، و جانشین گمشدهٔ 'MissingValue' را اعمال می‌کند. NaN گمشده (<missing>) می‌ماند و طول‌ها در info گزارش می‌شود.
+
+### `join`
+
+`join` belongs to the Strings and printing group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+T = join(Tleft, Tright)  یا  [T, iright] = join(Tleft, Tright, 'Keys', 'id')  یا  t = join(s, delim)
+```
+
+Example:
+
+```matlab
+T = join(table([1;2],[10;20],'VariableNames',{'id','v'}), table([2;1],[200;100],'VariableNames',{'id','w'}))
+```
+
+Persian description (original help):
+
+> دو جدول را با متغیرهای کلید (پیش‌فرض متغیرهای هم‌نام؛ در دو timetable زمان سطر) به هم می‌چسباند: ترتیب سطر Tleft می‌ماند، مقدار کلید در Tright یکتاست و همهٔ کلیدهای Tleft را دارد، و iright سطر متناظر Tright است. گزینه‌ها: 'Keys'، 'LeftKeys'/'RightKeys' ('Row' برای نام سطر)، 'LeftVariables'، 'RightVariables' و 'KeepOneCopy'؛ هم‌نام غیرکلید پسوند _Tleft و _Tright می‌گیرد. روی بردار رشته، join آن را با جداکننده (پیش‌فرض فاصله) یک رشته می‌کند.
 
 ## Categorical arrays
 
@@ -5619,6 +5602,246 @@ Persian description (original help):
 
 > جدول محوری نام‌دار: ستون نخست برچسب سطرها و هر ستون دیگر یک برچسب ستونی است؛ Method از mean و sum و count و min و max و median و std و var و first و last و range. حاشیهٔ Total از دادهٔ خام تجمیع می‌شود، نه از میانگین خانه‌ها، و خانهٔ خالی FillValue (پیش‌فرض NaN و در count صفر) می‌گیرد.
 
+### `stack`
+
+`stack` belongs to the Tables group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+S = stack(U, vars)  یا  [S, iu] = stack(U, {'Height','Weight'}, 'NewDataVariableName', 'Size', 'IndexVariableName', 'Dimension')
+```
+
+Example:
+
+```matlab
+S = stack(table([1;2],[3;4]), 1:2)
+```
+
+Persian description (original help):
+
+> متغیرهای vars را سطر‌به‌سطر در یک متغیر می‌چیند، متغیرهای ثابت را تکرار می‌کند و متغیر شاخص رده‌ای می‌افزاید؛ نام پیش‌فرض داده چسباندن نام‌هاست و شاخص همان + _Indicator. گزینه‌ها: 'ConstantVariables'، 'NewDataVariableName'، 'IndexVariableName'؛ vars سلول گروه‌ها چند متغیر داده می‌سازد و iu سطر مبدأ هر سطر خروجی است.
+
+### `unstack`
+
+`unstack` belongs to the Tables group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+U = unstack(S, vars, ivar)  یا  [U, is] = unstack(S, 'Price', 'Stock', 'AggregationFunction', @mean)
+```
+
+Example:
+
+```matlab
+U = unstack(table([1;1],{'a';'b'},[3;4],'VariableNames',{'G','K','V'}), 'V', 'K')
+```
+
+Persian description (original help):
+
+> متغیر داده را بر پایهٔ مقادیر ivar به چند متغیر پخش می‌کند؛ بقیهٔ متغیرها گروه‌بندی‌اند (در timetable زمان سطر) و ترتیب گروه‌ها ترتیب ظهور است. تجمیع پیش‌فرض برای عدد sum و برای غیرعدد unique است و خانهٔ خالی عددی ۰ می‌شود. گزینه‌ها: 'GroupingVariables'، 'ConstantVariables'، 'NewDataVariableNames'، 'AggregationFunction'، 'VariableNamingRule'.
+
+### `rowfun`
+
+`rowfun` belongs to the Tables group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+B = rowfun(func, A)  یا  B = rowfun(@plus, A, 'OutputVariableNames', 'Sum')
+```
+
+Example:
+
+```matlab
+B = rowfun(@plus, table([1;2],[3;4]))
+```
+
+Persian description (original help):
+
+> func را روی هر سطر جدول صدا می‌زند (یک ورودی برای هر متغیر)؛ گزینه‌ها: 'InputVariables'، 'GroupingVariables' (خروجی گروه‌ها + GroupCount)، 'SeparateInputs'، 'ExtractCellContents'، 'NumOutputs'، 'OutputVariableNames'، 'OutputFormat' (table/timetable/uniform/cell) و 'ErrorHandler'.
+
+### `varfun`
+
+`varfun` belongs to the Tables group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+B = varfun(func, A)  یا  B = varfun(@mean, A, 'OutputFormat', 'uniform')
+```
+
+Example:
+
+```matlab
+B = varfun(@mean, table([1;2],[3;4]))
+```
+
+Persian description (original help):
+
+> func را روی هر متغیر جدول صدا می‌زند و نام خروجی funcname_Var است (دستگیرهٔ ناشناس Fun_Var)؛ گزینه‌ها: 'InputVariables'، 'GroupingVariables' (خروجی گروه‌ها + GroupCount)، 'OutputFormat' (table/uniform/cell) و 'ErrorHandler'.
+
+### `groupfilter`
+
+`groupfilter` belongs to the Tables group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+G = groupfilter(T, groupvars, method)  یا  G = groupfilter(T, 'Trial', @(x) x == max(x), 'Height')
+```
+
+Example:
+
+```matlab
+G = groupfilter(table([1;1;2],[10;30;20],'VariableNames',{'G','V'}), 'G', @(x) x == max(x), 'V')
+```
+
+Persian description (original help):
+
+> method را در هر گروه روی هر متغیر داده (پیش‌فرض: همهٔ متغیرهای غیرگروه‌بندی) صدا می‌زند؛ مقدار منطقی اسکالر همهٔ گروه را نگه می‌دارد یا می‌اندازد و بردار منطقی سطرهای درست را نگه می‌دارد و همهٔ متغیرها باید درست باشند. فرم آرایه‌ای [B,BG] = groupfilter(A, groupvars, method) نیز هست؛ groupbins پشتیبانی نمی‌شود.
+
+### `table2timetable`
+
+`table2timetable` belongs to the Tables group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TT = table2timetable(T)  یا  TT = table2timetable(T, 'RowTimes', 'When')
+```
+
+Example:
+
+```matlab
+TT = table2timetable(table(datetime(2020,1,[1;2]),[10;20]))
+```
+
+Persian description (original help):
+
+> نخستین متغیر datetime/duration زمان سطرها می‌شود (ترتیب سطرها حفظ می‌شود)؛ 'RowTimes' نام متغیر یا خود بردار زمان است و نام سطرها متغیر 'Row' می‌شود. 'SampleRate' یا 'TimeStep' با 'StartTime' زمان‌های منظم می‌سازد.
+
+### `timetable2table`
+
+`timetable2table` belongs to the Tables group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+T = timetable2table(TT)  یا  T = timetable2table(TT, 'ConvertRowTimes', false)
+```
+
+Example:
+
+```matlab
+T = timetable2table(timetable(hours([1;2]),[10;20]))
+```
+
+Persian description (original help):
+
+> زمان سطرها نخستین متغیر جدول می‌شود؛ با 'ConvertRowTimes',false دور انداخته می‌شود.
+
+### `movevars`
+
+`movevars` belongs to the Tables group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+T2 = movevars(T1, vars, 'Before', location)  یا  T2 = movevars(T1, 'Region')
+```
+
+Example:
+
+```matlab
+T2 = movevars(table([1],[2],[3],'VariableNames',{'A','B','C'}), 'A', 'After', 'C')
+```
+
+Persian description (original help):
+
+> متغیرهای vars را پیش یا پس از location می‌برد؛ بی‌مکان، به پایان جدول می‌روند. vars نام، شاخص، ماسک منطقی یا vartype است.
+
+### `convertvars`
+
+`convertvars` belongs to the Tables group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+T2 = convertvars(T1, vars, dataType)  یا  T2 = convertvars(T1, {'Region','Cause'}, 'categorical')
+```
+
+Example:
+
+```matlab
+T2 = convertvars(table({'a';'b'}), 1, 'categorical')
+```
+
+Persian description (original help):
+
+> متغیرهای vars را به dataType بدل می‌کند؛ vars نام، شاخص، ماسک، vartype یا دستگیرهٔ گزاره‌ای (@isdatetime) و dataType نام نوع (categorical/string/cellstr/double/logical/datetime/duration) یا دستگیرهٔ تابع است. نوع‌های بی‌نمایش در تراز (char و integerها) صریح رد می‌شوند.
+
+### `splitvars`
+
+`splitvars` belongs to the Tables group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+T2 = splitvars(T1)  یا  T2 = splitvars(T1, 'BloodPressure', 'NewVariableNames', {'Systolic','Diastolic'})
+```
+
+Example:
+
+```matlab
+T2 = splitvars(table([1 2;3 4],'VariableNames',{'A'}))
+```
+
+Persian description (original help):
+
+> متغیرهای چندستونی را در جایشان به var_1..var_N می‌شکافد؛ متغیر جدولی تودرتو به متغیرهای خودش بدل می‌شود و برای چند متغیر، 'NewVariableNames' سلولِ سلول‌هاست.
+
+### `mergevars`
+
+`mergevars` belongs to the Tables group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+T2 = mergevars(T1, vars)  یا  T2 = mergevars(T1, {'Systolic','Diastolic'}, 'NewVariableName', 'BloodPressure')
+```
+
+Example:
+
+```matlab
+T2 = mergevars(table([1;2],[3;4]), [1 2])
+```
+
+Persian description (original help):
+
+> متغیرهای vars را در جای نخستینشان در یک متغیر چندستونی درهم می‌کند؛ نام پیش‌فرض VarN است و 'MergeAsTable',true هنوز پشتیبانی نمی‌شود.
+
+### `vartype`
+
+`vartype` belongs to the Tables group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+S = vartype('numeric')
+```
+
+Example:
+
+```matlab
+U = convertvars(table({'a';'b'}), vartype('cellstr'), 'categorical')
+```
+
+Persian description (original help):
+
+> گزینش‌گر متغیرها بر پایهٔ نوع است و در آرگومان vars/datavars تابع‌های جدول (convertvars و movevars و groupfilter و مانندشان) پذیرفته می‌شود؛ type هر نوعی است که isa می‌پذیرد یا 'cellstr'. فرم زیرنویسی T(:,vartype('numeric')) هنوز در مفسر پشتیبانی نمی‌شود و صریح خطا می‌دهد.
+
+### `timerange`
+
+`timerange` belongs to the Tables group. Its call form is shown below.
+
+```matlab
+S = timerange(startTime, endTime)
+```
+
+Persian description (original help):
+
+> در متلب زیرنویس سطر timetable است (بازهٔ نیم‌باز [start,end))؛ در مفسر تراز هنوز پشتیبانی نمی‌شود و صریح خطا می‌دهد تا شیء مرده برنگردد؛ سطرها را با ماسک منطقی روی زمان سطرها بردار.
+
+### `withtol`
+
+`withtol` belongs to the Tables group. Its call form is shown below.
+
+```matlab
+S = withtol(rowTimes, tol)
+```
+
+Persian description (original help):
+
+> در متلب زیرنویس سطر timetable است (تطابق زمان‌ها با تلرانس tol)؛ در مفسر تراز هنوز پشتیبانی نمی‌شود و صریح خطا می‌دهد تا شیء مرده برنگردد؛ سطرها را با ماسک منطقی روی زمان سطرها بردار.
+
 ## Dates and time
 
 ### `datetime`
@@ -6161,6 +6384,240 @@ Persian description (original help):
 
 > تبدیل تقویم‌های جهانی از راه شمارهٔ روز ژولیانی: میلادی، جلالی (الگوریتم حسابی بیرشک)، قمری جدولی و ژولینی، با نام فارسی پذیرفتنی (میلادی، شمسی، قمری). خروجی رشتهٔ تاریخ مقصد است و info هر چهار تقویم همان روز، روز هفته، روز سال، طول ماه و سال و کبیسه بودن را دارد. تاریخ ناموجود مانند ۳۰ اسفند سال عادی خطاست. ورودی بردار [سال ماه روز] هم می‌شود.
 
+### `caldays`
+
+`caldays` belongs to the Dates and time group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+c = caldays(X)  یا  n = caldays(c)
+```
+
+Example:
+
+```matlab
+y = datetime(2024,1,31) + caldays(1)
+```
+
+Persian description (original help):
+
+> روزهای تقویمی: X عدد صحیح calendarDuration می‌سازد و روی calendarDuration شمار واحدهای کامل همان مؤلفه را می‌دهد. 'ArithmeticMethod','endofmonth' پایان ماه را نگه می‌دارد (پیش‌فرض 'clampday').
+
+### `calweeks`
+
+`calweeks` belongs to the Dates and time group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+c = calweeks(X)  یا  n = calweeks(c)
+```
+
+Example:
+
+```matlab
+y = datetime(2024,1,31) + calweeks(1)
+```
+
+Persian description (original help):
+
+> هفته‌های تقویمی: X عدد صحیح calendarDuration می‌سازد و روی calendarDuration شمار واحدهای کامل همان مؤلفه را می‌دهد. 'ArithmeticMethod','endofmonth' پایان ماه را نگه می‌دارد (پیش‌فرض 'clampday').
+
+### `calmonths`
+
+`calmonths` belongs to the Dates and time group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+c = calmonths(X)  یا  n = calmonths(c)
+```
+
+Example:
+
+```matlab
+y = datetime(2021,1,31) + calmonths(1)
+```
+
+Persian description (original help):
+
+> ماه‌های تقویمی؛ 31-Jan با یک ماه به 28-Feb گیره می‌شود: X عدد صحیح calendarDuration می‌سازد و روی calendarDuration شمار واحدهای کامل همان مؤلفه را می‌دهد. 'ArithmeticMethod','endofmonth' پایان ماه را نگه می‌دارد (پیش‌فرض 'clampday').
+
+### `calquarters`
+
+`calquarters` belongs to the Dates and time group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+c = calquarters(X)  یا  n = calquarters(c)
+```
+
+Example:
+
+```matlab
+y = datetime(2024,1,15) + calquarters(1)
+```
+
+Persian description (original help):
+
+> فصل‌های تقویمی: X عدد صحیح calendarDuration می‌سازد و روی calendarDuration شمار واحدهای کامل همان مؤلفه را می‌دهد. 'ArithmeticMethod','endofmonth' پایان ماه را نگه می‌دارد (پیش‌فرض 'clampday').
+
+### `calyears`
+
+`calyears` belongs to the Dates and time group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+c = calyears(X)  یا  n = calyears(c)
+```
+
+Example:
+
+```matlab
+y = datetime(2024,2,29) + calyears(1)
+```
+
+Persian description (original help):
+
+> سال‌های تقویمی: X عدد صحیح calendarDuration می‌سازد و روی calendarDuration شمار واحدهای کامل همان مؤلفه را می‌دهد. 'ArithmeticMethod','endofmonth' پایان ماه را نگه می‌دارد (پیش‌فرض 'clampday').
+
+### `calendarDuration`
+
+`calendarDuration` belongs to the Dates and time group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+c = calendarDuration(Y, M, D[, H, MI, S])
+```
+
+Example:
+
+```matlab
+c = calendarDuration(1, 2, 3)
+```
+
+Persian description (original help):
+
+> طول تقویمی با مؤلفه‌های جدا سال و ماه و روز و زمان؛ با datetime جمع می‌شود و روزش به ماه مقصد گیره می‌شود، برخلاف duration که طول ثابت است.
+
+### `iscalendarduration`
+
+`iscalendarduration` belongs to the Dates and time group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+tf = iscalendarduration(c)
+```
+
+Example:
+
+```matlab
+tf = iscalendarduration(calmonths(1))
+```
+
+Persian description (original help):
+
+> درست اگر ورودی calendarDuration باشد.
+
+### `dateshift`
+
+`dateshift` belongs to the Dates and time group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+t2 = dateshift(t, 'start'|'end', unit[, rule])  یا  dateshift(t, 'dayofweek', dow[, rule])
+```
+
+Example:
+
+```matlab
+t2 = dateshift(datetime(2013,1,1), 'end', 'month', 0:4)
+```
+
+Persian description (original help):
+
+> آغاز یا پایان واحد زمانی (year و quarter و month و week با آغاز یکشنبه و day و hour و minute و second)؛ rule عدد صحیح (0 یعنی واحد جاری) یا 'next' و 'previous' و 'nearest' است. dayofweek با 1=Sunday یا نام روز و rule شمار رخدادها از آخرین رخداد.
+
+### `between`
+
+`between` belongs to the Dates and time group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+dt = between(t1, t2[, components])
+```
+
+Example:
+
+```matlab
+dt = between(datetime(2013,1,1), datetime(2013,5,31), 'Days')
+```
+
+Persian description (original help):
+
+> تفاضل تقویمی دو datetime به calendarDuration؛ پیش‌فرض سال و ماه و روز و زمان چنان که t1+dt=t2. components از 'years' و 'quarters' و 'months' و 'weeks' و 'days' و 'time' است و بی 'time' مانده بریده می‌شود.
+
+### `caldiff`
+
+`caldiff` belongs to the Dates and time group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+dt = caldiff(t[, components[, dim]])
+```
+
+Example:
+
+```matlab
+dt = caldiff(datetime(2024,1,1) + calmonths(0:3), 'days')
+```
+
+Persian description (original help):
+
+> تفاضل تقویمی پیاپی datetimeها، همان between میان عنصرهای مجاور.
+
+### `isbetween`
+
+`isbetween` belongs to the Dates and time group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = isbetween(A, lower, upper[, intervalType])
+```
+
+Example:
+
+```matlab
+TF = isbetween([1 3 5 7 9], 2, 7)
+```
+
+Persian description (original help):
+
+> عنصرهای درون بازه؛ پیش‌فرض بسته است و 'open' و 'closedleft' و 'closedright' کران‌ها را چنان که نامشان می‌گوید می‌گیرند یا نمی‌گیرند. عددی و datetime هر دو.
+
+### `eomday`
+
+`eomday` belongs to the Dates and time group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+d = eomday(Year, Month)
+```
+
+Example:
+
+```matlab
+d = eomday(2024, 2)
+```
+
+Persian description (original help):
+
+> آخرین روز ماه، با سال کبیسه.
+
+### `etime`
+
+`etime` belongs to the Dates and time group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+s = etime(t2, t1)
+```
+
+Example:
+
+```matlab
+s = etime([2024 1 2 0 0 0], [2024 1 1 0 0 0])
+```
+
+Persian description (original help):
+
+> ثانیه‌های میان دو datevec شش‌مؤلفه‌ای [Y M D H MI S].
+
 ## Logical operations
 
 ### `logical`
@@ -6361,97 +6818,151 @@ Persian description (original help):
 
 > آرایهٔ منطقیِ همه‌نادرست؛ false(2,3) ماتریس ۲×۳ و false(2,3,4) چندبعدی است.
 
+### `isnumeric`
+
+`isnumeric` belongs to the Logical operations group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = isnumeric(A)
+```
+
+Example:
+
+```matlab
+TF = isnumeric(2)
+```
+
+Persian description (original help):
+
+> درست است اگر A از ردهٔ عددی باشد (double و رده‌های صحیح و single)؛ logical و char و string و cell و struct و datetime عددی نیستند. آرایهٔ Inf/NaN همچنان عددی است.
+
+### `isfloat`
+
+`isfloat` belongs to the Logical operations group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = isfloat(A)
+```
+
+Example:
+
+```matlab
+TF = isfloat(2.5)
+```
+
+Persian description (original help):
+
+> درست است اگر A ممیز شناور باشد (single یا double)؛ در تراز که هنوز single ندارد، یعنی double (sparse و gpuArray با زیرین double هم شمرده می‌شوند).
+
+### `isinteger`
+
+`isinteger` belongs to the Logical operations group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = isinteger(A)
+```
+
+Example:
+
+```matlab
+TF = isinteger(2)
+```
+
+Persian description (original help):
+
+> درست است اگر A از ردهٔ صحیح باشد (int8 تا uint64)؛ تراز هنوز ردهٔ صحیح ندارد، پس برای هر مقداری که اکنون نادرست است.
+
+### `isfile`
+
+`isfile` belongs to the Logical operations group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = isfile(filename)
+```
+
+Example:
+
+```matlab
+TF = isfile('data.txt')
+```
+
+Persian description (original help):
+
+> درست است اگر فایلی با آن مسیر هست (نسبت به پوشهٔ جاری، بی‌جست‌وجو در مسیر جست‌وجو)؛ آرایهٔ رشته‌ای یا سلولی مسیرها آرایهٔ منطقی هم‌اندازه می‌دهد.
+
+### `isfolder`
+
+`isfolder` belongs to the Logical operations group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = isfolder(foldername)
+```
+
+Example:
+
+```matlab
+TF = isfolder('data')
+```
+
+Persian description (original help):
+
+> درست است اگر پوشه‌ای با آن مسیر هست (نسبت به پوشهٔ جاری)؛ آرایهٔ رشته‌ای یا سلولی مسیرها آرایهٔ منطقی هم‌اندازه می‌دهد.
+
+### `isvarname`
+
+`isvarname` belongs to the Logical operations group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = isvarname(s)
+```
+
+Example:
+
+```matlab
+TF = isvarname('lastValue')
+```
+
+Persian description (original help):
+
+> درست است اگر s نام متغیر معتبر باشد: آغاز با حرف انگلیسی، سپس فقط حرف و رقم و زیرخط، حداکثر namelengthmax نویسه و نه کلیدواژهٔ متلب.
+
+### `iskeyword`
+
+`iskeyword` belongs to the Logical operations group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = iskeyword(s)  یا  k = iskeyword
+```
+
+Example:
+
+```matlab
+TF = iskeyword('while')
+```
+
+Persian description (original help):
+
+> با ورودی، درست است اگر s کلیدواژهٔ متلب باشد؛ بی‌ورودی، هر ۲۰ کلیدواژه را در سلول 20x1 برمی‌گرداند.
+
+### `namelengthmax`
+
+`namelengthmax` belongs to the Logical operations group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+l = namelengthmax
+```
+
+Example:
+
+```matlab
+l = namelengthmax
+```
+
+Persian description (original help):
+
+> بیشترین درازای مجاز شناسهٔ متلب را می‌دهد: 63.
+
 ## Sets
-
-### `unique`
-
-`unique` belongs to the Sets group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-C = unique(A)  یا  [C, ia, ic] = unique(A)  یا  C = unique(A, 'stable')  یا  C = unique(A, 'rows')
-```
-
-Example:
-
-```matlab
-[C, ia, ic] = unique([9 2 9 5])
-```
-
-Persian description (original help):
-
-> مقادیر بی‌تکرار A، مرتب‌شده؛ 'stable' ترتیب نخستین ظهور را نگه می‌دارد و 'rows' هر سطر ماتریس را یک عنصر می‌گیرد. ia جای نخستین رخداد هر مقدار است (با 'last' آخرین) چنان‌که C = A(ia)، و ic هر عنصر A را به جایش در C می‌نگارد (A = C(ic)). NaNها هر کدام متمایزند و در پایان می‌آیند. بردار سطری سطر می‌ماند وگرنه ستون؛ سلول رشته‌ها سلول ستونی و رشته حرف‌به‌حرف است.
-
-### `union`
-
-`union` belongs to the Sets group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-C = union(A, B)  یا  [C, ia, ib] = union(A, B, 'stable')  یا  C = union(A, B, 'rows')
-```
-
-Example:
-
-```matlab
-[C, ia, ib] = union([5 7 1], [3 1 1])
-```
-
-Persian description (original help):
-
-> اجتماع دو مجموعه بی‌تکرار، مرتب‌شده؛ 'stable' ترتیب ظهور در A و سپس B را نگه می‌دارد و 'rows' سطرها را مقایسه می‌کند (شمار ستون‌ها باید یکی باشد). ia و ib جای نخستین رخداد مقدارهای سهم A و B در ترتیب C اند؛ مقدار مشترک فقط از A می‌آید. هر دو سطر باشند خروجی سطر است وگرنه ستون؛ سلول رشته‌ها و رشته هم کار می‌کند و NaNها همه می‌مانند.
-
-### `intersect`
-
-`intersect` belongs to the Sets group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-C = intersect(A, B)  یا  [C, ia, ib] = intersect(A, B, 'stable')  یا  C = intersect(A, B, 'rows')
-```
-
-Example:
-
-```matlab
-[C, ia, ib] = intersect([3 1 2], [1 3])
-```
-
-Persian description (original help):
-
-> اشتراک دو مجموعه بی‌تکرار، مرتب‌شده؛ 'stable' ترتیب ظهور در A را نگه می‌دارد و 'rows' سطرهای مشترک را می‌دهد. C = A(ia) = B(ib) با جای نخستین رخدادها. هر دو سطر باشند خروجی سطر است وگرنه ستون؛ NaN با هیچ‌چیز مشترک نیست.
-
-### `setdiff`
-
-`setdiff` belongs to the Sets group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-C = setdiff(A, B)  یا  [C, ia] = setdiff(A, B, 'stable')  یا  C = setdiff(A, B, 'rows')
-```
-
-Example:
-
-```matlab
-[C, ia] = setdiff([4 2 4 1 3], [3 4])
-```
-
-Persian description (original help):
-
-> آنچه در A هست و در B نیست، بی‌تکرار و مرتب‌شده؛ 'stable' ترتیب ظهور در A را نگه می‌دارد و 'rows' سطرها را مقایسه می‌کند. C = A(ia) با جای نخستین رخدادها و جهت خروجی از A پیروی می‌کند (A سطر باشد سطر). هر NaN در A می‌ماند.
-
-### `setxor`
-
-`setxor` belongs to the Sets group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-C = setxor(A, B)  یا  [C, ia, ib] = setxor(A, B, 'stable')  یا  C = setxor(A, B, 'rows')
-```
-
-Example:
-
-```matlab
-[C, ia, ib] = setxor([1 2 3], [3 4])
-```
-
-Persian description (original help):
-
-> تفاضل متقارن: آنچه فقط در یکی از A و B هست، بی‌تکرار و مرتب‌شده؛ 'stable' ترتیب ظهور در A و سپس B را نگه می‌دارد و 'rows' سطرها را مقایسه می‌کند. ia و ib جای نخستین رخداد مقدارهای سهم هر طرف در ترتیب C اند. هر دو سطر باشند خروجی سطر است وگرنه ستون.
 
 ### `uniquetol`
 
@@ -6488,6 +6999,96 @@ Example:
 Persian description (original help):
 
 > عضویت با تلرانس: عنصر A وقتی عضو B است که در تلرانس tol*max(abs([A(:); B(:)])) از عنصری از B باشد (tol پیش‌فرض 1e-12) و 'DataScale' مقیاس را عوض می‌کند. LocB جای نزدیک‌ترین تطابق در B است و برای ناموجود 0؛ 'ByRows' سطرها را مقایسه می‌کند و 'OutputAllIndices' همهٔ جای‌های تطابق را در سلول می‌دهد. NaN عضو هیچ‌چیز نیست و Inf با Inf تطابق دارد.
+
+### `unique`
+
+`unique` belongs to the Sets group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+C = unique(A)  یا  [C, ia, ic] = unique(A)  یا  C = unique(A, 'stable')  یا  C = unique(A, 'rows')  یا  C = unique(A, TreatMissingAsDistinct=false)
+```
+
+Example:
+
+```matlab
+C = unique([5 8 NaN NaN], TreatMissingAsDistinct=false)
+```
+
+Persian description (original help):
+
+> مقادیر یکتا به ترتیب مرتب (یا 'stable' به ترتیب ظهور)؛ 'first'/'last' شاخص ia را برمی‌گزیند و 'rows' هر سطر را یک موجودیت می‌گیرد، برای آرایهٔ رشته‌ای و datetime و duration و categorical نیز. مقدار گمشده (NaN و NaT و <missing> و <undefined>) پیش‌فرض متمایز است و هر نمونه‌اش در C می‌آید؛ با TreatMissingAsDistinct=false نمونه‌های تکراری گمشده یکی می‌شوند (در 'rows' و جدول، سطرها وقتی تکراری‌اند که گمشده‌ها در ستون‌های یکسان باشند و باقی برابر). روی جدول و timetable سطرهای یکتا برمی‌گردد و 'legacy' با TreatMissingAsDistinct و برای جدول نمی‌آید.
+
+### `intersect`
+
+`intersect` belongs to the Sets group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+C = intersect(A, B)  یا  [C, ia, ib] = intersect(A, B, 'stable')
+```
+
+Example:
+
+```matlab
+C = intersect(table([1;2;3]), table([2;3;4]))
+```
+
+Persian description (original help):
+
+> اشتراک سطرهای دو جدول یا timetable بی‌تکرار، مرتب‌شده؛ 'stable' ترتیب ظهور در A را نگه می‌دارد و ia و ib جای سطرهای C در A و B‌اند. روی آرایه اشتراک مقادیر است. نام متغیرها در دو جدول یکسان و تطبیق با نام است، نام سطر در برابری شمرده نمی‌شود، در timetable زمان سطر شمرده می‌شود و سطر دارای مقدار گمشده هرگز جفت نمی‌شود.
+
+### `union`
+
+`union` belongs to the Sets group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+C = union(A, B)  یا  [C, ia, ib] = union(A, B, 'stable')
+```
+
+Example:
+
+```matlab
+C = union(table([1;2;3]), table([2;3;4]))
+```
+
+Persian description (original help):
+
+> اجتماع سطرهای دو جدول یا timetable بی‌تکرار، مرتب‌شده؛ 'stable' ترتیب ظهور در A و سپس B را نگه می‌دارد و C ترکیب مرتب A(ia,:) و B(ib,:) است. روی آرایه اجتماع مقادیر است. نام متغیرها در دو جدول یکسان و تطبیق با نام است، نام سطر در برابری شمرده نمی‌شود، در timetable زمان سطر شمرده می‌شود و سطر دارای مقدار گمشده هرگز جفت نمی‌شود.
+
+### `setdiff`
+
+`setdiff` belongs to the Sets group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+C = setdiff(A, B)  یا  [C, ia] = setdiff(A, B, 'stable')
+```
+
+Example:
+
+```matlab
+C = setdiff(table([1;2;3]), table([2;3;4]))
+```
+
+Persian description (original help):
+
+> سطرهای A که در B نیستند، بی‌تکرار و مرتب‌شده؛ 'stable' ترتیب ظهور در A را نگه می‌دارد و ia جای سطرهای C در A است. روی آرایه تفاضل مقادیر است. نام متغیرها در دو جدول یکسان و تطبیق با نام است، نام سطر در برابری شمرده نمی‌شود، در timetable زمان سطر شمرده می‌شود و سطر دارای مقدار گمشده هرگز جفت نمی‌شود.
+
+### `setxor`
+
+`setxor` belongs to the Sets group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+C = setxor(A, B)  یا  [C, ia, ib] = setxor(A, B, 'stable')
+```
+
+Example:
+
+```matlab
+C = setxor(table([1;2;3]), table([2;3;4]))
+```
+
+Persian description (original help):
+
+> سطرهایی که فقط در یکی از دو جدول یا timetable هستند، بی‌تکرار و مرتب‌شده؛ 'stable' ترتیب ظهور در A و سپس B را نگه می‌دارد. روی آرایه تفاضل متقارن مقادیر است. نام متغیرها در دو جدول یکسان و تطبیق با نام است، نام سطر در برابری شمرده نمی‌شود، در timetable زمان سطر شمرده می‌شود و سطر دارای مقدار گمشده هرگز جفت نمی‌شود.
 
 ## Sorting and searching
 
@@ -6544,24 +7145,6 @@ k = find([0 5 0 7])
 Persian description (original help):
 
 > جای عنصرهای ناصفر (NaN هم ناصفر است): k اندیس خطی ستون‌به‌ستون است و برای بردار سطری سطر برمی‌گردد وگرنه ستون. با n فقط n تای نخست (یا با 'last' n تای آخر، به ترتیب صعودی) برمی‌گردد. row و col سطر و ستون هر یافته و v خود مقدارهای ناصفرند، هر سه ستونی.
-
-### `ismember`
-
-`ismember` belongs to the Sorting and searching group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-Lia = ismember(A, B)  یا  [Lia, Locb] = ismember(A, B, 'rows')
-```
-
-Example:
-
-```matlab
-[Lia, Locb] = ismember([3 1 4], [1 2 3])
-```
-
-Persian description (original help):
-
-> Lia هم‌اندازهٔ A و منطقی است: هر عنصر A در B هست یا نه. Locb جای نخستین رخداد همان مقدار در B است (اندیس خطی ستون‌به‌ستون) و برای ناموجود 0. با 'rows' هر سطر A با سطرهای B سنجیده می‌شود و خروجی‌ها ستونی‌اند (شمار ستون‌ها باید یکی باشد). NaN عضو هیچ‌چیز نیست. سلول رشته‌ها، رشته و منطقی هم کار می‌کند.
 
 ### `issorted`
 
@@ -6652,6 +7235,24 @@ Example:
 Persian description (original help):
 
 > k سطر نخست X را پس از مرتب‌سازی نزولی برمی‌گرداند: نخست ستون اول و در تساوی ستون‌های بعد؛ با col صریح تساوی ترتیب نخستین را نگه می‌دارد و direction ('ascend'/'descend' یا سلول جهت‌ها) جهت هر ستون را می‌گوید. k بزرگ‌تر از شمار سطرها همهٔ سطرها را می‌دهد و مقدار گمشده همیشه در پایان است. جدول با نام متغیر هم کار می‌کند و B = X(I,:) است.
+
+### `ismember`
+
+`ismember` belongs to the Sorting and searching group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+Lia = ismember(A, B)  یا  [Lia, Locb] = ismember(A, B)
+```
+
+Example:
+
+```matlab
+[Lia, Locb] = ismember(table([1;2;3]), table([2;3;4]))
+```
+
+Persian description (original help):
+
+> روی جدول و timetable برای هر سطر A یک مقدار منطقی در ستونی برمی‌گردد و Locb جای نخستین سطر برابر در B است (۰ یعنی نیست)؛ زمان سطر timetable شمرده می‌شود و سطر دارای مقدار گمشده هرگز عضو نیست. روی آرایه عضویت مقادیر است و 'rows' سطرها را مقایسه می‌کند.
 
 ## Linear algebra
 
@@ -8491,6 +9092,114 @@ Persian description (original help):
 
 > دستگاه افزودهٔ کمینه‌مربعات: S = [c*I, A; A', 0] sparse و rhs = [b; 0]؛ حل S*sol = rhs بردار [r; x] را می‌دهد که x جواب کمینه‌مربعات و r = b - A*x است (گردش‌کار lsqr). c پیش‌فرض 1 است.
 
+### `issymmetric`
+
+`issymmetric` belongs to the Linear algebra group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = issymmetric(A)  یا  issymmetric(A, 'skew')
+```
+
+Example:
+
+```matlab
+TF = issymmetric([1 2; 2 1])
+```
+
+Persian description (original help):
+
+> درست است اگر A مربعی و برابر ترانهاده‌اش A.' باشد (بی‌مزدوج و بی‌تلرانس)؛ 'skew' برابری با ‎-A.'‎ را می‌سنجد و 'nonskew' پیش‌فرض است. نامربعی نادرست است.
+
+### `ishermitian`
+
+`ishermitian` belongs to the Linear algebra group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = ishermitian(A)  یا  ishermitian(A, 'skew')
+```
+
+Example:
+
+```matlab
+TF = ishermitian([1 2; 2 1])
+```
+
+Persian description (original help):
+
+> درست است اگر A مربعی و برابر ترانهادهٔ مزدوجش A' باشد؛ 'skew' برابری با ‎-A'‎ را می‌سنجد. نامربعی نادرست است.
+
+### `isbanded`
+
+`isbanded` belongs to the Linear algebra group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = isbanded(A, lower, upper)
+```
+
+Example:
+
+```matlab
+TF = isbanded(eye(3), 1, 1)  % سه‌قطری
+```
+
+Persian description (original help):
+
+> درست است اگر هیچ عنصر ناصفری زیر قطر ‎-lower‎ یا بالای قطر ‎+upper‎ نباشد؛ lower و upper عدد صحیح نامنفی‌اند و ورودی بیش از دوبعدی نادرست است.
+
+### `isdiag`
+
+`isdiag` belongs to the Linear algebra group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = isdiag(A)
+```
+
+Example:
+
+```matlab
+TF = isdiag(eye(3))
+```
+
+Persian description (original help):
+
+> درست است اگر همهٔ عنصرهای بیرون قطر اصلی صفر باشند؛ بیش از دوبعدی نادرست است.
+
+### `istril`
+
+`istril` belongs to the Linear algebra group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = istril(A)
+```
+
+Example:
+
+```matlab
+TF = istril(tril(magic(5)))
+```
+
+Persian description (original help):
+
+> درست است اگر همهٔ عنصرهای بالای قطر اصلی صفر باشند (مثلثی پایینی)؛ بیش از دوبعدی نادرست است.
+
+### `istriu`
+
+`istriu` belongs to the Linear algebra group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = istriu(A)
+```
+
+Example:
+
+```matlab
+TF = istriu(triu(magic(5)))
+```
+
+Persian description (original help):
+
+> درست است اگر همهٔ عنصرهای زیر قطر اصلی صفر باشند (مثلثی بالایی)؛ بیش از دوبعدی نادرست است.
+
 ## Interpolation and fitting
 
 ### `interp1`
@@ -9808,6 +10517,24 @@ options = bvpset('RelTol', 1e-6)
 Persian description (original help):
 
 > ساختار گزینه‌های bvp4c: RelTol و AbsTol تلرانس‌ها، NMax سقف نقطه‌های مش، Stats 'on'/'off' و SingularTerm ماتریس جملهٔ تکین؛ bvpset(old, ...) روی ساختار پیشین می‌نشیند.
+
+### `del2`
+
+`del2` belongs to the Numerical calculus group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+L = del2(U)  یا  L = del2(U, h)  یا  L = del2(U, hx, hy, ...)
+```
+
+Example:
+
+```matlab
+L = 4*del2([1 3 6 10 16 18 29])
+```
+
+Persian description (original help):
+
+> لاپلاسین گسستهٔ U را برمی‌گرداند؛ هم‌اندازهٔ خود U. برای بردار 4*del2(U) تقریب مشتق دوم است و برای ماتریس تقریب Uxx+Uyy. h گام یکنواخت اسکالر است و hx و hy گام یا بردار مختصات هر بعدند (hx برای ستون‌ها، hy برای سطرها). مقدارهای لبه از برون‌یابی خطی تفاضل‌های دوم درونی می‌آیند و هر بعد دست‌کم ۳ نقطه می‌خواهد.
 
 ### `integral2d`
 
@@ -16199,7 +16926,7 @@ Example:
 
 Persian description (original help):
 
-> همبستگی متقابل دو بردار: c در تأخیر lag برابر مجموع x(n+lag)*conj(y(n)) است، پس قله در lag مثبت یعنی x نسبت به y دیرتر آمده است. بی y خودهمبستگی x است. maxlag بیشترین قدرمطلق تأخیر و مقیاس یکی از 'none' (پیش‌فرض) و 'biased' (تقسیم بر طول بزرگ‌تر) و 'unbiased' (تقسیم بر شمار جمله‌های هر تأخیر) و 'coeff' (نرمال‌سازی که خودهمبستگی در صفر را 1 می‌کند) است. جهت خروجی از جهت x پیروی می‌کند.
+> همبستگی متقابل دو بردار: c در تأخیر lag برابر مجموع x(n+lag)*conj(y(n)) است، پس قله در lag مثبت یعنی x نسبت به y دیرتر آمده است. بی y خودهمبستگی x است. maxlag بیشترین قدرمطلق تأخیر و مقیاس یکی از 'none' (پیش‌فرض) و 'biased' (تقسیم بر طول) و 'unbiased' (تقسیم بر N-|lag|) و 'coeff' یا 'normalized' (نرمال‌سازی که خودهمبستگی در صفر را 1 می‌کند) است؛ مقیاس جز 'none' طول برابر x و y می‌خواهد. x ماتریسی همهٔ جفت ستون‌ها را در ستون‌های خروجی می‌دهد. جهت خروجی برداری از جهت x پیروی می‌کند.
 
 ### `conv2`
 
@@ -16217,7 +16944,7 @@ C = conv2([1 2; 3 4], [1 0; 0 -1], 'same')
 
 Persian description (original help):
 
-> کانولوشن دوبعدی A و B: 'full' (پیش‌فرض) اندازهٔ [size(A)+size(B)-1]، 'same' بخش مرکزی هم‌اندازهٔ A و 'valid' فقط جاهایی که هسته کامل درون A است. فرم سه‌ورودی هستهٔ جداشدنی hcol*hrow را روی A می‌نشاند. ورودی مختلط هم پذیرفته است.
+> کانولوشن دوبعدی A و B: 'full' (پیش‌فرض) اندازهٔ [size(A)+size(B)-1]، 'same' بخش مرکزی هم‌اندازهٔ A و 'valid' فقط جاهایی که هسته کامل درون A است و اگر هسته در بُعدی از A بزرگ‌تر باشد نتیجه در آن بُعد تهی است. فرم سه‌ورودی هستهٔ جداشدنی hcol*hrow را روی A می‌نشاند. ورودی مختلط هم پذیرفته است.
 
 ### `buttord`
 
@@ -20950,18 +21677,18 @@ Persian description (original help):
 `mode` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
 
 ```matlab
-m = mode(A)  یا  [m, f] = mode(A, dim)
+m = mode(A)  یا  [m, f, c] = mode(A, dim)
 ```
 
 Example:
 
 ```matlab
-[m, f] = mode([1 2 2 3 3 3])
+[m, f, c] = mode([1 1 2 2 3])
 ```
 
 Persian description (original help):
 
-> نما: پرتکرارترین مقدار (در تساوی کوچک‌ترین) و خروجی دوم فراوانی آن؛ ستون‌به‌ستون یا روی dim و 'all'. NaN شمرده نمی‌شود.
+> نما: پرتکرارترین مقدار (در تساوی کوچک‌ترین)، خروجی دوم فراوانی آن و خروجی سوم سلولی از همهٔ مقادیر هم‌فراوانی؛ ستون‌به‌ستون یا روی dim و 'all'. NaN شمرده نمی‌شود.
 
 ### `prctile`
 
@@ -23375,6 +24102,60 @@ Persian description (original help):
 
 > مدل خطی گام‌به‌گام از مدل ثابت با معیار Criterion (پیش‌فرض 'bic'، یا 'aic' و 'rsquared' و 'adjrsquared')؛ مدل چون fitlm است: Coefficients و Rsquared و RMSE و InModel و Formula، و predict(mdl, Xnew) پیش‌بینی می‌کند.
 
+### `ksdensity`
+
+`ksdensity` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[f, xi, bw] = ksdensity(x, pts, 'Kernel', kernel, 'Bandwidth', bw, 'Function', fun, 'Support', support)
+```
+
+Example:
+
+```matlab
+[f, xi] = ksdensity([0.1; -0.5; 1.2; 0.3; -1.1; 0.8; -0.2; 0.4; 1.5; -0.7])
+```
+
+Persian description (original help):
+
+> برآورد چگالی هسته‌ای نمونهٔ x (بردار تک‌متغیره یا ماتریس دو ستونی دومتغیره) در نقاط pts یا شبکهٔ پیش‌فرض ۱۰۰ نقطه‌ای؛ kernel یکی از 'normal' و 'box' و 'triangle' و 'epanechnikov' یا دستگیرهٔ تابع سفارشی است و همگی انحراف معیار واحد دارند. 'Bandwidth' پهنای پنجرهٔ هموارسازی است (پیش‌فرض: قاعدهٔ مرجع نرمال با مقیاس MAD) و bw همان را برمی‌گرداند. 'Function' یکی از 'pdf' و 'cdf' و 'survivor' و 'icdf' و 'cumhazard' است؛ 'Support' یکی از 'unbounded' و 'positive' و [L U] با تصحیح مرزی 'BoundaryCorrection' لگاریتمی (پیش‌فرض) یا بازتابی؛ 'Weights' وزن مشاهده‌ها و 'Censoring' سانسور راست با وزن‌های کاپلان-مایر است. مشاهدهٔ NaN نادیده گرفته می‌شود.
+
+### `randsample`
+
+`randsample` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = randsample(n, k) یا randsample(population, k, replacement, w)
+```
+
+Example:
+
+```matlab
+rng(7); y = randsample(10, 3)
+```
+
+Persian description (original help):
+
+> k مقدار تصادفی یکنواخت از 1 تا n یا از بردار population برمی‌گزیند؛ پیش‌فرض بی‌جایگذاری است و replacement=true جایگذاری را می‌گشاید. وزن w (نامنفی، هم‌طول population) فقط با جایگذاری می‌آید و احتمال گزینش هر عضو متناسب با وزنش است؛ عضو وزن‌صفر هرگز برگزیده نمی‌شود. خروجی عددی k×1 است و char سطر char. با rng(seed) بازتولیدپذیر است.
+
+### `datasample`
+
+`datasample` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[y, idx] = datasample(data, k, dim, 'Replace', tf, 'Weights', w)
+```
+
+Example:
+
+```matlab
+rng(7); [y, idx] = datasample([10 20 30 40], 2, 'Replace', false)
+```
+
+Persian description (original help):
+
+> k مشاهده از data برمی‌گزیند؛ پیش‌فرض با جایگذاری و در نخستین بعد ناتکی (ماتریس: سطرها) است و dim بعد را صریح می‌کند. 'Replace',false گزینش بی‌جایگذاری و 'Weights' احتمال متناسب با وزن می‌دهد، حتی بی‌جایگذاری. idx ستون شاخص‌هاست و y همان data(idx,:) یا data(:,idx) است. data عددی (حتی Nبعدی و sparse)، char، string، categorical، cell یا table است و NaN چون هر مقدار دیگری نمونه می‌شود. با rng(seed) بازتولیدپذیر است.
+
 ### `canoncorr`
 
 `canoncorr` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
@@ -23573,42 +24354,6 @@ Persian description (original help):
 
 > رگرسیون توبیت برای پاسخ سانسورشده: متغیر پنهان y* = b0 + Xb + sigma*eps و y مشاهده‌شده در بازهٔ [lower, upper] بریده می‌شود (پیش‌فرض lower=0 و upper=Inf). برآورد بیشینهٔ درست‌نمایی است و stats sigma و خطای معیار و p و شمار سانسورها را دارد.
 
-### `discretize`
-
-`discretize` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[bins, edges] = discretize(x, edges)  یا  discretize(x, nbins, 'IncludedEdge', 'right')
-```
-
-Example:
-
-```matlab
-bins = discretize([0.5 1.5 2.5 9], [0 1 2 3])
-```
-
-Persian description (original help):
-
-> هر عنصر x را در بازهٔ [edges(i), edges(i+1)) می‌نشاند و شمارهٔ بازه را می‌دهد؛ لبهٔ آخر در بازهٔ آخر می‌نشیند و بیرون از بازه‌ها و NaN و Inf مقدار NaN می‌گیرند، چنان‌که در متلب. با nbins لبه‌ها هم‌پهنا میان کمینه و بیشینهٔ x ساخته و برگردانده می‌شوند. 'IncludedEdge','right' بازه‌ها را (edges(i), edges(i+1)] می‌کند. شکل bins همان شکل x است.
-
-### `groupsummary`
-
-`groupsummary` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[summary, ugroups, counts] = groupsummary(groups, values, method)
-```
-
-Example:
-
-```matlab
-[s, g, n] = groupsummary([1 1 2 2], [10 20 30 50], 'mean')
-```
-
-Persian description (original help):
-
-> آمارهٔ هر گروه: groups برچسب هر مشاهده (عدد، ماتریس چندستونی برای گروه‌بندی چندکلیده، یا cellstr) و values ماتریس مشاهده×متغیر. method یکی از 'mean' (پیش‌فرض) و 'sum' و 'min' و 'max' و 'median' و 'std' و 'var' و 'count' و 'range' است؛ NaN در values نادیده گرفته می‌شود. ugroups گروه‌های یکتا به ترتیب مرتب و counts شمار هر گروه است؛ سطرهای summary هم‌ردیف ugroups‌اند.
-
 ### `lscov`
 
 `lscov` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
@@ -23751,7 +24496,7 @@ Example:
 
 Persian description (original help):
 
-> آزمون کولموگوروف-اسمیرنوف یک‌نمونه‌ای: ksstat بیشترین فاصلهٔ تابع توزیع تجربی x از CDF فرضی، p مقدار احتمال دقیق (توزیع kstwo) و cv مقدار بحرانی در سطح Alpha (پیش‌فرض 0.05) است؛ h=1 یعنی فرض صفر رد می‌شود. بی CDF نرمال استاندارد آزموده می‌شود؛ توزیع‌ها: 'norm' با mu و sigma، 'exp' با میانگین، 'unif' با a و b، 'lognorm' با mu و sigma و 'weibull' با مقیاس و شکل؛ یا ماتریس [x F(x)] به جای نام توزیع.
+> آزمون کولموگوروف-اسمیرنوف یک‌نمونه‌ای: ksstat بیشترین فاصلهٔ تابع توزیع تجربی x از CDF فرضی، p مقدار احتمال دقیق (توزیع kstwo) و cv مقدار بحرانی در سطح Alpha (پیش‌فرض 0.05) است؛ h=1 یعنی فرض صفر رد می‌شود. بی CDF نرمال استاندارد آزموده می‌شود؛ توزیع‌ها: 'norm' با mu و sigma، 'exp' با میانگین، 'unif' با a و b، 'lognorm' با mu و sigma و 'weibull' با مقیاس و شکل؛ یا ماتریس [x F(x)] به جای نام توزیع. گزینهٔ 'Tail' با 'unequal' (پیش‌فرض) و 'larger' و 'smaller' آزمون یک‌طرفه می‌سازد و گزینه‌ها به هر ترتیبی می‌آیند.
 
 ### `kstest2`
 
@@ -23866,7 +24611,7 @@ Persian description (original help):
 `adtest` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
 
 ```matlab
-[h, p, adstat, critval] = adtest(x, alpha)
+[h, p, adstat, critval] = adtest(x, 'Alpha', alpha, 'Distribution', dist)
 ```
 
 Example:
@@ -23877,14 +24622,14 @@ Example:
 
 Persian description (original help):
 
-> آزمون اندرسون-دارلینگ نرمال‌بودن با میانگین و واریانس برآوردی از خود نمونه: h یک است اگر فرض نرمال در سطح alpha (پیش‌فرض 0.05) رد شود، p مقدار احتمال، adstat آمارهٔ اسکالر تعدیل‌شدهٔ استفنز و critval مقدار بحرانی است. به دم‌های توزیع حساس‌تر از کولموگوروف-اسمیرنوف است.
+> آزمون اندرسون-دارلینگ با پارامترهای برآوردی از خود نمونه: dist یکی از 'norm' (پیش‌فرض) و 'exp' و 'ev' و 'logn' و 'weibull' است، h یک است اگر فرض توزیع در سطح alpha (پیش‌فرض 0.05) رد شود، p مقدار احتمال، adstat آمارهٔ اسکالر تعدیل‌شدهٔ استفنز و critval مقدار بحرانی است. مشاهدهٔ NaN نادیده گرفته می‌شود. به دم‌های توزیع حساس‌تر از کولموگوروف-اسمیرنوف است.
 
 ### `jbtest`
 
 `jbtest` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
 
 ```matlab
-[h, p, jbstat, critval] = jbtest(x, alpha)
+[h, p, jbstat, critval] = jbtest(x, alpha, mctol)
 ```
 
 Example:
@@ -23895,7 +24640,7 @@ Example:
 
 Persian description (original help):
 
-> آزمون جارک-برا نرمال‌بودن بر پایهٔ چولگی و کشیدگی: jbstat آمارهٔ اسکالر n/6*(S^2+(K-3)^2/4) و p دقیق از کای‌دو با دو درجهٔ آزادی و critval مقدار بحرانی در سطح alpha (پیش‌فرض 0.05) است.
+> آزمون جارک-برا نرمال‌بودن بر پایهٔ چولگی و کشیدگی: jbstat آمارهٔ اسکالر n/6*(S^2+(K-3)^2/4) و p دقیق از کای‌دو با دو درجهٔ آزادی (یا با mctol، مونت‌کارلوی بذردار با خطای استاندارد حداکثر mctol) و critval مقدار بحرانی در سطح alpha (پیش‌فرض 0.05؛ [] یعنی پیش‌فرض) است. مشاهدهٔ NaN نادیده گرفته می‌شود.
 
 ### `gevfit`
 
@@ -24435,43 +25180,7 @@ Example:
 
 Persian description (original help):
 
-> پرکردن مقدارهای گمشده (NaN) ستون‌به‌ستون: روش constant با مقدار، previous و next و nearest، درون‌یابی linear و spline (مکعبی طبیعی) و pchip (مکعبی یکنوا)، و movmean و movmedian با پنجره. 'SamplePoints' مختصات x، 'EndValues' رفتار شکاف‌های ابتدا/انتها ('none' و 'nearest' و 'extrap' یا عدد) و 'MaxGap' سقف طول شکاف پرشونده است.
-
-### `rmmissing`
-
-`rmmissing` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[y, removed, info] = rmmmissing(x, 'OutlierMethod', 'median')
-```
-
-Example:
-
-```matlab
-[y, removed] = rmmissing([1;2;NaN;100], 'OutlierMethod', 'median')
-```
-
-Persian description (original help):
-
-> حذف سطرهای (یا عنصرهای بردار و ستون‌های ماتریس با Dimension 2) دارای دست‌کم MinNumMissing مقدار گمشده (NaN و missing و NaT)؛ با OutlierMethod از median (MAD مقیاس‌شده) و quartiles (IQR) و mean (انحراف معیار) سطرهای پرت هم حذف می‌شوند و ThresholdFactor ضریب آستانه است. جدول نوع و زمان سطرش را نگه می‌دارد و removed ماسک حذف‌شده‌هاست.
-
-### `normalize`
-
-`normalize` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[y, info] = normalize(x, 'zscore', 'Dim', 1)
-```
-
-Example:
-
-```matlab
-[y, info] = normalize([1;2;3], 'zscore')
-```
-
-Persian description (original help):
-
-> نرمال‌سازی داده: zscore (میانگین/انحراف معیار)، robust (میانه/MAD)، center و scale، range به بازهٔ 'Range'، maxabs، norm و l1، iqr، mad و softmax؛ در راستای Dim (پیش‌فرض ستون‌ها) و NaN در آمار نادیده گرفته و خودش NaN می‌ماند. برش ثابت صفر می‌شود و مرکز و مقیاس به‌کاررفته در info گزارش می‌شود.
+> پرکردن مقدارهای گمشده (NaN) در بُعد نخست غیرتکین (یا dim داده‌شده): روش constant با مقدار اسکالر یا بردار ستونی، previous و next و nearest (تساوی فاصله با next)، درون‌یابی linear و spline (مکعبی not-a-knot) و pchip (مکعبی یکنوا) و makima، و movmean و movmedian با پنجرهٔ اسکالر یا [b f] در واحد SamplePoints. 'SamplePoints' مختصات x، 'EndValues' رفتار شکاف‌های ابتدا/انتها (پیش‌فرض 'extrap'؛ یا 'none'، روش پرکردن، یا عدد)، 'MaxGap' بیشینهٔ فاصلهٔ نمونه‌ای شکاف پرشونده و 'MissingLocations' ماسک منطقی گمشدگی است.
 
 ### `discretize2`
 
@@ -24598,6 +25307,168 @@ cv = dcovary([-1 -1; -1 1; 1 -1; 1 1], 'linear');
 Persian description (original help):
 
 > ماتریس کوواریانس برآورد ضرایب مدل برای طرح dCE: وارون X'*X با X = x2fx(dCE, model).
+
+### `normalize`
+
+`normalize` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[N, C, S] = normalize(A, dim, 'range', [0 1])
+```
+
+Example:
+
+```matlab
+[N, C, S] = normalize([1; 2; 3])
+```
+
+Persian description (original help):
+
+> نرمال‌سازی متلبی: پیش‌فرض zscore (میانگین صفر و انحراف معیار یک) در راستای نخستین بُعد ناتک‌عنصری یا dim داده‌شده؛ روش‌ها 'zscore' با نوع 'std' یا 'robust'، 'norm' با توان مثبت یا Inf، 'scale' با 'std' و 'mad' و 'first' و 'iqr' یا آرایه، 'range' به بازهٔ [a b]، 'center' با 'mean' و 'median' یا آرایه، 'medianiqr' و ترکیب 'center' و 'scale'. C و S چنان‌اند که N = (A - C) ./ S و برای دادهٔ تازه با 'center' و C و 'scale' و S بازبه‌کار می‌روند. NaN در آمار نادیده گرفته و خودش NaN می‌ماند؛ 'DataVariables' مال جدول است و رد می‌شود.
+
+### `findgroups`
+
+`findgroups` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[G, ID] = findgroups(A)
+```
+
+Example:
+
+```matlab
+[G, ID] = findgroups([20; 10; 20])
+```
+
+Persian description (original help):
+
+> شمارهٔ گروه هر عنصر و مقادیر یکتای مرتب؛ NaN گروه NaN می‌گیرد و در ID نیست. با چند متغیر گروه‌بندی، گروه‌ها ترکیب‌های یکتایند و [G, ID1, ..., IDN] برمی‌گردد.
+
+### `splitapply`
+
+`splitapply` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+Y = splitapply(func, X, G)
+```
+
+Example:
+
+```matlab
+Y = splitapply(@mean, [1;2;3;4], [1;1;2;2])
+```
+
+Persian description (original help):
+
+> X را به گروه‌های G (عددهای صحیح مثبت، هر عدد 1 تا N دست‌کم یک بار؛ NaN در G حذف می‌شود) می‌شکند، func را بر هر گروه می‌راند و خروجی‌ها را عمودی می‌چسباند. چند ورودی splitapply(func, X1, ..., XN, G) و چند خروجی [Y1, ..., YM] نیز هست؛ جدول پشتیبانی نمی‌شود.
+
+### `grouptransform`
+
+`grouptransform` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+B = grouptransform(A, groupvars, method)
+```
+
+Example:
+
+```matlab
+B = grouptransform([1;2;3;4], [1;1;2;2], 'meancenter')
+```
+
+Persian description (original help):
+
+> تبدیل گروهی ستون‌های A به ترتیب سطرهای اصلی؛ روش‌ها 'zscore' و 'norm' و 'meancenter' و 'rescale' و 'meanfill' و 'linearfill' یا دستگیرهٔ تابع (خروجی با بُعد نخست 1 تکرار می‌شود). 'ReplaceValues', false ستون‌های تبدیل‌شده را به A می‌افزاید و [B, BG] مقادیر گروه‌بندی هر سطر را نیز می‌دهد؛ جدول و groupbins پشتیبانی نمی‌شود.
+
+### `discretize`
+
+`discretize` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+Y = discretize(X, edges) | discretize(X, N) | discretize(X, edges, values) | discretize(X, edges, 'categorical'[, catnames])
+```
+
+Example:
+
+```matlab
+Y = discretize([0.5 1.5 9], [0 1 2], [10 20])
+```
+
+Persian description (original help):
+
+> هر عنصر X در بازهٔ [edges(i), edges(i+1)) می‌نشیند (بازهٔ آخر بسته) و شمارهٔ بازه، یا values(i)، یا ردهٔ ترتیبی برمی‌گردد؛ بیرون از بازه‌ها و NaN مقدار NaN یا <undefined> می‌گیرند. با N لبه‌ها هم‌پهنا میان کمینه و بیشینهٔ X ساخته می‌شوند و [Y, E] لبه‌ها را نیز می‌دهد. 'IncludedEdge','right' بازه‌ها را (edges(i), edges(i+1)] می‌کند (بازهٔ نخست بسته).
+
+### `groupsummary`
+
+`groupsummary` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+B = groupsummary(A, groupvars, method) | [B, BG, BC] = groupsummary(A, groupvars, groupbins, method) | G = groupsummary(T, groupvars, method, datavars)
+```
+
+Example:
+
+```matlab
+[B, BG, BC] = groupsummary([1;2;3;4], [1;1;2;2], 'mean')
+```
+
+Persian description (original help):
+
+> خلاصهٔ گروهی به قرارداد متلب: گروه‌ها ترکیب‌های یکتای مرتبِ متغیرهای گروه‌بندی‌اند و هر سطر خروجی یک گروه است. روش‌ها 'sum' و 'mean' و 'median' و 'mode' و 'var' و 'std' و 'min' و 'max' و 'range' و 'nummissing' و 'numunique' و 'nnz' و 'all'، سلولی از روش‌ها، یا دستگیرهٔ تابع (NaN در روش‌های نامی حذف می‌شود، در دستگیره نه). groupbins لبه‌ها یا شمار بازه‌ها یا 'none' است؛ 'IncludeMissingGroups' و 'IncludeEmptyGroups' و 'IncludedEdge' نیز هست. صورت جدولی جدول با GroupCount و ستون‌های <method>_<var> می‌دهد و datavars فقط مال جدول است.
+
+### `rmmissing`
+
+`rmmissing` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+R = rmmissing(A)  یا  [R, TF] = rmmissing(A, dim)  یا  R = rmmissing(A, 'MinNumMissing', n)  یا  R = rmmissing(T, 'DataVariables', vars)
+```
+
+Example:
+
+```matlab
+[R, TF] = rmmissing([1 NaN 3; 4 5 6], 2)
+```
+
+Persian description (original help):
+
+> حذف سطرها (dim=1) یا ستون‌های (dim=2) دارای دست‌کم n مقدار گمشده؛ بردار بی‌dim عنصرهای گمشده‌اش را از دست می‌دهد. گمشده یعنی NaN و <missing> و <undefined> و NaT و duration گمشده و '' در cellstr. TF ماسک حذف است (ستونی برای سطر، سطری برای ستون). در جدول فقط متغیرهای DataVariables بازرسی می‌شوند. افزونهٔ تراز: 'OutlierMethod' و خروجی سوم info.
+
+### `ismissing`
+
+`ismissing` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = ismissing(A)  یا  TF = ismissing(A, indicator)
+```
+
+Example:
+
+```matlab
+TF = ismissing({'a','','b'}, 'b')
+```
+
+Persian description (original help):
+
+> عنصرهای گمشده: NaN عددی، رشتهٔ <missing>، categorical ‏<undefined>، NaT، duration گمشده و '' در cellstr؛ برای جدول هر متغیر یک ستون منطقی می‌دهد. indicator مقدارهایی است که افزون بر گمشدهٔ استاندارد گمشده شمرده می‌شوند.
+
+### `standardizeMissing`
+
+`standardizeMissing` belongs to the Statistics and probability group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+B = standardizeMissing(A, indicators)  یا  B = standardizeMissing(T, indicators, 'DataVariables', vars)
+```
+
+Example:
+
+```matlab
+B = standardizeMissing({'a','N/A'}, 'N/A')
+```
+
+Persian description (original help):
+
+> مقادیر نگهبان را به گمشدهٔ استاندارد نوع داده بدل می‌کند: NaN عددی، <missing> رشته، <undefined> categorical، NaT، duration گمشده و '' در cellstr. در جدول شاخص‌های آمیخته {-99, 'N/A'} هر یک بر متغیر هم‌نوعش می‌نشیند.
 
 ## Cell arrays
 
@@ -29363,14 +30234,14 @@ Example:
 
 Persian description (original help):
 
-> هیستوگرام متنی: میلهٔ هر خانه با بازه و شمارش چاپ می‌شود. بی‌nbins شمار خانه‌ها قاعدهٔ Sturges است؛ 'BinWidth', w پهنای خانه و 'BinEdges', e لبه‌های دلخواه را می‌دهد و صورت histogram(x, edges) هم همان است. خانه‌ها [a,b) و خانهٔ آخر بسته است؛ NaN کنار گذاشته می‌شود.
+> هیستوگرام متنی: میلهٔ هر خانه با بازه و شمارش چاپ می‌شود. بی‌nbins شمار خانه‌ها قاعدهٔ Sturges است؛ 'BinWidth', w پهنای خانه و 'BinEdges', e لبه‌های دلخواه را می‌دهد و صورت histogram(x, edges) هم همان است. خانه‌ها [a,b) و خانهٔ آخر بسته است؛ NaN همیشه و Inf و -Inf نیز کنار گذاشته می‌شوند، مگر آنکه لبه‌ها صریحاً Inf یا -Inf داشته باشند که آنگاه در خانه‌ٔ کناری می‌نشینند، چنان‌که در متلب.
 
 ### `histcounts`
 
 `histcounts` belongs to the Industrial engineering toolbox group. Its call form is shown below together with a worked, self-contained example.
 
 ```matlab
-[counts, edges, centres] = histcounts(x, nbins)
+[counts, edges, bin] = histcounts(x, nbins)
 ```
 
 Example:
@@ -29381,7 +30252,7 @@ counts = histcounts([1 1 2 2 2 3 3 4], 4)
 
 Persian description (original help):
 
-> همان شمارش histogram بی‌چاپ نمودار: counts شمار هر خانه و edges لبه‌ها و centres مرکز خانه‌هاست؛ nbins یا لبه‌ها یا 'BinWidth' مانند histogram.
+> شمارش خانه‌های هیستوگرام متلب: counts شمار هر خانه، edges لبه‌ها و bin شاخص خانهٔ هر عنصر هم‌اندازهٔ x است (0 یعنی بیرون خانه‌ها، از جمله NaN). گزینه‌ها: 'BinWidth' و 'BinEdges' و 'BinLimits' و 'BinMethod' ‏(auto/scott/fd/integers/sturges/sqrt) و 'NumBins' و 'Normalization' ‏(count/probability/percentage/countdensity/pdf/cumcount/cdf با مخرج numel(x)). Inf و -Inf نادیده گرفته می‌شوند، مگر با لبه‌ٔ صریح هم‌نام که در خانه‌ٔ آخر یا نخست شمرده می‌شوند.
 
 ### `mcapability`
 
@@ -29508,6 +30379,60 @@ c = polycentroid(polyshape([0 2 2 0], [0 0 2 2]))
 Persian description (original help):
 
 > مرکز هندسی (مرکز جرم ورق یکنواخت) چندضلعی به صورت [x y].
+
+### `area`
+
+`area` belongs to the Industrial engineering toolbox group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+a = area(P)  یا  area(y)  یا  area(x, y)
+```
+
+Example:
+
+```matlab
+a = area(polyshape([0 2 2 0], [0 0 1 1]))
+```
+
+Persian description (original help):
+
+> برای polyshape مساحت عددی است (سوراخ کم و ناحیه‌های جدا جمع می‌شوند؛ آرایهٔ polyshape آرایهٔ هم‌اندازه می‌دهد). با ورودی عددی رسم مساحتی است و به رسم‌گر plot واگذار می‌شود (منحنی رسم می‌شود، ناحیهٔ پرشده در شکل متنی رندر نمی‌شود).
+
+### `perimeter`
+
+`perimeter` belongs to the Industrial engineering toolbox group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+p = perimeter(P)
+```
+
+Example:
+
+```matlab
+p = perimeter(polyshape([0 3 3 0], [0 0 4 4]))
+```
+
+Persian description (original help):
+
+> محیط polyshape: مجموع طول همهٔ مرزها (بیرونی و سوراخ‌ها)؛ آرایهٔ polyshape آرایهٔ هم‌اندازه می‌دهد.
+
+### `centroid`
+
+`centroid` belongs to the Industrial engineering toolbox group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+c = centroid(P)
+```
+
+Example:
+
+```matlab
+c = centroid(polyshape([0 2 2 0], [0 0 2 2]))
+```
+
+Persian description (original help):
+
+> مرکز هندسی polyshape به صورت [x y]؛ برای آرایهٔ polyshape هر سطر مرکز یک عنصر است.
 
 ### `polyintersect`
 
@@ -30263,7 +31188,7 @@ Example:
 
 Persian description (original help):
 
-> کوتاه‌ترین مسیر از مبدأ s: W(i,j) وزن یال جهت‌دار i به j است، Inf یعنی یالی نیست و وزن صفر یال واقعی است (NaN خطاست). method یکی از 'auto' (پیش‌فرض: بی‌وزن منفی دایکسترا با هیپ، وگرنه بلمن–فورد)، 'dijkstra' (با وزن منفی خطاست) و 'bellman' است؛ چرخهٔ منفی دست‌یافتنی از مبدأ خطاست. dist سطر فاصله‌ها از s است (Inf یعنی دست‌نیافتنی)، pred پیشین هر گره (0 برای s و دست‌نیافتنی)، path یک کوتاه‌ترین مسیر s تا t است ([] اگر t داده نشود یا دست‌نیافتنی باشد؛ t را می‌شود [] گذاشت و فقط روش داد) و info ساختار method/relaxations/reachable است. خروجی تکی همان dist است.
+> کوتاه‌ترین مسیر از مبدأ s: W(i,j) وزن یال جهت‌دار i به j است، Inf یعنی یالی نیست و وزن صفر یال واقعی است (NaN و ‎-Inf خطاست). method یکی از 'auto' (پیش‌فرض: بی‌وزن منفی دایکسترا با هیپ، وگرنه بلمن–فورد)، 'dijkstra' (با وزن منفی خطاست) و 'bellman' است؛ چرخهٔ منفی دست‌یافتنی از مبدأ خطاست. dist سطر فاصله‌ها از s است (Inf یعنی دست‌نیافتنی)، pred پیشین هر گره (0 برای s و دست‌نیافتنی)، path یک کوتاه‌ترین مسیر s تا t است ([] اگر t داده نشود یا دست‌نیافتنی باشد؛ t را می‌شود [] گذاشت و فقط روش داد) و info ساختار method/relaxations/reachable است. خروجی تکی همان dist است.
 
 ### `mstkruskal`
 
@@ -37443,6 +38368,946 @@ Persian description (original help):
 
 > بازده تا سررسید اوراق.
 
+## Text and strings
+
+### `strjust`
+
+`strjust` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+newStr = strjust(str, side)
+```
+
+Example:
+
+```matlab
+newStr = strjust('hi  ')
+```
+
+Persian description (original help):
+
+> تراز متن با جابه‌جایی فاصله‌های موجود؛ side یکی از 'left'، 'right' (پیش‌فرض)، 'center' است.
+
+### `textstats`
+
+`textstats` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+st = textstats(text)
+```
+
+Example:
+
+```matlab
+st = textstats('The cat sat. The dog ran fast!')
+```
+
+Persian description (original help):
+
+> آمار متن: شمار نویسه و واژه و جمله و بند، میانگین طول واژه و جمله، تنوع واژگانی، زمان خواندن (۲۰۰ واژه در دقیقه) و شاخص‌های خوانایی فلش و فلش-کینکید در یک ساختار. هجاها با قاعدهٔ گروه‌های واکه برآورد می‌شوند؛ برای متن فارسی شاخص خوانایی تقریبی است.
+
+### `levenshtein`
+
+`levenshtein` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[d, sim] = levenshtein(a, b)  یا  levenshtein(a, b, 'ignorecase')
+```
+
+Example:
+
+```matlab
+[d, sim] = levenshtein('kitten', 'sitting')
+```
+
+Persian description (original help):
+
+> فاصلهٔ ویرایش لونشتاین میان دو رشته (درج، حذف و جایگزینی با هزینهٔ یک) و شباهت نرمال‌شدهٔ sim = 1 - d/max(len) میان صفر و یک.
+
+### `neareststr`
+
+`neareststr` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[best, d, idx] = neareststr(word, candidates)
+```
+
+Example:
+
+```matlab
+[best, d] = neareststr('aple', {'apple', 'banana', 'grape'})
+```
+
+Persian description (original help):
+
+> نزدیک‌ترین رشته از فهرست نامزدها (cellstr یا string) بر پایهٔ فاصلهٔ ویرایش؛ در تساوی نخستین نامزد برنده است. خروجی‌ها: خود رشته، فاصله و اندیس یک‌مبنای آن.
+
+### `base64encode`
+
+`base64encode` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+s = base64encode(text)  یا  base64encode(bytes, true)
+```
+
+Example:
+
+```matlab
+s = base64encode('hello')
+```
+
+Persian description (original help):
+
+> رمزگذاری base64 (RFC 4648) متن با بایت‌های UTF-8 یا بردار بایت عددی 0 تا 255. ورودی دوم true الفبای امن برای URL (- و _) را برمی‌گزیند.
+
+### `base64decode`
+
+`base64decode` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+s = base64decode(text)  یا  base64decode(text, true)
+```
+
+Example:
+
+```matlab
+s = base64decode('aGVsbG8=')
+```
+
+Persian description (original help):
+
+> رمزگشایی سخت‌گیرانهٔ base64 به متن UTF-8؛ نویسهٔ بیرون از الفبا، padding نادرست یا دادهٔ غیر UTF-8 خطاست. فاصله‌های سفید نادیده گرفته می‌شوند و ورودی دوم true الفبای URL-safe را می‌پذیرد.
+
+### `urlencode`
+
+`urlencode` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+s = urlencode(text)
+```
+
+Example:
+
+```matlab
+s = urlencode('a b&c=d')
+```
+
+Persian description (original help):
+
+> رمزگذاری درصدی URL (RFC 3986): نویسه‌های بی‌قید A-Z a-z 0-9 - _ . ~ می‌مانند و باقی به صورت %XX بایت‌های UTF-8 درمی‌آیند؛ فاصله %20 است.
+
+### `urldecode`
+
+`urldecode` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+s = urldecode(text)
+```
+
+Example:
+
+```matlab
+s = urldecode('a%20b%26c%3Dd')
+```
+
+Persian description (original help):
+
+> رمزگشایی درصدی URL به متن UTF-8؛ + فاصله خوانده می‌شود (قرارداد فرم HTML) و گریز % ناقص یا دادهٔ غیر UTF-8 خطاست.
+
+### `extractBetween`
+
+`extractBetween` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+s = extractBetween(str, start, end)
+```
+
+Example:
+
+```matlab
+s = extractBetween('a[42]b', '[', ']')
+```
+
+Persian description (original help):
+
+> متن میان نخستین start و end پس از آن؛ مرزها رشته یا موقعیت عددی‌اند (اسکالر یا هم‌اندازهٔ str) و 'Boundaries','inclusive' مرزها را هم می‌آورد. اگر مرزی یافت نشود رشتهٔ تهی است. ورودی سلول رشته‌ای هم پذیرفته است و همان شکل برمی‌گردد.
+
+### `extractAfter`
+
+`extractAfter` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+s = extractAfter(str, pat)
+```
+
+Example:
+
+```matlab
+s = extractAfter('key=value', '=')
+```
+
+Persian description (original help):
+
+> متن پس از نخستین pat؛ pat رشته یا موقعیت عددی است (اسکالر یا هم‌اندازهٔ str). اگر یافت نشود رشتهٔ تهی است. ورودی سلول رشته‌ای هم پذیرفته است و همان شکل برمی‌گردد.
+
+### `extractBefore`
+
+`extractBefore` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+s = extractBefore(str, pat)
+```
+
+Example:
+
+```matlab
+s = extractBefore('key=value', '=')
+```
+
+Persian description (original help):
+
+> متن پیش از نخستین pat؛ pat رشته یا موقعیت عددی است (اسکالر یا هم‌اندازهٔ str). اگر یافت نشود رشتهٔ تهی است. ورودی سلول رشته‌ای هم پذیرفته است و همان شکل برمی‌گردد.
+
+### `insertAfter`
+
+`insertAfter` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+s = insertAfter(str, pat, new)
+```
+
+Example:
+
+```matlab
+s = insertAfter('ab', 'a', 'X')
+```
+
+Persian description (original help):
+
+> درج new پس از نخستین pat؛ pat رشته یا موقعیت عددی است. اگر pat یافت نشود متن دست‌نخورده برمی‌گردد. ورودی سلول رشته‌ای هم پذیرفته است و همان شکل برمی‌گردد.
+
+### `insertBefore`
+
+`insertBefore` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+s = insertBefore(str, pat, new)
+```
+
+Example:
+
+```matlab
+s = insertBefore('ab', 'b', 'X')
+```
+
+Persian description (original help):
+
+> درج new پیش از نخستین pat؛ pat رشته یا موقعیت عددی است. اگر pat یافت نشود متن دست‌نخورده برمی‌گردد. ورودی سلول رشته‌ای هم پذیرفته است و همان شکل برمی‌گردد.
+
+### `pad`
+
+`pad` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+s = pad(str, width, side, padCharacter)
+```
+
+Example:
+
+```matlab
+s = pad('42', 5, 'left')
+```
+
+Persian description (original help):
+
+> پرکردن تا پهنای width؛ بی‌width تا بلندترین عنصر پر می‌شود. side پیش‌فرض 'right' و 'left' و 'both' هم هست و نویسهٔ پرکننده پیش‌فرض فاصله است. متن بلندتر دست‌نخورده می‌ماند. ورودی سلول رشته‌ای هم پذیرفته است و همان شکل برمی‌گردد.
+
+### `reverse`
+
+`reverse` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+s = reverse(str)
+```
+
+Example:
+
+```matlab
+s = reverse('abc')
+```
+
+Persian description (original help):
+
+> وارونهٔ نویسه‌به‌نویسهٔ رشته؛ missing گمشده می‌ماند. ورودی سلول رشته‌ای هم پذیرفته است و همان شکل برمی‌گردد.
+
+### `tokenize`
+
+`tokenize` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[tokens, info] = tokenize(text, mode, n)
+```
+
+Example:
+
+```matlab
+[tokens, info] = tokenize('سلام دنیا! قیمت 3.14 تومان است.')
+```
+
+Persian description (original help):
+
+> توکن‌سازی متن فارسی و انگلیسی: حالت 'word' (پیش‌فرض) واژه‌ها را با نیم‌فاصله و آپاستروف یکپارچه نگه می‌دارد، عدد اعشاری را نمی‌شکند و هر نشانهٔ نگارشی را جدا می‌کند؛ 'sentence' جمله‌ها را با حفاظت از اختصارهایی چون Dr. جدا می‌کند؛ 'ngram' با n پنجرهٔ لغزان روی واژه‌ها می‌سازد. info شمار توکن یکتا و گونه‌های واژه/عدد/نشانه را دارد.
+
+### `tfidf`
+
+`tfidf` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[X, vocab, info] = tfidf(docs, 'Sublinear', true, 'MinDF', 2)
+```
+
+Example:
+
+```matlab
+[X, vocab] = tfidf({'cat dog cat', 'dog bird'})
+```
+
+Persian description (original help):
+
+> بردارسازی TF-IDF سندها (cellstr) با وزن‌دهی sklearn: idf = ln((1+N)/(1+df)) + 1 و نرمال‌سازی L2 هر سطر؛ هر سطر X یک سند و هر ستون یک اصطلاح از vocab است. گزینه‌ها: Sublinear (tf لگاریتمی)، MinDF، MaxFeatures، StopWords و NGram با 2 برای دوواژه‌ای‌ها. info بردار idf و df و طول سندها را دارد.
+
+### `word2vec`
+
+`word2vec` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[model, vocab, info] = word2vec(corpus, 'Dim', 50, 'Epochs', 30)
+```
+
+Example:
+
+```matlab
+[model, vocab] = word2vec({'king rules the land', 'queen rules the land', 'man walks home', 'woman walks home'}, 'Dim', 10, 'Epochs', 20)
+```
+
+Persian description (original help):
+
+> جاسازی واژه با skip-gram و نمونه‌گیری منفی (Mikolov) روی پیکرهٔ cellstr جمله‌ها یا یک متن؛ پنجرهٔ پویا، زیرنمونه‌گیری واژه‌های پرتکرار و بذر ثابت برای تکرارپذیری. مدل آموزش‌دیده پرس‌وجو هم می‌پذیرد: word2vec(model,'similar','king',5)، 'similarity' برای شباهت کسینوسی دو واژه و 'analogy' برای قیاس a-b+c.
+
+### `sentiment`
+
+`sentiment` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[score, label, info] = sentiment(text)
+```
+
+Example:
+
+```matlab
+[score, label] = sentiment('این فیلم خیلی خوب بود!')
+```
+
+Persian description (original help):
+
+> تحلیل احساسات واژگانی به روش VADER برای متن انگلیسی و فارسی: نفی، شدت‌دهنده‌ها (very، خیلی)، حروف بزرگ و علامت تعجب در امتیاز اثر می‌گذارند و score مرکب میان ‎-1‎ و 1 است؛ label یکی از positive و negative و neutral و info سهم هر قطب و واژه‌های شناخته‌شده را دارد.
+
+### `textclass`
+
+`textclass` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[model, info] = textclass(docs, labels, 'Method', 'bernoulli')
+```
+
+Example:
+
+```matlab
+[model, info] = textclass({'cat dog pet', 'stock bond market', 'dog puppy pet', 'bond trade market'}, {'animal', 'finance', 'animal', 'finance'})
+```
+
+Persian description (original help):
+
+> طبقه‌بندی متن با بیز ساده (چندجمله‌ای یا برنولی) و هموارسازی لاپلاس؛ info دقت بازجایگذاری و ماتریس درهم‌ریختگی را دارد. پیش‌بینی با همان تابع روی مدل: [label, probs, info] = textclass(model, doc) که probs پسین هر کلاس به ترتیب model.classes است.
+
+### `topicmodel`
+
+`topicmodel` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[model, theta, phi] = topicmodel(docs, K, 'Iterations', 300)
+```
+
+Example:
+
+```matlab
+[model, theta] = topicmodel({'cat dog pet cat', 'dog puppy pet', 'stock bond market', 'bond trade stock market'}, 2)
+```
+
+Persian description (original help):
+
+> مدل موضوعی LDA با نمونه‌گیری گیبس فروکاسته و پیشین‌های دیریشلهٔ Alpha و Beta؛ theta توزیع موضوع هر سند و phi توزیع واژهٔ هر موضوع است (سطرها جمع یک دارند) و model واژه‌های برتر هر موضوع و پرپلکسیتی آموزش را نگه می‌دارد. بذر ثابت نتیجه را تکرارپذیر می‌کند.
+
+### `summarizer`
+
+`summarizer` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[summary, idx, scores, info] = summarizer(text, 'Sentences', 3)
+```
+
+Example:
+
+```matlab
+[summary, idx] = summarizer('Cats sleep all day. Dogs bark at night. Cats and dogs are common pets. Stocks fell today.', 'Sentences', 2)
+```
+
+Persian description (original help):
+
+> خلاصه‌سازی استخراجی TextRank: جمله‌ها گره‌های گراف شباهت کسینوسی‌اند و PageRank مرکزیت هر جمله را می‌سنجد؛ گزینش با MMR (گزینهٔ Lambda) از تکرار جمله‌های هم‌معنا می‌کاهد و ترتیب اصلی جمله‌ها حفظ می‌شود. به‌جای Sentences می‌توان Ratio داد؛ idx اندیس یک‌مبنای جمله‌های برگزیده است.
+
+### `ner`
+
+`ner` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[entities, info] = ner(text)
+```
+
+Example:
+
+```matlab
+[entities, info] = ner('Dr. Sara Ahmadi paid $500 in Tehran on 2026-06-21.')
+```
+
+Persian description (original help):
+
+> شناسایی موجودیت نام‌دار فارسی و انگلیسی با قاعده و فرهنگ جغرافیایی: PERSON و ORG و LOC و DATE و MONEY و PERCENT و EMAIL و URL و PHONE. entities آرایهٔ ساختار با text و type و start و end یک‌مبنا در متن اصلی است و info شمار هر گونه را دارد؛ هم‌پوشانی‌ها با اولویت گونه و طول بزرگ‌تر حل می‌شوند.
+
+### `pos_tagger`
+
+`pos_tagger` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[tokens, tags, info] = pos_tagger(text)
+```
+
+Example:
+
+```matlab
+[tokens, tags] = pos_tagger('The quick cat runs quickly.')
+```
+
+Persian description (original help):
+
+> برچسب‌گذاری نقش دستوری (Universal POS) برای متن انگلیسی و فارسی با واژگان بسته، قواعد پسوندی (-ly قید، -ing فعل، -tion اسم؛ می‌/نمی‌ فعل، ها جمع، تر/ترین صفت) و قواعد بافت. tags هم‌طول tokens است و info شمار هر برچسب را دارد.
+
+### `spellcheck`
+
+`spellcheck` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[report, corrected, info] = spellcheck(text, dictionary)
+```
+
+Example:
+
+```matlab
+[report, corrected] = spellcheck('teh quik brown fox')
+```
+
+Persian description (original help):
+
+> غلط‌یابی و اصلاح متن انگلیسی و فارسی به روش Norvig: نامزدها با ویرایش‌های فاصلهٔ یک و در صورت نیاز دو ساخته و بر پایهٔ بسامد واژگان رتبه‌بندی می‌شوند؛ dictionary اختیاری (cellstr) به فرهنگ درونی افزوده می‌شود. report هر واژهٔ ناشناخته را با بهترین پیشنهاد و جای آن دارد و corrected متن اصلاح‌شده است.
+
+### `stemmer`
+
+`stemmer` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[stemmed, info] = stemmer(text, lang)
+```
+
+Example:
+
+```matlab
+stemmer('running cats relational')
+```
+
+Persian description (original help):
+
+> ریشه‌یابی: انگلیسی با الگوریتم Porter (گام‌های 1a تا 5b) و فارسی با ریشه‌یاب سبک (پیشوندهای می‌/نمی‌ و پسوندهای ها، گان، ترین، ضمایر ملکی) با نگهبان کمینهٔ ریشه و استثناهایی چون ایران و تهران. زبان هر واژه از خطش شناخته می‌شود مگر lang با 'en' یا 'fa' داده شود؛ ورودی cellstr خروجی cellstr می‌دهد.
+
+### `languagedetect`
+
+`languagedetect` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[lang, confidence, info] = languagedetect(text)
+```
+
+Example:
+
+```matlab
+[lang, confidence] = languagedetect('این یک متن فارسی برای تشخیص زبان است')
+```
+
+Persian description (original help):
+
+> تشخیص زبان متن: خط، فارسی را از عربی (پ چ گ ژ) و روسی و یونانی و چینی و ژاپنی و کره‌ای را جدا می‌کند و زبان‌های لاتین (en de fr es it pt nl tr) با فاصلهٔ پروفایل سه‌گرامی Cavnar-Trenkle و شواهد واژه‌های توقف رتبه‌بندی می‌شوند؛ confidence حاشیهٔ نرمال‌شدهٔ بهترین و دومین نامزد و info فهرست رتبه‌بندی‌شدهٔ نامزدها با امتیازشان است.
+
+### `readability`
+
+`readability` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[ease, grade, info] = readability(text)
+```
+
+Example:
+
+```matlab
+[ease, grade, info] = readability('The cat sat on the mat. The dog ran in the sun.')
+```
+
+Persian description (original help):
+
+> شاخص‌های خوانایی متن در یک گذر: Flesch Reading Ease و Flesch-Kincaid Grade و SMOG و Coleman-Liau و ARI و Gunning Fog و LIX، همراه شمار خام واژه و جمله و هجا و واژه‌های چندهجایی در info و سطح کیفی ease. برای متن غیرلاتین هجا برآوردی است و latinRatio در info این را نشان می‌دهد.
+
+### `regex2`
+
+`regex2` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[matches, starts, ends] = regex2(pattern, text, mode, flags)
+```
+
+Example:
+
+```matlab
+[matches, starts] = regex2('(?<word>[a-z]+)(?=ing)', 'running jumping', 'tokens')
+```
+
+Persian description (original help):
+
+> عبارت باقاعدهٔ پیشرفته با نگاه به جلو و عقب، گروه نام‌دار و پس‌مرجع: حالت 'match' همهٔ تطابق‌ها با جای یک‌مبنا، 'tokens' گروه‌های گیرنده (نام‌دارها آرایهٔ ساختار)، 'split' برش، 'replace' با جایگزین $1 و $name و 'test' آزمون منطقی است؛ پرچم‌ها ترکیبی از i و m و s و x. الگوی بازگشت فاجعه‌بار پیشاپیش رد می‌شود.
+
+### `stringdist`
+
+`stringdist` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[dist, sim, info] = stringdist(a, b, method)
+```
+
+Example:
+
+```matlab
+[dist, sim] = stringdist('MARTHA', 'MARHTA', 'jarowinkler')
+```
+
+Persian description (original help):
+
+> فاصلهٔ رشته با شش سنجه: levenshtein و damerau (دامراو-لونشتاین راستین با جابه‌جایی) و jaro و jarowinkler (تقویت پیشوند مشترک) و hamming و lcs؛ همیشه هر دو dist و sim برمی‌گردد و دو cellstr ماتریس فاصلهٔ زوجی می‌سازند. گزینهٔ 'ignorecase' بزرگی حروف را نادیده می‌گیرد.
+
+### `compose`
+
+`compose` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+str = compose(formatSpec, A)  یا  str = compose("%d.^2 = %d", X, Y)  یا  compose(txt)
+```
+
+Example:
+
+```matlab
+str = compose("%.8f", pi)
+```
+
+Persian description (original help):
+
+> داده را سطربه‌سطر با عملگرهای formatSpec قالب می‌زند؛ مقدار بیشتر از عملگر قالب را در ستون تازه تکرار می‌کند و عملگر بی‌مقدار دست‌نخورده می‌ماند. formatSpec رشته‌ای آرایهٔ رشته‌ای و نویسه‌ای سلول می‌دهد. compose(txt) توالی‌های گریز (\t و \n) را ترجمه می‌کند و عملگرها را نگه می‌دارد. پهنای ستاره‌ای %*d پشتیبانی نمی‌شود.
+
+### `matches`
+
+`matches` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = matches(str, pat)  یا  TF = matches(str, pat, 'IgnoreCase', true)
+```
+
+Example:
+
+```matlab
+TF = matches(["Mercury","Earth"], "Earth")
+```
+
+Persian description (original help):
+
+> درست است اگر همهٔ str با pat برابر باشد (نه زیررشته)؛ اگر pat آرایه باشد، برابری با هر عنصرش کافی است.
+
+### `extract`
+
+`extract` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+newStr = extract(str, pat)  یا  newStr = extract(str, pos)
+```
+
+Example:
+
+```matlab
+newStr = extract("banana", "a")
+```
+
+Persian description (original help):
+
+> همهٔ رخدادهای ناهم‌پوشان pat لفظی را به ترتیب متن برمی‌دارد؛ اسکالر ستونی می‌دهد و آرایه برای هر عنصر یک سطر و برای هر تطابق یک ستون (شمار تطابق همهٔ عنصرها باید برابر باشد). pos نویسهٔ جایگاه ۱-مبنا را می‌دهد. ورودی نویسه‌ای/سلولی سلول و رشته‌ای رشته می‌دهد؛ شیء pattern هنوز نیست.
+
+### `eraseBetween`
+
+`eraseBetween` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+newStr = eraseBetween(str, start, end)  یا  eraseBetween(str, 6, 12, 'Boundaries', 'exclusive')
+```
+
+Example:
+
+```matlab
+newStr = eraseBetween("Hello, world!", "Hello", "world")
+```
+
+Persian description (original help):
+
+> متن میان مرزها را پاک می‌کند؛ مرز متنی پیش‌فرض می‌ماند و مرز جایگاهی پیش‌فرض پاک می‌شود و 'Boundaries' هر دو را وارونه می‌کند. هر جفت مرز ناهم‌پوشان پاک می‌شود و مرز یافت‌نشده متن را دست‌نخورده می‌گذارد.
+
+### `replaceBetween`
+
+`replaceBetween` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+newStr = replaceBetween(str, start, end, newText)  یا  replaceBetween(str, 7, 11, 'A.')
+```
+
+Example:
+
+```matlab
+newStr = replaceBetween("The quick brown fox", "quick ", " fox", "red")
+```
+
+Persian description (original help):
+
+> متن میان مرزها را با newText جایگزین می‌کند؛ مرز متنی پیش‌فرض می‌ماند و مرز جایگاهی پیش‌فرض جایگزین می‌شود و 'Boundaries','inclusive'/'exclusive' هر دو را تحمیل می‌کند. start و end و newText اسکالر یا هم‌اندازهٔ str اند.
+
+### `isStringScalar`
+
+`isStringScalar` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+TF = isStringScalar(A)
+```
+
+Example:
+
+```matlab
+TF = isStringScalar("x")
+```
+
+Persian description (original help):
+
+> درست است فقط اگر A آرایهٔ رشته‌ای 1x1 باشد (رشتهٔ گمشدهٔ اسکالر هم شمرده می‌شود).
+
+### `convertCharsToStrings`
+
+`convertCharsToStrings` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+B = convertCharsToStrings(A)  یا  [B1,B2] = convertCharsToStrings(A1, A2)
+```
+
+Example:
+
+```matlab
+B = convertCharsToStrings('hello')
+```
+
+Persian description (original help):
+
+> بردار نویسه‌ای را رشتهٔ اسکالر و سلول بردارهای نویسه‌ای را آرایهٔ رشته‌ای هم‌اندازه می‌کند؛ هر نوع دیگر دست‌نخورده برمی‌گردد.
+
+### `convertStringsToChars`
+
+`convertStringsToChars` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+B = convertStringsToChars(A)  یا  [B1,B2] = convertStringsToChars(A1, A2)
+```
+
+Example:
+
+```matlab
+B = convertStringsToChars("hello")
+```
+
+Persian description (original help):
+
+> رشتهٔ اسکالر را بردار نویسه‌ای و آرایهٔ رشته‌ای دیگر را سلول بردارهای نویسه‌ای هم‌اندازه می‌کند؛ عنصر تهی و گمشده '' می‌شود و هر نوع دیگر دست‌نخورده برمی‌گردد.
+
+### `convertContainedStringsToChars`
+
+`convertContainedStringsToChars` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+B = convertContainedStringsToChars(A)
+```
+
+Example:
+
+```matlab
+B = convertContainedStringsToChars({"a", 4})
+```
+
+Persian description (original help):
+
+> آرایه‌های رشته‌ای را در هر ژرفای سلول یا ساختار به بردار نویسه‌ای/سلول بردارهای نویسه‌ای بدل می‌کند؛ بقیه دست‌نخورده برمی‌گردد.
+
+## عدد و ماتریس
+
+### `uint8`
+
+`uint8` belongs to the عدد و ماتریس group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = uint8(x)
+```
+
+Example:
+
+```matlab
+y = uint8(2.5)
+```
+
+Persian description (original help):
+
+> بدل‌کردن به کلاس uint8: گردکردن به نزدیک‌ترین (نیمه دور از صفر)، اشباع در بازهٔ کلاس، NaN به صفر.
+
+### `uint16`
+
+`uint16` belongs to the عدد و ماتریس group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = uint16(x)
+```
+
+Example:
+
+```matlab
+y = uint16(2.5)
+```
+
+Persian description (original help):
+
+> بدل‌کردن به کلاس uint16: گردکردن به نزدیک‌ترین (نیمه دور از صفر)، اشباع در بازهٔ کلاس، NaN به صفر.
+
+### `uint32`
+
+`uint32` belongs to the عدد و ماتریس group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = uint32(x)
+```
+
+Example:
+
+```matlab
+y = uint32(2.5)
+```
+
+Persian description (original help):
+
+> بدل‌کردن به کلاس uint32: گردکردن به نزدیک‌ترین (نیمه دور از صفر)، اشباع در بازهٔ کلاس، NaN به صفر.
+
+### `uint64`
+
+`uint64` belongs to the عدد و ماتریس group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = uint64(x)
+```
+
+Example:
+
+```matlab
+y = uint64(2.5)
+```
+
+Persian description (original help):
+
+> بدل‌کردن به کلاس uint64: گردکردن به نزدیک‌ترین (نیمه دور از صفر)، اشباع در بازهٔ کلاس، NaN به صفر.
+
+### `int8`
+
+`int8` belongs to the عدد و ماتریس group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = int8(x)
+```
+
+Example:
+
+```matlab
+y = int8(2.5)
+```
+
+Persian description (original help):
+
+> بدل‌کردن به کلاس int8: گردکردن به نزدیک‌ترین (نیمه دور از صفر)، اشباع در بازهٔ کلاس، NaN به صفر.
+
+### `int16`
+
+`int16` belongs to the عدد و ماتریس group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = int16(x)
+```
+
+Example:
+
+```matlab
+y = int16(2.5)
+```
+
+Persian description (original help):
+
+> بدل‌کردن به کلاس int16: گردکردن به نزدیک‌ترین (نیمه دور از صفر)، اشباع در بازهٔ کلاس، NaN به صفر.
+
+### `int32`
+
+`int32` belongs to the عدد و ماتریس group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = int32(x)
+```
+
+Example:
+
+```matlab
+y = int32(2.5)
+```
+
+Persian description (original help):
+
+> بدل‌کردن به کلاس int32: گردکردن به نزدیک‌ترین (نیمه دور از صفر)، اشباع در بازهٔ کلاس، NaN به صفر.
+
+### `int64`
+
+`int64` belongs to the عدد و ماتریس group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = int64(x)
+```
+
+Example:
+
+```matlab
+y = int64(2.5)
+```
+
+Persian description (original help):
+
+> بدل‌کردن به کلاس int64: گردکردن به نزدیک‌ترین (نیمه دور از صفر)، اشباع در بازهٔ کلاس، NaN به صفر.
+
+### `single`
+
+`single` belongs to the عدد و ماتریس group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = single(x)
+```
+
+Example:
+
+```matlab
+y = single(2.5)
+```
+
+Persian description (original help):
+
+> بدل‌کردن به کلاس single: گردکردن به نزدیک‌ترین (نیمه دور از صفر)، اشباع در بازهٔ کلاس، NaN به صفر.
+
+### `cast`
+
+`cast` belongs to the عدد و ماتریس group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = cast(x, type)  یا  y = cast(x, 'like', p)
+```
+
+Example:
+
+```matlab
+y = cast(300, 'uint8')
+```
+
+Persian description (original help):
+
+> بدل‌کردن x به کلاس نام‌برده یا کلاس نمونهٔ p.
+
+### `intmin`
+
+`intmin` belongs to the عدد و ماتریس group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = intmin  یا  y = intmin('uint8')
+```
+
+Example:
+
+```matlab
+y = intmin('int8')
+```
+
+Persian description (original help):
+
+> کوچک‌ترین مقدار کلاس صحیح (بی‌نام: int32).
+
+### `swapbytes`
+
+`swapbytes` belongs to the عدد و ماتریس group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = swapbytes(x)
+```
+
+Example:
+
+```matlab
+y = swapbytes(uint16(1))
+```
+
+Persian description (original help):
+
+> ترتیب بایت‌های هر عنصر آرایهٔ عددی را وارونه می‌کند و کلاس را نگه می‌دارد.
+
+### `typecast`
+
+`typecast` belongs to the عدد و ماتریس group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = typecast(x, type)
+```
+
+Example:
+
+```matlab
+y = typecast(uint8([1 0]), 'uint16')
+```
+
+Persian description (original help):
+
+> بایت‌های x را بی‌تغییر در کلاس تازه بازخوانی می‌کند (little-endian).
+
 ## Developer tools
 
 ### `releasecertificate`
@@ -41830,530 +43695,6 @@ Example:
 Persian description (original help):
 
 > مسیریابی شبکهٔ جاده‌ای: edges ماتریس [u v طولKm سرعتKmh] (سرعت اختیاری، پیش‌فرض DefaultSpeed=50) و مسیر بهینهٔ سریع‌ترین زمان یا کوتاه‌ترین مسافت با دایکسترا، و با 'Nodes' مختصات [lat lon] گره‌ها با A* و هیوریستیک هاورساین پذیرفتنی. 'K' مسیر جایگزین بی‌حلقه با الگوریتم ین در info.altPaths، 'Directed' گراف جهت‌دار و 'Avoid' شمارهٔ سطر یال‌های بسته است. info مسافت، زمان دقیقه، و جدول قطعه‌های مسیر را دارد.
-
-## Text and strings
-
-### `textstats`
-
-`textstats` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-st = textstats(text)
-```
-
-Example:
-
-```matlab
-st = textstats('The cat sat. The dog ran fast!')
-```
-
-Persian description (original help):
-
-> آمار متن: شمار نویسه و واژه و جمله و بند، میانگین طول واژه و جمله، تنوع واژگانی، زمان خواندن (۲۰۰ واژه در دقیقه) و شاخص‌های خوانایی فلش و فلش-کینکید در یک ساختار. هجاها با قاعدهٔ گروه‌های واکه برآورد می‌شوند؛ برای متن فارسی شاخص خوانایی تقریبی است.
-
-### `levenshtein`
-
-`levenshtein` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[d, sim] = levenshtein(a, b)  یا  levenshtein(a, b, 'ignorecase')
-```
-
-Example:
-
-```matlab
-[d, sim] = levenshtein('kitten', 'sitting')
-```
-
-Persian description (original help):
-
-> فاصلهٔ ویرایش لونشتاین میان دو رشته (درج، حذف و جایگزینی با هزینهٔ یک) و شباهت نرمال‌شدهٔ sim = 1 - d/max(len) میان صفر و یک.
-
-### `neareststr`
-
-`neareststr` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[best, d, idx] = neareststr(word, candidates)
-```
-
-Example:
-
-```matlab
-[best, d] = neareststr('aple', {'apple', 'banana', 'grape'})
-```
-
-Persian description (original help):
-
-> نزدیک‌ترین رشته از فهرست نامزدها (cellstr یا string) بر پایهٔ فاصلهٔ ویرایش؛ در تساوی نخستین نامزد برنده است. خروجی‌ها: خود رشته، فاصله و اندیس یک‌مبنای آن.
-
-### `base64encode`
-
-`base64encode` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-s = base64encode(text)  یا  base64encode(bytes, true)
-```
-
-Example:
-
-```matlab
-s = base64encode('hello')
-```
-
-Persian description (original help):
-
-> رمزگذاری base64 (RFC 4648) متن با بایت‌های UTF-8 یا بردار بایت عددی 0 تا 255. ورودی دوم true الفبای امن برای URL (- و _) را برمی‌گزیند.
-
-### `base64decode`
-
-`base64decode` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-s = base64decode(text)  یا  base64decode(text, true)
-```
-
-Example:
-
-```matlab
-s = base64decode('aGVsbG8=')
-```
-
-Persian description (original help):
-
-> رمزگشایی سخت‌گیرانهٔ base64 به متن UTF-8؛ نویسهٔ بیرون از الفبا، padding نادرست یا دادهٔ غیر UTF-8 خطاست. فاصله‌های سفید نادیده گرفته می‌شوند و ورودی دوم true الفبای URL-safe را می‌پذیرد.
-
-### `urlencode`
-
-`urlencode` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-s = urlencode(text)
-```
-
-Example:
-
-```matlab
-s = urlencode('a b&c=d')
-```
-
-Persian description (original help):
-
-> رمزگذاری درصدی URL (RFC 3986): نویسه‌های بی‌قید A-Z a-z 0-9 - _ . ~ می‌مانند و باقی به صورت %XX بایت‌های UTF-8 درمی‌آیند؛ فاصله %20 است.
-
-### `urldecode`
-
-`urldecode` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-s = urldecode(text)
-```
-
-Example:
-
-```matlab
-s = urldecode('a%20b%26c%3Dd')
-```
-
-Persian description (original help):
-
-> رمزگشایی درصدی URL به متن UTF-8؛ + فاصله خوانده می‌شود (قرارداد فرم HTML) و گریز % ناقص یا دادهٔ غیر UTF-8 خطاست.
-
-### `extractBetween`
-
-`extractBetween` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-s = extractBetween(str, start, end)
-```
-
-Example:
-
-```matlab
-s = extractBetween('a[42]b', '[', ']')
-```
-
-Persian description (original help):
-
-> متن میان نخستین start و end پس از آن؛ اگر مرزی یافت نشود رشتهٔ تهی است. ورودی سلول رشته‌ای هم پذیرفته است و همان شکل برمی‌گردد.
-
-### `extractAfter`
-
-`extractAfter` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-s = extractAfter(str, pat)
-```
-
-Example:
-
-```matlab
-s = extractAfter('key=value', '=')
-```
-
-Persian description (original help):
-
-> متن پس از نخستین pat؛ اگر یافت نشود رشتهٔ تهی است. ورودی سلول رشته‌ای هم پذیرفته است و همان شکل برمی‌گردد.
-
-### `extractBefore`
-
-`extractBefore` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-s = extractBefore(str, pat)
-```
-
-Example:
-
-```matlab
-s = extractBefore('key=value', '=')
-```
-
-Persian description (original help):
-
-> متن پیش از نخستین pat؛ اگر یافت نشود رشتهٔ تهی است. ورودی سلول رشته‌ای هم پذیرفته است و همان شکل برمی‌گردد.
-
-### `insertAfter`
-
-`insertAfter` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-s = insertAfter(str, pat, new)
-```
-
-Example:
-
-```matlab
-s = insertAfter('ab', 'a', 'X')
-```
-
-Persian description (original help):
-
-> درج new پس از نخستین pat؛ اگر pat یافت نشود متن دست‌نخورده برمی‌گردد. ورودی سلول رشته‌ای هم پذیرفته است و همان شکل برمی‌گردد.
-
-### `insertBefore`
-
-`insertBefore` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-s = insertBefore(str, pat, new)
-```
-
-Example:
-
-```matlab
-s = insertBefore('ab', 'b', 'X')
-```
-
-Persian description (original help):
-
-> درج new پیش از نخستین pat؛ اگر pat یافت نشود متن دست‌نخورده برمی‌گردد. ورودی سلول رشته‌ای هم پذیرفته است و همان شکل برمی‌گردد.
-
-### `pad`
-
-`pad` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-s = pad(str, width, side)
-```
-
-Example:
-
-```matlab
-s = pad('42', 5, 'left')
-```
-
-Persian description (original help):
-
-> پرکردن با فاصله تا پهنای width؛ side پیش‌فرض 'right' و 'left' و 'both' هم هست. متن بلندتر دست‌نخورده می‌ماند. ورودی سلول رشته‌ای هم پذیرفته است و همان شکل برمی‌گردد.
-
-### `reverse`
-
-`reverse` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-s = reverse(str)
-```
-
-Example:
-
-```matlab
-s = reverse('abc')
-```
-
-Persian description (original help):
-
-> وارونهٔ نویسه‌به‌نویسهٔ رشته. ورودی سلول رشته‌ای هم پذیرفته است و همان شکل برمی‌گردد.
-
-### `tokenize`
-
-`tokenize` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[tokens, info] = tokenize(text, mode, n)
-```
-
-Example:
-
-```matlab
-[tokens, info] = tokenize('سلام دنیا! قیمت 3.14 تومان است.')
-```
-
-Persian description (original help):
-
-> توکن‌سازی متن فارسی و انگلیسی: حالت 'word' (پیش‌فرض) واژه‌ها را با نیم‌فاصله و آپاستروف یکپارچه نگه می‌دارد، عدد اعشاری را نمی‌شکند و هر نشانهٔ نگارشی را جدا می‌کند؛ 'sentence' جمله‌ها را با حفاظت از اختصارهایی چون Dr. جدا می‌کند؛ 'ngram' با n پنجرهٔ لغزان روی واژه‌ها می‌سازد. info شمار توکن یکتا و گونه‌های واژه/عدد/نشانه را دارد.
-
-### `tfidf`
-
-`tfidf` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[X, vocab, info] = tfidf(docs, 'Sublinear', true, 'MinDF', 2)
-```
-
-Example:
-
-```matlab
-[X, vocab] = tfidf({'cat dog cat', 'dog bird'})
-```
-
-Persian description (original help):
-
-> بردارسازی TF-IDF سندها (cellstr) با وزن‌دهی sklearn: idf = ln((1+N)/(1+df)) + 1 و نرمال‌سازی L2 هر سطر؛ هر سطر X یک سند و هر ستون یک اصطلاح از vocab است. گزینه‌ها: Sublinear (tf لگاریتمی)، MinDF، MaxFeatures، StopWords و NGram با 2 برای دوواژه‌ای‌ها. info بردار idf و df و طول سندها را دارد.
-
-### `word2vec`
-
-`word2vec` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[model, vocab, info] = word2vec(corpus, 'Dim', 50, 'Epochs', 30)
-```
-
-Example:
-
-```matlab
-[model, vocab] = word2vec({'king rules the land', 'queen rules the land', 'man walks home', 'woman walks home'}, 'Dim', 10, 'Epochs', 20)
-```
-
-Persian description (original help):
-
-> جاسازی واژه با skip-gram و نمونه‌گیری منفی (Mikolov) روی پیکرهٔ cellstr جمله‌ها یا یک متن؛ پنجرهٔ پویا، زیرنمونه‌گیری واژه‌های پرتکرار و بذر ثابت برای تکرارپذیری. مدل آموزش‌دیده پرس‌وجو هم می‌پذیرد: word2vec(model,'similar','king',5)، 'similarity' برای شباهت کسینوسی دو واژه و 'analogy' برای قیاس a-b+c.
-
-### `sentiment`
-
-`sentiment` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[score, label, info] = sentiment(text)
-```
-
-Example:
-
-```matlab
-[score, label] = sentiment('این فیلم خیلی خوب بود!')
-```
-
-Persian description (original help):
-
-> تحلیل احساسات واژگانی به روش VADER برای متن انگلیسی و فارسی: نفی، شدت‌دهنده‌ها (very، خیلی)، حروف بزرگ و علامت تعجب در امتیاز اثر می‌گذارند و score مرکب میان ‎-1‎ و 1 است؛ label یکی از positive و negative و neutral و info سهم هر قطب و واژه‌های شناخته‌شده را دارد.
-
-### `textclass`
-
-`textclass` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[model, info] = textclass(docs, labels, 'Method', 'bernoulli')
-```
-
-Example:
-
-```matlab
-[model, info] = textclass({'cat dog pet', 'stock bond market', 'dog puppy pet', 'bond trade market'}, {'animal', 'finance', 'animal', 'finance'})
-```
-
-Persian description (original help):
-
-> طبقه‌بندی متن با بیز ساده (چندجمله‌ای یا برنولی) و هموارسازی لاپلاس؛ info دقت بازجایگذاری و ماتریس درهم‌ریختگی را دارد. پیش‌بینی با همان تابع روی مدل: [label, probs, info] = textclass(model, doc) که probs پسین هر کلاس به ترتیب model.classes است.
-
-### `topicmodel`
-
-`topicmodel` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[model, theta, phi] = topicmodel(docs, K, 'Iterations', 300)
-```
-
-Example:
-
-```matlab
-[model, theta] = topicmodel({'cat dog pet cat', 'dog puppy pet', 'stock bond market', 'bond trade stock market'}, 2)
-```
-
-Persian description (original help):
-
-> مدل موضوعی LDA با نمونه‌گیری گیبس فروکاسته و پیشین‌های دیریشلهٔ Alpha و Beta؛ theta توزیع موضوع هر سند و phi توزیع واژهٔ هر موضوع است (سطرها جمع یک دارند) و model واژه‌های برتر هر موضوع و پرپلکسیتی آموزش را نگه می‌دارد. بذر ثابت نتیجه را تکرارپذیر می‌کند.
-
-### `summarizer`
-
-`summarizer` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[summary, idx, scores, info] = summarizer(text, 'Sentences', 3)
-```
-
-Example:
-
-```matlab
-[summary, idx] = summarizer('Cats sleep all day. Dogs bark at night. Cats and dogs are common pets. Stocks fell today.', 'Sentences', 2)
-```
-
-Persian description (original help):
-
-> خلاصه‌سازی استخراجی TextRank: جمله‌ها گره‌های گراف شباهت کسینوسی‌اند و PageRank مرکزیت هر جمله را می‌سنجد؛ گزینش با MMR (گزینهٔ Lambda) از تکرار جمله‌های هم‌معنا می‌کاهد و ترتیب اصلی جمله‌ها حفظ می‌شود. به‌جای Sentences می‌توان Ratio داد؛ idx اندیس یک‌مبنای جمله‌های برگزیده است.
-
-### `ner`
-
-`ner` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[entities, info] = ner(text)
-```
-
-Example:
-
-```matlab
-[entities, info] = ner('Dr. Sara Ahmadi paid $500 in Tehran on 2026-06-21.')
-```
-
-Persian description (original help):
-
-> شناسایی موجودیت نام‌دار فارسی و انگلیسی با قاعده و فرهنگ جغرافیایی: PERSON و ORG و LOC و DATE و MONEY و PERCENT و EMAIL و URL و PHONE. entities آرایهٔ ساختار با text و type و start و end یک‌مبنا در متن اصلی است و info شمار هر گونه را دارد؛ هم‌پوشانی‌ها با اولویت گونه و طول بزرگ‌تر حل می‌شوند.
-
-### `pos_tagger`
-
-`pos_tagger` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[tokens, tags, info] = pos_tagger(text)
-```
-
-Example:
-
-```matlab
-[tokens, tags] = pos_tagger('The quick cat runs quickly.')
-```
-
-Persian description (original help):
-
-> برچسب‌گذاری نقش دستوری (Universal POS) برای متن انگلیسی و فارسی با واژگان بسته، قواعد پسوندی (-ly قید، -ing فعل، -tion اسم؛ می‌/نمی‌ فعل، ها جمع، تر/ترین صفت) و قواعد بافت. tags هم‌طول tokens است و info شمار هر برچسب را دارد.
-
-### `spellcheck`
-
-`spellcheck` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[report, corrected, info] = spellcheck(text, dictionary)
-```
-
-Example:
-
-```matlab
-[report, corrected] = spellcheck('teh quik brown fox')
-```
-
-Persian description (original help):
-
-> غلط‌یابی و اصلاح متن انگلیسی و فارسی به روش Norvig: نامزدها با ویرایش‌های فاصلهٔ یک و در صورت نیاز دو ساخته و بر پایهٔ بسامد واژگان رتبه‌بندی می‌شوند؛ dictionary اختیاری (cellstr) به فرهنگ درونی افزوده می‌شود. report هر واژهٔ ناشناخته را با بهترین پیشنهاد و جای آن دارد و corrected متن اصلاح‌شده است.
-
-### `stemmer`
-
-`stemmer` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[stemmed, info] = stemmer(text, lang)
-```
-
-Example:
-
-```matlab
-stemmer('running cats relational')
-```
-
-Persian description (original help):
-
-> ریشه‌یابی: انگلیسی با الگوریتم Porter (گام‌های 1a تا 5b) و فارسی با ریشه‌یاب سبک (پیشوندهای می‌/نمی‌ و پسوندهای ها، گان، ترین، ضمایر ملکی) با نگهبان کمینهٔ ریشه و استثناهایی چون ایران و تهران. زبان هر واژه از خطش شناخته می‌شود مگر lang با 'en' یا 'fa' داده شود؛ ورودی cellstr خروجی cellstr می‌دهد.
-
-### `languagedetect`
-
-`languagedetect` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[lang, confidence, info] = languagedetect(text)
-```
-
-Example:
-
-```matlab
-[lang, confidence] = languagedetect('این یک متن فارسی برای تشخیص زبان است')
-```
-
-Persian description (original help):
-
-> تشخیص زبان متن: خط، فارسی را از عربی (پ چ گ ژ) و روسی و یونانی و چینی و ژاپنی و کره‌ای را جدا می‌کند و زبان‌های لاتین (en de fr es it pt nl tr) با فاصلهٔ پروفایل سه‌گرامی Cavnar-Trenkle و شواهد واژه‌های توقف رتبه‌بندی می‌شوند؛ confidence حاشیهٔ نرمال‌شدهٔ بهترین و دومین نامزد و info فهرست رتبه‌بندی‌شدهٔ نامزدها با امتیازشان است.
-
-### `readability`
-
-`readability` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[ease, grade, info] = readability(text)
-```
-
-Example:
-
-```matlab
-[ease, grade, info] = readability('The cat sat on the mat. The dog ran in the sun.')
-```
-
-Persian description (original help):
-
-> شاخص‌های خوانایی متن در یک گذر: Flesch Reading Ease و Flesch-Kincaid Grade و SMOG و Coleman-Liau و ARI و Gunning Fog و LIX، همراه شمار خام واژه و جمله و هجا و واژه‌های چندهجایی در info و سطح کیفی ease. برای متن غیرلاتین هجا برآوردی است و latinRatio در info این را نشان می‌دهد.
-
-### `regex2`
-
-`regex2` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[matches, starts, ends] = regex2(pattern, text, mode, flags)
-```
-
-Example:
-
-```matlab
-[matches, starts] = regex2('(?<word>[a-z]+)(?=ing)', 'running jumping', 'tokens')
-```
-
-Persian description (original help):
-
-> عبارت باقاعدهٔ پیشرفته با نگاه به جلو و عقب، گروه نام‌دار و پس‌مرجع: حالت 'match' همهٔ تطابق‌ها با جای یک‌مبنا، 'tokens' گروه‌های گیرنده (نام‌دارها آرایهٔ ساختار)، 'split' برش، 'replace' با جایگزین $1 و $name و 'test' آزمون منطقی است؛ پرچم‌ها ترکیبی از i و m و s و x. الگوی بازگشت فاجعه‌بار پیشاپیش رد می‌شود.
-
-### `stringdist`
-
-`stringdist` belongs to the Text and strings group. Its call form is shown below together with a worked, self-contained example.
-
-```matlab
-[dist, sim, info] = stringdist(a, b, method)
-```
-
-Example:
-
-```matlab
-[dist, sim] = stringdist('MARTHA', 'MARHTA', 'jarowinkler')
-```
-
-Persian description (original help):
-
-> فاصلهٔ رشته با شش سنجه: levenshtein و damerau (دامراو-لونشتاین راستین با جابه‌جایی) و jaro و jarowinkler (تقویت پیشوند مشترک) و hamming و lcs؛ همیشه هر دو dist و sim برمی‌گردد و دو cellstr ماتریس فاصلهٔ زوجی می‌سازند. گزینهٔ 'ignorecase' بزرگی حروف را نادیده می‌گیرد.
 
 ## Time and place
 
@@ -46994,6 +48335,330 @@ Example:
 Persian description (original help):
 
 > فشار ماتریس بزرگ: A = G + n*I ساخته می‌شود که G نرمال استاندارد از default_rng(seed) است (پیش‌فرض n=300 و seed=42 و n میان 10 و 1200)؛ سپس چکسام ضرب ماتریسی، حل دستگاه با بردار یک‌ها و مانده‌اش، مقادیر تکین حدی و برآورد عدد شرطی و مقادیر ویژهٔ حدی بخش متقارن زمان‌گیری و وارسی می‌شود. ok یعنی ماندهٔ حل نسبت به n ناچیز و همهٔ ارقام متناهی‌اند و info زمان‌ها و بایت نظری را نیز دارد.
+
+### `ode113`
+
+`ode113` belongs to the Numerical calculus group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[t, y] = ode113(@(t, y) -y, [0 1], 1)  یا  sol = ode113(@f, tspan, y0, options)  یا  [t, y, te, ye, ie] = ode113(@f, tspan, y0, options)
+```
+
+Example:
+
+```matlab
+t, y] = ode113(@(t, y) -y, [0 1], 1)
+```
+
+Persian description (original help):
+
+> حل‌گر غیرسخت مرتبهٔ متغیر (در تراز Dormand-Prince مرتبهٔ ۸)؛ برای تلرانس تنگ و تابع گران از ode45 بهتر است. tspan و y0 و options (odeset) و خروجی sol یا [t, y, te, ye, ie] همان قاعدهٔ ode45 را دارند.
+
+### `ode78`
+
+`ode78` belongs to the Numerical calculus group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[t, y] = ode78(@(t, y) -y, [0 1], 1)  یا  sol = ode78(@f, tspan, y0, options)  یا  [t, y, te, ye, ie] = ode78(@f, tspan, y0, options)
+```
+
+Example:
+
+```matlab
+t, y] = ode78(@(t, y) -y, [0 1], 1)
+```
+
+Persian description (original help):
+
+> حل‌گر غیرسخت مرتبهٔ بالا (در تراز Dormand-Prince مرتبهٔ ۸)؛ برای تلرانس تنگ از ode45 بهتر است. رابطش همان ode45 است.
+
+### `ode89`
+
+`ode89` belongs to the Numerical calculus group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+[t, y] = ode89(@(t, y) -y, [0 1], 1)  یا  sol = ode89(@f, tspan, y0, options)  یا  [t, y, te, ye, ie] = ode89(@f, tspan, y0, options)
+```
+
+Example:
+
+```matlab
+t, y] = ode89(@(t, y) -y, [0 1], 1)
+```
+
+Persian description (original help):
+
+> حل‌گر غیرسخت مرتبهٔ بالا (در تراز Dormand-Prince مرتبهٔ ۸)؛ برای تلرانس بسیار تنگ. رابطش همان ode45 است.
+
+### `odeget`
+
+`odeget` belongs to the Numerical calculus group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+v = odeget(options, 'RelTol')  یا  v = odeget(options, 'AbsTol', 1e-9)
+```
+
+Example:
+
+```matlab
+ = odeget(odeset('RelTol', 1e-6), 'RelTol')
+```
+
+Persian description (original help):
+
+> مقدار گزینه را از ساختار odeset می‌خواند؛ تنظیم‌نشده [] یا مقدار پیش‌فرض داده‌شده است و نام به بزرگی حروف حساس نیست.
+
+### `odextend`
+
+`odextend` belongs to the Numerical calculus group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+solext = odextend(sol, odefun, tfinal)  یا  odextend(sol, [], tfinal)  یا  odextend(sol, odefun, tfinal, y0, options)
+```
+
+Example:
+
+```matlab
+ol2 = odextend(ode45(@(t, y) -y, [0 1], 1), @(t, y) -y, 2)
+```
+
+Persian description (original help):
+
+> جواب sol را با همان حل‌گر تا tfinal ادامه می‌دهد؛ odefun خالی تابع نخستین را از sol.extdata برمی‌دارد.
+
+### `bvp5c`
+
+`bvp5c` belongs to the Numerical calculus group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+sol = bvp5c(@ode, @bc, bvpinit([a b], y0))  یا  sol = bvp5c(@ode, @bc, solinit, options)
+```
+
+Example:
+
+```matlab
+ol = bvp5c(@(x, y) [y(2); -y(1)], @(ya, yb) [ya(1); yb(1) - sin(1)], bvpinit(linspace(0, 1, 5), [0; 1]))
+```
+
+Persian description (original help):
+
+> مسئلهٔ مقدار مرزی دو نقطه‌ای مرتبهٔ پنجم؛ solinit.parameters پارامتر ناشناخته می‌آورد و پاسخ در sol.parameters است. گزینه‌ها با bvpset است (FJacobian و BCJacobian هم).
+
+### `bvpget`
+
+`bvpget` belongs to the Numerical calculus group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+v = bvpget(options, 'RelTol')  یا  v = bvpget(options, 'AbsTol', 1e-9)
+```
+
+Example:
+
+```matlab
+ = bvpget(bvpset('RelTol', 1e-6), 'RelTol')
+```
+
+Persian description (original help):
+
+> مقدار گزینه را از ساختار bvpset می‌خواند؛ تنظیم‌نشده [] یا مقدار پیش‌فرض داده‌شده است.
+
+### `bvpxtend`
+
+`bvpxtend` belongs to the Numerical calculus group. Its call form is shown below together with a worked, self-contained example.
+
+```matlab
+solinit = bvpxtend(sol, xnew)  یا  bvpxtend(sol, xnew, ynew)  یا  bvpxtend(sol, xnew, 'linear')
+```
+
+Example:
+
+```matlab
+i = bvpxtend(bvp4c(@(x, y) [y(2); -y(1)], @(ya, yb) [ya(1); yb(1) - sin(1)], bvpinit(linspace(0, 1, 5), [0; 1])), 2, [sin(2); cos(2)])
+```
+
+Persian description (original help):
+
+> از جواب sol روی [a, b] حدس آغازین برای بازهٔ گسترش‌یافته تا xnew می‌سازد.
+
+### `interp3`
+
+`interp3` call form is shown below together with a worked, self-contained example.
+
+```matlab
+interp3(X, Y, Z, V, Xq, Yq, Zq[, method[, extrapval]]): درون‌یابی سه‌بعدی شبکه‌ای (meshgrid)؛ روش‌ها linear/nearest/cubic/makima/spline و spline/makima پیش‌فرض برون‌یابی می‌کنند.
+```
+
+Example:
+
+```matlab
+ = interp3(rand(2,2,2), 1.5, 1.5, 1.5)
+```
+
+Persian description (original help):
+
+> 
+
+### `interpn`
+
+`interpn` call form is shown below together with a worked, self-contained example.
+
+```matlab
+interpn(X1..Xn, V, Xq1..Xqn[, method[, extrapval]]): درون‌یابی N-بعدی شبکه‌ای (ndgrid)؛ روش‌ها linear/nearest/pchip/cubic/makima/spline.
+```
+
+Example:
+
+```matlab
+ = interpn([1 2], [1 2], [1 2; 3 4], 1.5, 1.5)
+```
+
+Persian description (original help):
+
+> 
+
+### `makima`
+
+`makima` call form is shown below together with a worked, self-contained example.
+
+```matlab
+makima(x, y[, xq]): درون‌یاب آکیمای اصلاح‌شده (pp)؛ y بردار یا ماتریس ستونی.
+```
+
+Example:
+
+```matlab
+q = makima(1:4, [1 4 9 16], 2.5)
+```
+
+Persian description (original help):
+
+> 
+
+### `griddatan`
+
+`griddatan` call form is shown below together with a worked, self-contained example.
+
+```matlab
+griddatan(x, v, xq[, method]): درون‌یابی پراکندهٔ N-بعدی؛ روش‌ها linear/nearest/natural.
+```
+
+Example:
+
+```matlab
+q = griddatan([0 0; 1 0; 0 1; 1 1], [1; 2; 3; 4], [0.5 0.5])
+```
+
+Persian description (original help):
+
+> 
+
+### `binostat`
+
+`binostat` call form is shown below together with a worked, self-contained example.
+
+```matlab
+[mean, variance] = binostat(n, p)
+```
+
+Example:
+
+```matlab
+m, v] = binostat(10, 0.3)
+```
+
+Persian description (original help):
+
+> میانگین و واریانس توزیع دوجمله‌ای: mean = n*p و variance = n*p*(1-p)؛ n و p عنصربه‌عنصر پخش می‌شوند و پارامتر نامعتبر (n منفی یا غیرصحیح، p بیرون از [0,1]) در هر دو خروجی NaN می‌دهد. خروجی تنها، میانگین است.
+
+### `weibpdf`
+
+`weibpdf` call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = weibpdf(x, a, b)
+```
+
+Example:
+
+```matlab
+ = weibpdf(1.5, 3, 2)
+```
+
+Persian description (original help):
+
+> چگالی وایبول با مقیاس a و شکل b (نام متلبی آن wblpdf است؛ این نام مستعار با همان قرارداد است). برای x<0 صفر و پارامتر نامعتبر NaN می‌دهد.
+
+### `weibcdf`
+
+`weibcdf` call form is shown below together with a worked, self-contained example.
+
+```matlab
+y = weibcdf(x, a, b)  یا  weibcdf(x, a, b, 'upper')
+```
+
+Example:
+
+```matlab
+ = weibcdf(1000, 1200, 2)
+```
+
+Persian description (original help):
+
+> توزیع تجمعی وایبول با مقیاس a و شکل b (نام متلبی آن wblcdf است؛ این نام مستعار با همان قرارداد است)؛ 'upper' دنبالهٔ بالا P(X > x) را می‌دهد و پارامتر نامعتبر NaN می‌دهد.
+
+### `weibinv`
+
+`weibinv` call form is shown below together with a worked, self-contained example.
+
+```matlab
+x = weibinv(p, a, b)
+```
+
+Example:
+
+```matlab
+ = weibinv(0.5, 3, 2)
+```
+
+Persian description (original help):
+
+> چندک وایبول با مقیاس a و شکل b (نام متلبی آن wblinv است؛ این نام مستعار با همان قرارداد است)؛ weibinv(0,a,b) صفر و weibinv(1,a,b) بی‌نهایت است و p بیرون از [0,1] یا پارامتر نامعتبر NaN می‌دهد.
+
+### `spy`
+
+`spy` call form is shown below together with a worked, self-contained example.
+
+```matlab
+spy(S)  یا  spy(S, 'r*')  یا  spy(S, 'r*', 2)  یا  spy(S, 3)
+```
+
+Example:
+
+```matlab
+py(sparse([1 0; 0 2]))
+```
+
+Persian description (original help):
+
+> الگوی تنکی ماتریس را نشان می‌دهد: جای هر ناصفر نشانگر و جای صفر خالی است و در پایان nz = nnz(S) می‌آید؛ S می‌تواند sparse یا چگال باشد. در تراز نمودار متنی است و رنگ و اندازهٔ نشانگر اثری بر متن ندارند.
+
+### `spparms`
+
+`spparms` call form is shown below together with a worked, self-contained example.
+
+```matlab
+values = spparms()  یا  [keys, values] = spparms()  یا  v = spparms('autommd')  یا  spparms('autommd', 0)  یا  spparms('default')
+```
+
+Example:
+
+```matlab
+ = spparms('autommd')
+```
+
+Persian description (original help):
+
+> پارامترهای حل‌گرهای sparse را می‌خواند و می‌نویسد: spumoni thr_rel thr_abs exact_d supernd rreduce wh_frac autommd autoamd piv_tol bandden umfpack؛ 'default' و 'tight' پیش‌تنظیم مستندند. در تراز مقدارها دقیق نگه داشته می‌شوند ولی حل‌گر هسته هنوز آن‌ها را نمی‌خواند.
 
 ## Other functions
 
