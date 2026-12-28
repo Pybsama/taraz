@@ -10402,6 +10402,9 @@ for _doc133, _min133 in (("MIGRATION-fa.md", 6),
 
 
 # --- phase 135: seeded parser fuzz, language errors only
+import sys as _sys135  # fuzz scripts live in fuzz/ (2026-12-28 layout)
+_sys135.path.insert(0, os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "fuzz"))
 import fuzz_parser as _fz135
 _rep135 = _fz135.run_fuzz(3000, 135)
 check("parser fuzz 3000 seeded cases, no unexpected exception",

@@ -40,9 +40,9 @@ witness script next to it (see any `*_witness.py` in
 | Path | What it is |
 |---|---|
 | `mr.py` | Interpreter core. Only touch it when the change is truly core. |
-| `ext_*.py` | Extension modules, auto-loaded by the core. New function families go in a new `ext_*.py` file — never edit someone else's module for an unrelated change. |
+| `ext/<family>/ext_*.py` | Extension modules, auto-loaded by the core. New function families go in a new `ext_*.py` file under the matching family folder (`ext/phase/`, `ext/compat/`, `ext/fuzz/`, or `ext/misc/`) — never edit someone else's module for an unrelated change. |
 | `aot.py` | Native-code compiler (`taraz build`). |
-| `test_*.py` | Guard tests. `test_mr.py` is the core suite. |
+| `tests/<family>/test_*.py` | Guard tests. `test_mr.py` in the root is the core suite. |
 | `samples/ie-course/` | IE course workflows (`.m`) with witness scripts. A solved course problem + witness is a perfect first PR. |
 | `samples/external/` | Real-world scripts used as compatibility evidence. |
 | `validation/` | NIST StRD reference validation. |

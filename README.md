@@ -166,8 +166,8 @@ grouped. If you are new, you only need four things:
 |---|---|
 | `mr.py` | The interpreter core — start here to understand Taraz |
 | `aot.py` | The native-code compiler behind `taraz build` |
-| `ext_*.py` | Extension modules, one per function family, auto-loaded by the core |
-| `test_*.py` | Guard tests; `python3 test_mr.py` runs the 1,864-test core suite |
+| `ext/<family>/ext_*.py` | Extension modules, one per function family, auto-loaded by the core |
+| `tests/<family>/test_*.py` | Guard tests; `python3 test_mr.py` runs the 1,864-test core suite |
 | [`samples/ie-course/`](samples/ie-course/) | Complete IE course workflows, each with an independent witness script |
 | [`samples/external/`](samples/external/) | Real-world external scripts Taraz is tested against |
 | [`validation/`](validation/) | NIST StRD reference validation |
