@@ -81,23 +81,54 @@ def register(H):
         btype = {"low": "lowpass", "high": "highpass",
                  "bandpass": "bandpass", "stop": "bandstop"}[ftype]
         requested = it._nout_stack[-1]
-        if requested >= 3:
-            z, p, k = make(n, wn, btype=btype, analog=analog,
-                           output="zpk")
-            if requested == 3:
-                return multi_out(it, [
-                    np.asarray(z).reshape(-1, 1),
-                    np.asarray(p).reshape(-1, 1),
-                    np.array([[complex(k)]]) if np.iscomplexobj(k)
-                    else np.array([[float(k)]])])
-            from scipy import signal
-            A, B, C, D = signal.zpk2ss(z, p, k)
-            return multi_out(it, [np.asarray(A, dtype=float),
-                                  np.asarray(B, dtype=float),
-                                  np.asarray(C, dtype=float),
-                                  np.asarray(D, dtype=float)])
-        b, den = make(n, wn, btype=btype, analog=analog,
-                      output="ba")
+        # Extreme designs (order 100 at Wn=0.999, analog Wn=1e308,
+        # Rp=1e308) overflow inside SciPy; surface that as a
+        # deliberate error, never a raw OverflowError leak
+        # (fuzz_lane2_129, err-68..73). Tiny Rp (below ~1e-15 dB)
+        # underflows eps to 0 inside SciPy and silently yields
+        # NaN coefficients/poles/gain in every output form, with
+        # RuntimeWarnings leaked to stderr; a non-finite result
+        # is the same deliberate error (fuzz_filters150).
+        import warnings
+
+        def finite(*arrs):
+            return all(np.all(np.isfinite(np.asarray(x)))
+                       for x in arrs)
+
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", RuntimeWarning)
+                if requested >= 3:
+                    z, p, k = make(n, wn, btype=btype,
+                                   analog=analog, output="zpk")
+                    if not finite(z, p, k):
+                        err(f"{name}: این طراحی شدنی نیست؛ مرتبه "
+                            "یا Wn یا Rp را در بازهٔ معقول‌تری بده")
+                    if requested == 3:
+                        return multi_out(it, [
+                            np.asarray(z).reshape(-1, 1),
+                            np.asarray(p).reshape(-1, 1),
+                            np.array([[complex(k)]])
+                            if np.iscomplexobj(k)
+                            else np.array([[float(k)]])])
+                    from scipy import signal
+                    A, B, C, D = signal.zpk2ss(z, p, k)
+                    if not finite(A, B, C, D):
+                        err(f"{name}: این طراحی شدنی نیست؛ مرتبه "
+                            "یا Wn یا Rp را در بازهٔ معقول‌تری بده")
+                    return multi_out(it, [
+                        np.asarray(A, dtype=float),
+                        np.asarray(B, dtype=float),
+                        np.asarray(C, dtype=float),
+                        np.asarray(D, dtype=float)])
+                b, den = make(n, wn, btype=btype, analog=analog,
+                              output="ba")
+        except (ValueError, OverflowError) as exc:
+            err(f"{name}: این طراحی شدنی نیست؛ مرتبه یا Wn یا Rp "
+                f"را در بازهٔ معقول‌تری بده ({exc})")
+        if not finite(b, den):
+            err(f"{name}: این طراحی شدنی نیست؛ مرتبه یا Wn یا Rp "
+                "را در بازهٔ معقول‌تری بده")
         b = np.asarray(b, dtype=float).ravel()
         den = np.asarray(den, dtype=float).ravel()
         width = max(len(b), len(den))
@@ -159,32 +190,52 @@ def register(H):
             den = coef("freqz2", rest.pop(0), "a")
         if den[0] == 0:
             err("freqz2: a(1) نباید صفر باشد")
+        # Strict forms (MATLAB freqz): (b,a), (b,a,n),
+        # (b,a,n,'whole'), (b,a,n,fs), (b,a,n,'whole',fs),
+        # (b,a,w), (b,a,f,fs). Contradictory combinations must
+        # error, never silently reinterpret an argument
+        # (fuzz_lane2_129, err-61..67: freqz2(b,a,4,1000,2000)
+        # used to return a 1-point response at f=2000).
         npts, w, fs, whole = 512, None, None, False
+        npts_set = False
         for pos, opt in enumerate(rest):
             t = text_of(opt)
             if t is not None:
-                if t.strip().lower() != "whole" or whole:
-                    err("freqz2: گزینهٔ متنی فقط 'whole' است")
+                if t.strip().lower() != "whole" or whole \
+                        or not npts_set:
+                    err("freqz2: 'whole' فقط پس از شمار نقطه‌ها "
+                        "می‌آید: freqz2(b, a, n, 'whole')")
                 whole = True
                 continue
             mat = real("freqz2", opt, "ورودی فرکانس")
-            if mat.size == 1 and w is None and fs is None \
-                    and not whole and pos == 0:
+            if mat.size == 0 and pos == 0:
+                # Empty frequency vector: MATLAB/SciPy return
+                # empty outputs, not an error (fuzz_filters150).
+                w = mat.ravel()
+            elif mat.size == 1 and pos == 0:
                 value = float(mat.ravel()[0])
-                if value != int(value) or value < 1:
-                    err("freqz2: شمار نقطه‌ها n عدد صحیح مثبت است")
+                if value != int(value) or value < 1 \
+                        or value > 10_000_000:
+                    # Uncapped n (e.g. 1e9) leaked a raw
+                    # MemoryError / OOM instead of a deliberate
+                    # error (fuzz_filters150).
+                    err("freqz2: شمار نقطه‌ها n عدد صحیح میان "
+                        "1 و 10000000 است")
                 npts = int(value)
-            elif mat.size == 1 and fs is None:
+                npts_set = True
+            elif mat.size == 1 and fs is None \
+                    and (npts_set or w is not None):
                 fs = float(mat.ravel()[0])
                 if not fs > 0:
                     err("freqz2: fs نرخ نمونه‌برداری مثبت است")
-            elif w is None:
+            elif mat.size != 1 and pos == 0:
                 if min(mat.shape) != 1:
                     err("freqz2: w بردار فرکانس‌هاست")
                 w = mat.ravel()
             else:
-                err("freqz2: ورودی‌ها b و a و شمار نقطه یا w و fs "
-                    "یا 'whole' اند")
+                err("freqz2: ورودی‌ها یکی از این صورت‌هاست: "
+                    "(b, a, n)، (b, a, n, 'whole')، (b, a, n, fs)، "
+                    "(b, a, n, 'whole', fs)، (b, a, w)، (b, a, f, fs)")
         if w is None:
             span = 2 * np.pi if whole else np.pi
             w = span * np.arange(npts) / npts
@@ -196,8 +247,16 @@ def register(H):
             freq = w
         kb = np.arange(len(b))
         ka = np.arange(len(den))
-        h = (np.exp(-1j * np.outer(w, kb)) @ b) \
-            / (np.exp(-1j * np.outer(w, ka)) @ den)
+        # Chunked rows: the full outer product is
+        # len(w) x len(b) complex, a memory blowup for long
+        # coefficient vectors at many frequencies
+        # (fuzz_filters150); chunking is bit-identical.
+        h = np.empty(len(w), dtype=complex)
+        for lo in range(0, len(w), 65536):
+            wc = w[lo:lo + 65536]
+            h[lo:lo + 65536] = \
+                (np.exp(-1j * np.outer(wc, kb)) @ b) \
+                / (np.exp(-1j * np.outer(wc, ka)) @ den)
         magdb = 20 * np.log10(np.maximum(np.abs(h), 1e-300))
         phase = np.angle(h)
         return multi_out(it, [h.reshape(-1, 1),

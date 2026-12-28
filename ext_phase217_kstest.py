@@ -27,8 +27,10 @@ def register(H):
                 err(f"{name}: {what} باید حقیقی باشد")
             a = a.real
         a = np.sort(a.ravel().astype(float))
-        if not np.all(np.isfinite(a)):
-            err(f"{name}: {what} باید متناهی باشد (NaN و Inf نه)")
+        # documented: NaN is missing and ignored (step 242)
+        a = a[~np.isnan(a)]
+        if a.size == 0 or not np.all(np.isfinite(a)):
+            err(f"{name}: {what} باید متناهی باشد (Inf نه)")
         return a
 
     def alpha_of(name, opts):
@@ -55,6 +57,11 @@ def register(H):
     def cdf_function(name, spec, params):
         """Return F(x) for a named distribution."""
         from scipy import special
+        spec = {"normal": "norm", "exponential": "exp",
+                "uniform": "unif", "lognormal": "lognorm"}.get(
+                    spec, spec)
+        if not all(math.isfinite(v) for v in params):
+            err("kstest: پارامترهای توزیع متناهی‌اند (NaN و Inf نه)")
         if spec == "norm":
             if len(params) == 0:
                 mu, sigma = 0.0, 1.0
@@ -73,8 +80,9 @@ def register(H):
             mu = params[0]
             if mu <= 0:
                 err("kstest: میانگین توزیع نمایی مثبت است")
-            return lambda x: np.where(x < 0, 0.0,
-                                      1 - np.exp(-x / mu))
+            return lambda x: np.where(
+                x < 0, 0.0,
+                1 - np.exp(-np.maximum(x, 0.0) / mu))
         if spec == "unif":
             if len(params) != 2:
                 err("kstest: توزیع 'unif' کران a و b می‌خواهد")
@@ -100,9 +108,11 @@ def register(H):
             a_scale, b_shape = params
             if a_scale <= 0 or b_shape <= 0:
                 err("kstest: پارامترهای 'weibull' مثبت‌اند")
-            return lambda x: np.where(
-                x < 0, 0.0,
-                1 - np.exp(-(x / a_scale) ** b_shape))
+            def weibull_cdf(x):
+                with np.errstate(over="ignore", invalid="ignore"):
+                    t = (np.maximum(x, 0.0) / a_scale) ** b_shape
+                return np.where(x < 0, 0.0, 1 - np.exp(-t))
+            return weibull_cdf
         err("kstest: توزیع شناخته نیست؛ یکی از 'norm' و 'exp' و "
             "'unif' و 'lognorm' و 'weibull' یا ماتریس [x F(x)] بده")
 
@@ -113,58 +123,130 @@ def register(H):
         x = sample("kstest", a[0])
         n = len(x)
         rest = list(a[1:])
-        # Split positional CDF specification from name-value pairs.
+        # Name-value pairs in any order (MathWorks contract):
+        # 'CDF' takes a distribution name (+ numeric parameters)
+        # or a two-column table; 'Alpha' and 'Tail' take one
+        # value each.
         cdf_spec = None
         cdf_params = []
-        if rest and text_of(rest[0]) is not None and \
-                text_of(rest[0]).strip().lower() == "cdf":
+        opts = {}
+        while rest:
+            key = text_of(rest[0])
+            if key is None:
+                err("kstest: گزینه‌ها نام-مقدارند: 'CDF' و "
+                    "'Alpha' و 'Tail'")
+            key = key.strip().lower()
             rest.pop(0)
-            if not rest:
-                err("kstest: پس از 'CDF' نام توزیع یا ماتریس "
-                    "[x F(x)] می‌آید")
-            cdf_spec = rest.pop(0)
-            while rest and text_of(rest[0]) is None:
-                try:
-                    cdf_params.append(float(scalar(rest.pop(0))))
-                except EvalError:
-                    err("kstest: پارامترهای توزیع اسکالرند")
-        opts = name_value("kstest", rest, ["Alpha", "Tail"])
-        alpha = alpha_of("kstest", opts)
-        if "Tail" in opts:
-            t = text_of(opts["Tail"])
-            if t is None or t.strip().lower() != "unequal":
-                err("kstest: فقط Tail برابر 'unequal' (دوطرفه) "
-                    "پشتیبانی می‌شود")
+            if key in opts or (key == "cdf" and cdf_spec is not None):
+                err(f"kstest: گزینهٔ '{key}' دوبار داده شده است")
+            if key == "cdf":
+                if not rest:
+                    err("kstest: پس از 'CDF' نام توزیع یا ماتریس "
+                        "[x F(x)] می‌آید")
+                cdf_spec = rest.pop(0)
+                while rest and text_of(rest[0]) is None:
+                    try:
+                        cdf_params.append(float(scalar(rest.pop(0))))
+                    except EvalError:
+                        err("kstest: پارامترهای توزیع اسکالرند")
+            elif key in ("alpha", "tail"):
+                if not rest:
+                    err(f"kstest: پس از '{key}' مقدارش می‌آید")
+                opts[key] = rest.pop(0)
+            else:
+                err(f"kstest: گزینهٔ '{key}' شناخته نیست؛ "
+                    "گزینه‌ها: CDF، Alpha، Tail")
+        alpha = 0.05
+        if "alpha" in opts:
+            try:
+                alpha = float(scalar(opts["alpha"]))
+            except EvalError:
+                err("kstest: Alpha عددی میان 0 و 1 است")
+            if not 0 < alpha < 1:
+                err("kstest: Alpha میان 0 و 1 است")
+        tail = "unequal"
+        if "tail" in opts:
+            t = text_of(opts["tail"])
+            if t is None or t.strip().lower() not in (
+                    "unequal", "larger", "smaller"):
+                err("kstest: Tail یکی از 'unequal' و 'larger' و "
+                    "'smaller' است")
+            tail = t.strip().lower()
         if cdf_spec is None:
             F = cdf_function("kstest", "norm", [])
         elif text_of(cdf_spec) is not None:
             F = cdf_function("kstest",
                              text_of(cdf_spec).strip().lower(),
                              cdf_params)
+        elif type(cdf_spec).__name__ == "CellArray" \
+                and cdf_spec.data \
+                and hasattr(cdf_spec.data[0][0], "params"):
+            # documented cell form {@cdf, p1, p2, ...} (step 242)
+            flat = [cdf_spec.data[r][c]
+                    for r in range(cdf_spec.shape[0])
+                    for c in range(cdf_spec.shape[1])]
+            handle, params = flat[0], flat[1:]
+            if cdf_params:
+                err("kstest: با سلول CDF پارامتر جدا داده "
+                    "نمی‌شود")
+
+            def F(v, handle=handle, params=params):
+                out = it.call_handle(
+                    handle,
+                    [np.asarray(v, dtype=float).reshape(1, -1)]
+                    + list(params), 1)
+                vals = np.asarray(out, dtype=float).ravel()
+                if len(vals) != len(v):
+                    vals = np.array([
+                        float(scalar(it.call_handle(
+                            handle,
+                            [np.array([[float(p)]])]
+                            + list(params), 1)))
+                        for p in v])
+                return vals
         else:
             table = as_array(cdf_spec)
             if not isinstance(table, np.ndarray) \
                     or table.ndim != 2 or table.shape[1] != 2 \
                     or table.shape[0] < 1:
                 err("kstest: ماتریس CDF دو ستون [x F(x)] دارد")
+            if np.iscomplexobj(table) and np.any(table.imag != 0):
+                err("kstest: ماتریس CDF حقیقی است")
             table = np.asarray(table, dtype=float)
             if cdf_params:
                 err("kstest: با ماتریس CDF پارامتر جدا داده "
                     "نمی‌شود")
+            if not np.all(np.isfinite(table)):
+                err("kstest: ماتریس CDF متناهی است (NaN و Inf نه)")
             xs, fs = table[:, 0], table[:, 1]
-            if np.any(np.diff(xs) < 0):
-                err("kstest: ستون x ماتریس CDF صعودی است")
+            if np.any(np.diff(xs) <= 0):
+                err("kstest: ستون x ماتریس CDF اکیداً صعودی است")
             if np.any((fs < 0) | (fs > 1)) \
                     or np.any(np.diff(fs) < 0):
                 err("kstest: ستون F(x) نامنزولی و در [0, 1] است")
-            F = lambda v: np.interp(v, xs, fs, left=0.0, right=1.0)
+            if x[0] < xs[0] or x[-1] > xs[-1]:
+                err("kstest: همهٔ مقادیر x باید در بازهٔ ستون "
+                    "نخست ماتریس CDF باشند")
+            F = lambda v: np.interp(v, xs, fs)
         cdf_vals = np.clip(np.asarray(F(x), dtype=float), 0, 1)
         ecdf_after = np.arange(1, n + 1) / n
         ecdf_before = np.arange(0, n) / n
-        d = float(max(np.max(ecdf_after - cdf_vals),
-                      np.max(cdf_vals - ecdf_before)))
-        p = min(max(ks_pvalue(d, n), 0.0), 1.0)
-        cv = ks_critical(alpha, n)
+        d_plus = float(np.max(ecdf_after - cdf_vals))
+        d_minus = float(np.max(cdf_vals - ecdf_before))
+        if tail == "unequal":
+            d = max(d_plus, d_minus)
+            p = ks_pvalue(d, n)
+            cv = ks_critical(alpha, n)
+        else:
+            # One-sided (MathWorks): 'larger' statistic is
+            # max[S(x) - F(x)], 'smaller' is max[F(x) - S(x)];
+            # exact p and cv from the one-sided KS law (ksone,
+            # as in scipy.stats.kstest alternative greater/less).
+            from scipy.stats import ksone
+            d = d_plus if tail == "larger" else d_minus
+            p = float(ksone.sf(d, n))
+            cv = float(ksone.ppf(1 - alpha, n))
+        p = min(max(p, 0.0), 1.0)
         h = p <= alpha
         return multi_out(it, [logical_scalar(h),
                               np.array([[p]]), np.array([[d]]),
@@ -193,20 +275,26 @@ def register(H):
         diff = cdf_x - cdf_y
         d_plus = float(np.max(diff))
         d_minus = float(np.max(-diff))
-        from scipy.stats import ks_2samp
+        # documented asymptotic p (step 242):
+        # lambda = (sqrt(n) + 0.12 + 0.11/sqrt(n)) * D with
+        # n = n1*n2/(n1+n2); two-sided Kolmogorov series,
+        # one-sided exp(-2 lambda^2)
+        ne = len(x) * len(y) / (len(x) + len(y))
         if tail == "unequal":
             d = max(d_plus, d_minus)
-            p = float(ks_2samp(x, y, alternative="two-sided",
-                               method="auto").pvalue)
         elif tail == "larger":
             # CDF of x larger than CDF of y (x stochastically smaller)
             d = d_plus
-            p = float(ks_2samp(x, y, alternative="greater",
-                               method="auto").pvalue)
         else:
             d = d_minus
-            p = float(ks_2samp(x, y, alternative="less",
-                               method="auto").pvalue)
+        lam = (math.sqrt(ne) + 0.12 + 0.11 / math.sqrt(ne)) * d
+        if tail == "unequal":
+            j = np.arange(1, 102)
+            p = float(2 * np.sum(
+                (-1) ** (j - 1)
+                * np.exp(-2 * lam ** 2 * j ** 2)))
+        else:
+            p = float(math.exp(-2 * lam ** 2))
         p = min(max(p, 0.0), 1.0)
         return multi_out(it, [logical_scalar(p <= alpha),
                               np.array([[p]]), np.array([[d]])])
@@ -224,7 +312,10 @@ def register(H):
                    "آزموده می‌شود؛ توزیع‌ها: 'norm' با mu و sigma، "
                    "'exp' با میانگین، 'unif' با a و b، 'lognorm' با "
                    "mu و sigma و 'weibull' با مقیاس و شکل؛ یا "
-                   "ماتریس [x F(x)] به جای نام توزیع.\n"
+                   "ماتریس [x F(x)] به جای نام توزیع. گزینهٔ 'Tail' با "
+                   "'unequal' (پیش‌فرض) و 'larger' و 'smaller' "
+                   "آزمون یک‌طرفه می‌سازد و گزینه‌ها به هر ترتیبی "
+                   "می‌آیند.\n"
                    "مثال: [h, p, ksstat, cv] = kstest("
                    "[-0.5; 0.1; 0.3; 1.2])",
                    (-1, 4), cat),
@@ -232,8 +323,8 @@ def register(H):
                     "[h, p, ksstat] = kstest2(x, y)\n"
                     "آزمون کولموگوروف-اسمیرنوف دونمونه‌ای برابری "
                     "توزیع x و y: ksstat بیشترین فاصلهٔ دو تابع "
-                    "توزیع تجربی و p مقدار احتمال (دقیق برای نمونهٔ "
-                    "کوچک) است. گزینه‌ها: 'Alpha' (پیش‌فرض 0.05) و "
+                    "توزیع تجربی و p مقدار احتمال مجانبی مستند "
+                    "است. گزینه‌ها: 'Alpha' (پیش‌فرض 0.05) و "
                     "'Tail' با 'unequal' (پیش‌فرض) و 'larger' "
                     "(CDF ایکس بزرگ‌تر) و 'smaller'.\n"
                     "مثال: [h, p, ksstat] = kstest2([1; 2; 3], "

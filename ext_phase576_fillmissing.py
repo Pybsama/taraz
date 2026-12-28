@@ -1,14 +1,40 @@
-"""Phase 576: fillmissing -- fill missing values (MATLAB semantics+).
+"""Phase 576: fillmissing -- fill missing values (MATLAB semantics).
 
-Methods: constant, previous, next, nearest, linear, spline (natural
-cubic), pchip (monotone Fritsch-Carlson cubic), movmean/movmedian
-(window).  'SamplePoints' gives the x coordinates for interpolation,
-'EndValues' controls leading/trailing gaps (none/nearest/extrap/
-constant value), and 'MaxGap' leaves gaps longer than k samples
-unfilled.  Works columnwise on matrices, preserves vector
-orientation, and reports filled/remaining counts.
+Step 142 (Plan-2 lane 2): rewritten against the MathWorks contract
+after seeded differential fuzzing vs SciPy (PchipInterpolator /
+CubicSpline not-a-knot) and the documented EndValues/MaxGap rules
+found the previous implementation diverging in most regimes:
+
+- 'EndValues' defaults to 'extrap' for every method (linear/spline/
+  pchip/makima ends are extrapolated, previous leaves a leading gap,
+  next leaves a trailing gap); it also accepts 'previous'/'next'
+  and any non-moving method, not only none/nearest/extrap/scalar.
+- 'MaxGap' is a distance in SamplePoints units: interior gap size
+  is the sample-point distance between the surrounding non-missing
+  values (y=[25 NaN NaN 100], default points: gap 3, not 2); an
+  end cluster's size is measured from the data edge to the nearest
+  non-missing sample point, and a single end value has gap 0.
+  Non-integer MaxGap is legal.
+- 'nearest' ties go to the next value (equidistant defaults next).
+- 'spline' is the not-a-knot cubic spline (as interp1 'spline'),
+  not a natural spline; 'pchip' uses the shape-preserving
+  Fritsch-Carlson derivatives including the one-sided endpoint
+  formula (SciPy PchipInterpolator, same algorithm as MATLAB).
+- 'makima' (modified Akima) is a documented method and now works.
+- Moving windows: scalar window w covers sample points in
+  [t-w/2, t+w/2) (backward inclusive, forward exclusive), so an
+  even window is centred on the current and previous elements and
+  contains w points, not w+1; a two-element [b f] window covers
+  [t-b, t+f] in SamplePoints units.
+- A positional dim (1 or 2) is accepted; default is the first
+  non-singleton dimension. 'constant' accepts a per-column (per
+  operating-slice) vector. 'MissingLocations' logical mask is
+  accepted and cannot combine with 'MaxGap'.
+
+Taraz extension kept: the second output is an info struct
+(method/filled/remaining/missingBefore) instead of MATLAB's
+logical TF array; existing Taraz scripts rely on it.
 """
-import math
 
 
 def register(H):
@@ -17,146 +43,142 @@ def register(H):
     StructArray = H["StructArray"]
     CAT = "آمار و احتمال"
     METHODS = ("constant", "previous", "next", "nearest", "linear",
-               "spline", "pchip", "movmean", "movmedian")
+               "spline", "pchip", "makima", "movmean", "movmedian")
+    END_METHODS = ("previous", "next", "nearest", "linear",
+                   "spline", "pchip", "makima", "constant")
+    PchipInterpolator = H["lazy_attr"](
+        "scipy.interpolate", "PchipInterpolator")
+    CubicSpline = H["lazy_attr"]("scipy.interpolate", "CubicSpline")
+    CubicHermiteSpline = H["lazy_attr"](
+        "scipy.interpolate", "CubicHermiteSpline")
 
     def num(x):
         return np.array([[float(x)]])
 
-    def natural_spline(x, y, xq):
-        n = len(x)
-        if n < 3:
-            return np.interp(xq, x, y)
-        h = np.diff(x)
-        # solve for second derivatives (natural: ends zero)
-        A = np.zeros((n, n))
-        rhs = np.zeros(n)
-        A[0, 0] = A[-1, -1] = 1.0
-        for i in range(1, n - 1):
-            A[i, i - 1] = h[i - 1]
-            A[i, i] = 2 * (h[i - 1] + h[i])
-            A[i, i + 1] = h[i]
-            rhs[i] = 6 * ((y[i + 1] - y[i]) / h[i]
-                          - (y[i] - y[i - 1]) / h[i - 1])
-        m = np.linalg.solve(A, rhs)
-        out = []
-        for q in xq:
-            j = min(max(np.searchsorted(x, q) - 1, 0), n - 2)
-            hj = h[j]
-            a = (x[j + 1] - q) / hj
-            b = (q - x[j]) / hj
-            out.append(a * y[j] + b * y[j + 1]
-                       + ((a ** 3 - a) * m[j]
-                          + (b ** 3 - b) * m[j + 1]) * hj ** 2 / 6)
-        return np.array(out)
+    def interp_vals(method, xk, yk, xq):
+        """Evaluate an interpolation method at xq, extrapolating
+        with the method's own end behaviour (fillmissing ends and
+        interior gaps share this)."""
+        if len(xk) == 1:
+            return np.full(len(xq), yk[0], dtype=float)
+        if method == "linear" or len(xk) == 2 and method in (
+                "spline", "makima"):
+            out = np.interp(xq, xk, yk)
+            sl = (yk[1] - yk[0]) / (xk[1] - xk[0])
+            sr = (yk[-1] - yk[-2]) / (xk[-1] - xk[-2])
+            out = np.where(xq < xk[0], yk[0] + sl * (xq - xk[0]), out)
+            out = np.where(xq > xk[-1],
+                           yk[-1] + sr * (xq - xk[-1]), out)
+            return out
+        if not np.all(np.isfinite(yk)):
+            # A non-finite known value poisons the cubic family;
+            # leave the gap unfilled rather than fabricate.
+            return np.full(len(xq), np.nan)
+        if method == "pchip":
+            return PchipInterpolator(xk, yk, extrapolate=True)(xq)
+        if method == "spline":
+            return CubicSpline(xk, yk, bc_type="not-a-knot",
+                               extrapolate=True)(xq)
+        # makima: modified Akima derivatives, Hermite cubic
+        m = np.diff(yk) / np.diff(xk)
+        if len(m) > 1:
+            me = np.concatenate(
+                ([3 * m[0] - 2 * m[1], 2 * m[0] - m[1]], m,
+                 [2 * m[-1] - m[-2], 3 * m[-1] - 2 * m[-2]]))
+        else:
+            me = np.concatenate(([m[0], m[0]], m, [m[0], m[0]]))
+        w1 = np.abs(me[3:] - me[2:-1]) + np.abs(me[3:] + me[2:-1]) / 2
+        w2 = np.abs(me[1:-2] - me[:-3]) + np.abs(me[1:-2] + me[:-3]) / 2
+        den = w1 + w2
+        deriv = np.where(
+            den == 0, (me[1:-2] + me[2:-1]) / 2,
+            (w1 * me[1:-2] + w2 * me[2:-1])
+            / np.where(den == 0, 1, den))
+        return CubicHermiteSpline(xk, yk, deriv, extrapolate=True)(xq)
 
-    def pchip(x, y, xq):
-        n = len(x)
-        if n < 3:
-            return np.interp(xq, x, y)
-        h = np.diff(x)
-        delta = np.diff(y) / h
-        d = np.zeros(n)
-        d[0], d[-1] = delta[0], delta[-1]
-        for i in range(1, n - 1):
-            if delta[i - 1] * delta[i] <= 0:
-                d[i] = 0.0
-            else:
-                w1, w2 = 2 * h[i] + h[i - 1], h[i] + 2 * h[i - 1]
-                d[i] = (w1 + w2) / (w1 / delta[i - 1] + w2 / delta[i])
-        out = []
-        for q in xq:
-            j = min(max(np.searchsorted(x, q) - 1, 0), n - 2)
-            hj = h[j]
-            t = (q - x[j]) / hj
-            out.append((2 * t ** 3 - 3 * t ** 2 + 1) * y[j]
-                       + (t ** 3 - 2 * t ** 2 + t) * hj * d[j]
-                       + (-2 * t ** 3 + 3 * t ** 2) * y[j + 1]
-                       + (t ** 3 - t ** 2) * hj * d[j + 1])
-        return np.array(out)
-
-    def fill_col(y, xs, method, const, window, end_values, max_gap):
+    def fill_col(y, miss, xs, method, const, window, end_values,
+                 max_gap):
         y = y.astype(float).copy()
         n = len(y)
-        missing = np.isnan(y)
-        if not missing.any() or missing.all():
+        if not miss.any():
             return y
-        # gap runs (start, end exclusive, is_end_gap)
+        known = np.where(~miss)[0]
+        if len(known) == 0:
+            if method == "constant":
+                y[:] = const
+            elif isinstance(end_values, float):
+                y[:] = end_values
+            return y
         runs = []
         i = 0
         while i < n:
-            if missing[i]:
+            if miss[i]:
                 j = i
-                while j < n and missing[j]:
+                while j < n and miss[j]:
                     j += 1
                 runs.append((i, j))
                 i = j
             else:
                 i += 1
-        known = np.where(~missing)[0]
+        orig = np.where(miss, np.nan, y)
         for s, e in runs:
-            if max_gap is not None and (e - s) > max_gap:
-                continue
+            if max_gap is not None:
+                if s == 0:
+                    gap = 0.0 if e - s == 1 else xs[known[0]] - xs[0]
+                elif e == n:
+                    gap = 0.0 if e - s == 1 \
+                        else xs[-1] - xs[known[-1]]
+                else:
+                    gap = xs[e] - xs[s - 1]
+                if gap > max_gap:
+                    continue
             idx = np.arange(s, e)
-            is_end = s == 0 or e == n
-            if method == "constant":
-                y[idx] = const
-                continue
-            if is_end:
+            m = method
+            if s == 0 or e == n:            # end gap
                 if end_values == "none":
                     continue
                 if isinstance(end_values, float):
                     y[idx] = end_values
                     continue
-                if end_values == "nearest":
-                    y[idx] = y[known[0]] if s == 0 else y[known[-1]]
-                    continue
-                # extrap: fall through to method extrapolation below
-                if method in ("previous", "next", "nearest",
-                              "movmean", "movmedian"):
-                    y[idx] = y[known[0]] if s == 0 else y[known[-1]]
-                    continue
-            if method == "previous":
-                y[idx] = y[s - 1] if s > 0 else y[known[0]]
-            elif method == "next":
-                y[idx] = y[e] if e < n else y[known[-1]]
-            elif method == "nearest":
+                if end_values != "extrap":
+                    m = end_values
+            if m == "constant":
+                y[idx] = const
+            elif m == "previous":
+                if s > 0:
+                    y[idx] = orig[s - 1]
+            elif m == "next":
+                if e < n:
+                    y[idx] = orig[e]
+            elif m == "nearest":
                 for k in idx:
                     left = known[known < k]
                     right = known[known > k]
                     if len(left) and len(right):
-                        y[k] = y[left[-1]] if xs[k] - xs[left[-1]] \
-                            <= xs[right[0]] - xs[k] else y[right[0]]
+                        # equidistant defaults to next
+                        y[k] = orig[left[-1]] \
+                            if xs[k] - xs[left[-1]] \
+                            < xs[right[0]] - xs[k] \
+                            else orig[right[0]]
                     elif len(left):
-                        y[k] = y[left[-1]]
+                        y[k] = orig[left[-1]]
                     else:
-                        y[k] = y[right[0]]
-            elif method in ("linear", "spline", "pchip"):
-                xk, yk = xs[known], y[known]
-                if method == "linear":
-                    y[idx] = np.interp(xs[idx], xk, yk)
-                    if is_end and end_values == "extrap" and \
-                            len(known) >= 2:
-                        # linear extrapolation from the end segment
-                        if s == 0:
-                            sl = (yk[1] - yk[0]) / (xk[1] - xk[0])
-                            y[idx] = yk[0] + sl * (xs[idx] - xk[0])
-                        else:
-                            sl = (yk[-1] - yk[-2]) / (xk[-1] - xk[-2])
-                            y[idx] = yk[-1] + sl * (xs[idx] - xk[-1])
-                elif method == "spline":
-                    y[idx] = natural_spline(xk, yk, xs[idx])
-                else:
-                    y[idx] = pchip(xk, yk, xs[idx])
-            else:                                # movmean / movmedian
-                half = window // 2
-                orig = np.where(missing, np.nan, y)
+                        y[k] = orig[right[0]]
+            elif m in ("linear", "spline", "pchip", "makima"):
+                y[idx] = interp_vals(m, xs[known], orig[known],
+                                     xs[idx])
+            else:                           # movmean / movmedian
                 for k in idx:
-                    lo = max(0, k - half)
-                    hi = min(n, k + half + 1)
-                    seg = orig[lo:hi]
+                    if np.isscalar(window):
+                        sel = (xs >= xs[k] - window / 2) \
+                            & (xs < xs[k] + window / 2)
+                    else:
+                        sel = (xs >= xs[k] - window[0]) \
+                            & (xs <= xs[k] + window[1])
+                    seg = orig[sel]
                     seg = seg[np.isfinite(seg)]
                     if seg.size:
-                        y[k] = seg.mean() if method == "movmean" \
+                        y[k] = seg.mean() if m == "movmean" \
                             else np.median(seg)
         return y
 
@@ -164,115 +186,149 @@ def register(H):
         if len(a) < 2:
             raise EvalError("fillmissing: [y, info] = fillmissing(x, "
                             "'linear')")
-        X = np.asarray(H["as_array"](a[0]), dtype=float)
+        X = H["as_array"](a[0])
+        if isinstance(X, str) or not isinstance(X, np.ndarray) \
+                or X.ndim > 2:
+            raise EvalError("fillmissing: x بردار یا ماتریس عددی است")
         if np.iscomplexobj(X):
             raise EvalError("fillmissing: x حقیقی است")
-        if X.ndim > 2:
-            raise EvalError("fillmissing: x بردار یا ماتریس است")
-        rest = list(a[2:])
-        const = 0.0
-        method = None
+        X = X.astype(float)
         t = H["text_of"](a[1])
-        if t is not None and t.strip().lower() in METHODS:
-            method = t.strip().lower()
-            if method == "constant" and rest and \
-                    H["text_of"](rest[0]) is None:
-                try:
-                    const = float(H["scalar"](rest[0]))
-                except EvalError:
-                    raise EvalError("fillmissing: مقدار constant عدد "
-                                    "اسکالر است") from None
-                rest = rest[1:]
-            elif method in ("movmean", "movmedian") and rest and \
-                    H["text_of"](rest[0]) is None:
-                window = None
-                try:
-                    window = float(H["scalar"](rest[0]))
-                except EvalError:
-                    raise EvalError("fillmissing: پنجرهٔ متحرک عدد صحیح "
-                                    "مثبت است") from None
-                rest = rest[1:]
-                return _finish(it, X, method, const, window, rest)
-        if method is None:
+        method = t.strip().lower() if t is not None else None
+        if method not in METHODS:
             raise EvalError("fillmissing: روش یکی از " +
                             " و ".join(METHODS) + " است")
-        return _finish(it, X, method, const, 3, rest)
-
-    def _finish(it, X, method, const, window, rest):
-        opts = H["name_value"]("fillmissing", rest,
-                               ["SamplePoints", "EndValues", "MaxGap",
-                                "Window"])
-        if "Window" in opts:
+        rest = list(a[2:])
+        const = None
+        window = None
+        if method == "constant":
+            if not rest or H["text_of"](rest[0]) is not None:
+                raise EvalError("fillmissing: 'constant' مقدار "
+                                "پرکردن می‌خواهد")
+            carr = H["as_array"](rest[0])
+            if isinstance(carr, str) or np.iscomplexobj(carr):
+                raise EvalError("fillmissing: مقدار constant عددی "
+                                "است")
+            const = np.asarray(carr, dtype=float).ravel(order="F")
+            rest = rest[1:]
+        elif method in ("movmean", "movmedian"):
+            if not rest or H["text_of"](rest[0]) is not None:
+                raise EvalError("fillmissing: روش متحرک پنجره "
+                                "می‌خواهد")
+            warr = np.asarray(H["as_array"](rest[0]), dtype=float) \
+                .ravel(order="F")
+            if warr.size == 1:
+                window = float(warr[0])
+            elif warr.size == 2:
+                window = (float(warr[0]), float(warr[1]))
+            else:
+                raise EvalError("fillmissing: پنجره اسکالر مثبت یا "
+                                "[b f] است")
+            if not np.all(np.isfinite(warr)) or np.any(warr < 0) \
+                    or (np.isscalar(window) and window <= 0):
+                raise EvalError("fillmissing: پنجره مثبت است")
+            rest = rest[1:]
+        dim = None
+        if rest and H["text_of"](rest[0]) is None:
             try:
-                window = float(H["scalar"](opts["Window"]))
+                dim = float(H["scalar"](rest[0]))
             except EvalError:
-                raise EvalError("fillmissing: Window عدد صحیح مثبت است") \
+                raise EvalError("fillmissing: dim ۱ یا ۲ است") \
                     from None
-        if window is None or window < 1 or window != int(window):
-            raise EvalError("fillmissing: پنجره عدد صحیح مثبت است")
-        window = int(window)
-        end_values = "nearest" if method in ("previous", "next",
-                                             "nearest", "constant") \
-            else "none"
+            if dim not in (1.0, 2.0):
+                raise EvalError("fillmissing: dim ۱ یا ۲ است")
+            dim = int(dim)
+            rest = rest[1:]
+        if dim is None:
+            dim = 1 if X.shape[0] != 1 else 2
+        opts = H["name_value"](
+            "fillmissing", rest,
+            ["SamplePoints", "EndValues", "MaxGap",
+             "MissingLocations"])
+        # operate along dim: work on columns of M
+        M = X if dim == 1 else X.T
+        n = M.shape[0]
+        if "SamplePoints" in opts:
+            xs = np.asarray(H["as_array"](opts["SamplePoints"]),
+                            dtype=float).ravel(order="F")
+            if xs.size != n or np.any(np.diff(xs) <= 0) \
+                    or not np.all(np.isfinite(xs)):
+                raise EvalError("fillmissing: SamplePoints صعودی و "
+                                "هم‌طول بُعد عملکرد است")
+        else:
+            xs = np.arange(1, n + 1, dtype=float)
+        end_values = "extrap"
         if "EndValues" in opts:
             v = opts["EndValues"]
-            t = H["text_of"](v)
-            if t is not None:
-                if t.strip().lower() not in ("none", "nearest",
-                                             "extrap"):
-                    raise EvalError("fillmissing: EndValues یکی از "
-                                    "'none' و 'nearest' و 'extrap' یا "
-                                    "عدد است")
-                end_values = t.strip().lower()
+            tv = H["text_of"](v)
+            if tv is not None:
+                ev = tv.strip().lower()
+                if ev not in ("none", "extrap") + END_METHODS:
+                    raise EvalError(
+                        "fillmissing: EndValues یکی از 'extrap'، "
+                        "'none'، روش‌های پرکردن یا عدد است")
+                end_values = ev
             else:
                 try:
                     end_values = float(H["scalar"](v))
                 except EvalError:
-                    raise EvalError("fillmissing: EndValues متن یا عدد "
-                                    "است") from None
+                    raise EvalError("fillmissing: EndValues متن یا "
+                                    "عدد است") from None
         max_gap = None
         if "MaxGap" in opts:
             try:
                 max_gap = float(H["scalar"](opts["MaxGap"]))
             except EvalError:
-                raise EvalError("fillmissing: MaxGap عدد صحیح نامنفی "
+                raise EvalError("fillmissing: MaxGap عدد نامنفی "
                                 "است") from None
-            if max_gap < 0 or max_gap != int(max_gap):
-                raise EvalError("fillmissing: MaxGap عدد صحیح نامنفی "
+            if max_gap < 0 or not np.isfinite(max_gap):
+                raise EvalError("fillmissing: MaxGap عدد نامنفی "
                                 "است")
-            max_gap = int(max_gap)
-        was_row = X.ndim == 2 and X.shape[0] == 1 and X.shape[1] > 1
-        M = X.T if was_row else (X.reshape(-1, 1) if X.ndim == 1 else X)
-        n = M.shape[0]
-        if "SamplePoints" in opts:
-            xs = np.asarray(H["as_array"](opts["SamplePoints"]),
-                            dtype=float).ravel(order="F")
-            if xs.size != n or np.any(np.diff(xs) <= 0) or \
-                    not np.all(np.isfinite(xs)):
-                raise EvalError("fillmissing: SamplePoints صعودی و "
-                                "هم‌طول سطرهای x است")
+        if "MissingLocations" in opts:
+            if max_gap is not None:
+                raise EvalError("fillmissing: MissingLocations با "
+                                "MaxGap جمع نمی‌شود")
+            loc = H["as_array"](opts["MissingLocations"])
+            if not isinstance(loc, np.ndarray) \
+                    or loc.shape != X.shape:
+                raise EvalError("fillmissing: MissingLocations "
+                                "هم‌اندازهٔ x است")
+            miss_all = loc.astype(bool)
         else:
-            xs = np.arange(1, n + 1, dtype=float)
-        before = int(np.isnan(M).sum())
-        Y = np.column_stack([
-            fill_col(M[:, c], xs, method, const, window, end_values,
-                     max_gap) for c in range(M.shape[1])]) \
-            if M.shape[1] else M
-        after = int(np.isnan(Y).sum())
-        out = Y.T if was_row else Y
+            miss_all = np.isnan(X)
+        miss_M = miss_all if dim == 1 else miss_all.T
+        if const is not None and const.size not in (1, M.shape[1]):
+            raise EvalError("fillmissing: مقدار constant اسکالر یا "
+                            "به شمار ستون‌هاست")
+        before = int(miss_M.sum())
+        cols = []
+        for c in range(M.shape[1]):
+            cc = float(const[0] if const.size == 1 else const[c]) \
+                if const is not None else 0.0
+            cols.append(fill_col(M[:, c], miss_M[:, c], xs, method,
+                                 cc, window, end_values, max_gap))
+        Y = np.column_stack(cols) if M.shape[1] else M
+        out = Y if dim == 1 else Y.T
+        after = int(np.isnan(out).sum())
         fields = ["method", "filled", "remaining", "missingBefore"]
-        row = {"method": method, "filled": num(before - after),
-               "remaining": num(after), "missingBefore": num(before)}
+        row = {"method": method,
+               "filled": num(before - int(
+                   (miss_M & np.isnan(Y)).sum())),
+               "remaining": num(after),
+               "missingBefore": num(before)}
         return H["multi_out"](it, [out, StructArray(fields, [[row]])])
 
     return {"fillmissing": (
         fillmissing,
         "[y, info] = fillmissing(x, 'linear')\n"
-        "پرکردن مقدارهای گمشده (NaN) ستون‌به‌ستون: روش constant با "
-        "مقدار، previous و next و nearest، درون‌یابی linear و spline "
-        "(مکعبی طبیعی) و pchip (مکعبی یکنوا)، و movmean و movmedian با "
-        "پنجره. 'SamplePoints' مختصات x، 'EndValues' رفتار شکاف‌های "
-        "ابتدا/انتها ('none' و 'nearest' و 'extrap' یا عدد) و 'MaxGap' "
-        "سقف طول شکاف پرشونده است.\n"
+        "پرکردن مقدارهای گمشده (NaN) در بُعد نخست غیرتکین (یا dim "
+        "داده‌شده): روش constant با مقدار اسکالر یا بردار ستونی، "
+        "previous و next و nearest (تساوی فاصله با next)، درون‌یابی "
+        "linear و spline (مکعبی not-a-knot) و pchip (مکعبی یکنوا) و "
+        "makima، و movmean و movmedian با پنجرهٔ اسکالر یا [b f] در "
+        "واحد SamplePoints. 'SamplePoints' مختصات x، 'EndValues' "
+        "رفتار شکاف‌های ابتدا/انتها (پیش‌فرض 'extrap'؛ یا 'none'، "
+        "روش پرکردن، یا عدد)، 'MaxGap' بیشینهٔ فاصلهٔ نمونه‌ای "
+        "شکاف پرشونده و 'MissingLocations' ماسک منطقی گمشدگی است.\n"
         "مثال: [y, info] = fillmissing([1 NaN 3 NaN 5], 'linear')",
         (-1, 2), CAT)}
