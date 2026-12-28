@@ -5,6 +5,648 @@ semantic versioning; pre-release builds carry an `-alpha.N` suffix.
 
 ## Unreleased
 
+- rows2vars (step 245), control-system differential fuzz
+  (step 246: 9,102 cases, 3,300 -> 1,879 mismatches;
+  pidstd family + norm/bandwidth/gram/gensig/margin/c2d
+  fixes, remainder catalogued as expected failures),
+  AOT circshift compile (step 247: 4,000 bitwise cases,
+  120.3x hot loop), M/G/1 Pollaczek-Khinchine IE workflow
+  (step 248: witness PASS 103/103); builtins 2,723,
+  core 1,865 green.
+- groupbins scheme in groupcounts/grouptransform/groupfilter
+  (step 241): groupbins is a binning-scheme argument, not a
+  standalone function; edges/nbins/cell schemes, IncludedEdge,
+  table disc_ columns; guard 15 tests (12 red before),
+  builtins 2,712 unchanged, core 1,865 green.
+- Hypothesis-test differential fuzz (step 242): 5,537 cases
+  x 3 seeds, 1,612 mismatches in 8 classes -> 0 (chi2gof
+  CDF/Ctrs/Frequency/NParams/EMin pooling, anova1 displayopt
+  + cellstr group, lillietest Distr/ev/MCTol, kstest NaN +
+  CDF cell, vartest2 Ratio, kstest2 asymptotic p, documented
+  ranksum/signrank default method + one-sided continuity
+  correction); guard 10 tests, core 1,865 green.
+- AOT unique compile (step 243): sorted/stable, first/last,
+  [C,ia,ic], NaN/+0/-0 bitwise; 4,000 seeded cases bitwise
+  equal to interpreter, hot loop 256.3x coordinator-measured.
+- UFLP facility-location IE workflow (step 244): optimum
+  133350.3719 open {1,3,8}, LP gap 0.4758%, greedy +1.8675%,
+  local search optimal; witness PASS 855/855.
+
+- discretize/groupsummary documented contract (step 189):
+  values/categorical discretize with IncludedEdge; array and
+  table groupsummary, 12 methods, groupbins, [B,BG,BC];
+  guard 26 tests (20 red before), core 1,866 green,
+  builtins 2,627 (overrides, not additions).
+- Descriptive-statistics differential fuzz (step 190):
+  19,769 cases x 3 seeds, 4,012 mismatches in 9 classes -> 0
+  (weighted var/std, NaN removal defaults, mode third output
+  and complex mode/median, empty shapes, ND quantile, cov
+  scalar w, skewness singleton dim, single-nonfinite
+  std/var, rms trailing singletons); guard 14 tests, core
+  1,866 green; AOT single-nonfinite parity fixed.
+- AOT movmean/movsum compile (step 191): fixed literal
+  window, dim, omitnan/includenan, bitwise pairwise
+  long-double order; 4,000 seeded cases bitwise equal to
+  interpreter, hot loop 146x; AOT suite 264 green.
+- LP sensitivity IE workflow (step 192): optimum
+  2391.176471, shadow prices and b/c ranges, five re-solved
+  what-ifs incl. the 100% rule; witness PASS 141/141.
+- unique table/timetable and string 'rows' (step 193):
+  documented MathWorks remainder (legacy+missing rejection,
+  string flags, table/timetable rows, string/datetime/
+  duration/categorical 'rows'); guard 16 tests (13 red
+  before), core 1,866 green.
+- accumarray differential fuzz (step 194): 5,100 cases x 3
+  seeds, 910 mismatches in 8 classes -> 0 (row-vector subs,
+  complex sum crash, fsum extremes, trailing singletons,
+  empty multi-column subs, logical @min/@max, ND cell
+  output, error contract); guard test_fuzz_194, core 1,866.
+- AOT movstd/movvar compile (step 195): fixed literal
+  window, weight, dim, omitnan/includenan, bitwise pairwise
+  long-double order; 4,000 seeded cases bitwise equal,
+  hot loop 180.5x; guard 10 tests.
+- Machine-maintenance MDP IE workflow (step 196): exact
+  policy iteration, optimal policy [1;2;2;3;3],
+  V(1)=579.3345009, two re-solved what-ifs; witness
+  PASS 184/184 (value iteration + all 243 policies).
+- rmmissing/ismissing/standardizeMissing documented contract
+  (step 197): positional dim, MinNumMissing, table
+  DataVariables, cellstr/datetime/duration, ismissing
+  indicator, complex preserved; guard 21 tests (18 red
+  before), core 1,866 green.
+- FFT family differential fuzz (step 198): 5,100 cases x 3
+  seeds, 1,898 mismatches in 10 classes -> 0 (n=0 empty,
+  ifft real on conjugate-symmetric input, 'symmetric'
+  ignoring second half, ifft2/ifftn symflag, dim beyond
+  ndims returns X, trailing singletons trimmed, empty-input
+  default dim, logical fftshift, short fftn siz rejected,
+  Inf/complex error contract); guard 11 tests, core 1,866.
+- AOT movmin/movmax compile (step 199): fixed literal
+  window, dim, default-omitnan/includenan, tie and
+  signed-zero order preserved; 4,000 seeded cases bitwise
+  equal, hot loop 687.2x; guard test_aot_199.
+- DEA IE workflow (step 200): CCR input-oriented, 10 DMUs,
+  efficient set {1,2,3}, mean theta 0.8452369852, re-solved
+  what-if; witness PASS 281/281 (HiGHS + multiplier form).
+- calendarDuration/dateshift/between documented contract
+  (step 201): real calendarDuration type with month-end
+  clamping, caldays/calweeks/calmonths/calquarters/calyears,
+  dateshift, between/caldiff, isbetween, eomday, etime;
+  guard 23 tests (23 red before), builtins 2,627 -> 2,640,
+  core 1,866 green. holidays/busdayoffset not built: no
+  verified documented contract this run.
+- Polynomial-family differential fuzz (step 202): 5,086
+  cases x 3 seeds, 1,125 mismatches in 10 classes -> 0
+  (polyder constant/product/quotient, conv valid/empty,
+  deconv NaN/Inf propagation, roots zero polynomial,
+  residue e output and empty inverse, polyfit degree
+  crash); guard 11 tests, core 1,866 green.
+- AOT movmedian/movmad compile (step 203): fixed literal
+  window, dim, default-includenan/omitnan, long-double
+  two-middle mean; 4,000 seeded cases bitwise equal, hot
+  loop 63.6x; guard test_aot_203, AOT suite 294 green.
+- Epsilon-constraint multi-objective IE workflow (step
+  204): 4 products, 3 objectives, payoff table, 6x6 grid,
+  21 non-dominated points, compromise profit 1799.058824;
+  witness PASS 310/310 (HiGHS from raw data).
+- Table/timetable set operations and table join (step 205):
+  intersect/union/setdiff/setxor/ismember/join documented
+  MathWorks contract (variables matched by name, row names
+  ignored, missing rows never match, Keys/LeftKeys/RightKeys/
+  KeepOneCopy, _Tleft/_Tright suffixes); guard 19 tests
+  (16 red before), builtins 2,640 unchanged, core 1,866.
+- Optimisation-solver differential fuzz (step 206):
+  fzero/fminbnd/fminsearch/fsolve/optimset, 6,030 cases x 3
+  seeds, 1,893 mismatches in 10 classes -> 0 (fzero scalar
+  failure NaN/-3/-4/-6, intervaliterations, singular -5,
+  fminbnd reversed []/[]/-2, matrix fsolve, stepsize,
+  problem-struct syntax, optimset(@solver)/lsqnonneg, Inf
+  budgets, FunValCheck Inf); guard 13 tests, core 1,866.
+- AOT movprod compile (step 207): last mov* form, fixed
+  literal window, dim, default-includenan/omitnan, scaled
+  product and cross-slice Inf plain switch replicated;
+  4,000 seeded cases bitwise equal, hot loop 347.3x;
+  guard test_aot_207, 9 tests.
+- Open Jackson queueing-network IE workflow (step 208):
+  4 stations with rework feedback, bottleneck rho 0.795249,
+  Wsys 1.128380446 h, bottleneck upgrade net +28.07119828/h;
+  witness PASS 170/170 (NumPy from raw data).
+- Table stack/unstack/rowfun/varfun (step 209): documented
+  MathWorks contract, all four previously undefined; guard
+  25 tests (21 red before), builtins 2,640 -> 2,644, core
+  1,865 green.
+- Linear-algebra differential fuzz (step 210):
+  eig/svd/qr/lu/chol/pinv/rank/cond, 6,180 cases x 3 seeds,
+  1,597 mismatches in 16 classes -> 0 (eig chol/qz and
+  matrix form, exact Hermitian detection, Inf errors, svd
+  vector/matrix and svd(A,0) wide rule, qr matrix/vector
+  permutation, NaN factors, lu empty shapes, pinv/rank
+  MATLAB tolerances, cond empty/nonfinite/tiny-sv, string
+  options); guard 21 tests, core 1,865 green.
+- AOT trapz/cumtrapz compile (step 211): Y, X/Y and h/Y
+  forms, literal dim, bitwise long-double summation order;
+  4,000 seeded cases bitwise equal to interpreter, hot
+  loop 66.3x; guard 10 tests.
+- Workforce shift-scheduling IE workflow (step 212):
+  exact set-covering optimum 1840.8, LP bound 1818.2
+  (1.2277% integrality gap), greedy +2.9987%, demand-surge
+  re-solve 2647.6; witness PASS 578/578.
+- Table groupfilter/table2timetable/timetable2table/
+  movevars/convertvars/splitvars/mergevars/vartype
+  (step 213): documented MathWorks contract, all
+  previously undefined; timerange/withtol and the
+  vartype subscript form rejected by name; guard 26
+  tests (21 red before), builtins 2,644 -> 2,654,
+  core 1,865 green.
+- Sorting-family differential fuzz (step 214):
+  sort/sortrows/issorted/issortedrows/topkrows/mink/
+  maxk, 6,120 cases x 3 seeds, 1,280 mismatches in
+  16 classes -> 0 (string options, string/categorical/
+  datetime inputs, table name-values, empty issorted,
+  rows-mode arguments, cell direction and
+  ComparisonMethod, NaN row keys, abs phase ties and
+  -pi normalisation, k=0 and direction-cell errors,
+  datetime mink/maxk, sparse input, empty cell/string
+  shapes and empty concatenation, topkrows text
+  descending); guard 21 tests, core 1,865 green.
+- AOT gradient/del2 compile (step 215): scalar step,
+  coordinate vector and hx/hy forms, bitwise double
+  operations; 4,000 seeded cases bitwise equal to
+  interpreter, hot loop 65.5x; guard 8 tests.
+- Clarke-Wright VRP IE workflow (step 216): depot +
+  14 customers, CW total 294.6613042 with 4 vehicles,
+  nearest neighbour +13.0962%, exact optimum
+  283.8171928 (HiGHS witness), true CW gap +3.82081%;
+  witness PASS 688/688.
+- Text compose/matches/extract/eraseBetween/
+  replaceBetween/isStringScalar/convertCharsToStrings/
+  convertStringsToChars/convertContainedStringsToChars
+  (step 217): documented MathWorks contract, all
+  previously undefined; pattern objects rejected by
+  name; guard 17 tests (14 red before), builtins
+  2,654 -> 2,663, core 1,865 green.
+- String-family differential fuzz (step 218):
+  7,020 cases x 3 seeds, 3,229 mismatches in 9
+  classes -> 0 (kind preservation, split orientation/
+  dim/match output, join dim/delimiter array/per-slice
+  missing, count single scan, erase IgnoreCase,
+  extract/insert positions/Boundaries/missing, pad
+  forms, reverse missing, error contract); strjust
+  added; guard 13 tests, builtins 2,664, core 1,865.
+- AOT interp1 compile (step 219): linear/nearest/
+  next/previous, extrap/fill, two-argument form,
+  unsorted x, matrix v, exact interpreter semantics;
+  4,000 seeded cases bitwise equal, hot loop 47.0x;
+  guard 9 tests.
+- PERT probabilistic scheduling IE workflow
+  (step 220): critical path A-C-E-G-I-J, mean 25.5 wk,
+  sd 1.848422751, P(<=27 wk)=0.7914614702, 90% date
+  27.86884907 wk, 200k Monte Carlo merge-bias gap
+  0.035936; witness PASS 159/159.
+- is* predicate family (step 221): isnumeric/isfloat/
+  isinteger/issymmetric/ishermitian/isbanded/isdiag/
+  istril/istriu/isfile/isfolder/isvarname/iskeyword/
+  namelengthmax, documented MathWorks contract, all
+  previously undefined; guard 10 tests (9 red before),
+  core 1,865 green.
+- Logical/bitwise/integer-class differential fuzz
+  (step 222): 5,340 cases x 3 seeds, 1,391 mismatches
+  -> 0; uint8..int64/single conversions, cast, intmin,
+  swapbytes, typecast added; coordinator fixed four
+  core classes in mr.py (all/any 'all'/vecdim/empty
+  shape, typed intmax/intmin, dtype-aware class/isa
+  with float/integer targets); COMPAT D11 updated
+  (typed arithmetic still widens to double); guard
+  9 tests, builtins 2,664 -> 2,691, core 1,865.
+- AOT polyval compile (step 223): plain/[]/mu forms,
+  in-place, x shape preserved, exact interpreter
+  semantics; 4,000 seeded cases bitwise equal, hot
+  loop 16.6x in coordinator measurement; guard 8.
+- Acceptance-sampling IE workflow (step 224):
+  minimum-n plan n=110 c=3, Pa(0.01)=0.9749618536,
+  Pa(0.06)=0.09803038075, AOQL 0.01669208872,
+  cheapest feasible n=215 c=8 saving 7.328%;
+  independent SciPy witness PASS 127/127.
+
+- Character-classification family (step 225):
+  isletter/isspace/isstrprop, all 11 isstrprop categories,
+  documented MathWorks contract; guard 11 (9 red before),
+  builtins 2,691 -> 2,694, core 1,865 green.
+- Special-functions differential fuzz (step 226):
+  14,229 cases x 3 seeds vs SciPy/MathWorks, 1,061
+  mismatches in 6 classes -> 0 (erfinv/erfcinv domain NaN,
+  complex gammaln/beta/betaln/polygamma, besselh default
+  kind, bessely negative order, scaled Bessel at 0,
+  besseli at Inf, gammainc scaledlower extreme, real NaN
+  stays real); guard 14, core 1,865 green.
+- AOT conv (step 227): full/same/valid, in-place, scalar
+  and empty forms, exact interpreter semantics; 4,000
+  seeded cases bitwise equal, hot loop 38.2x in
+  coordinator measurement; guard 8.
+- M/M/c staffing IE workflow (step 228): cost-optimal
+  c=10 at 192.9343209/h but SL=0.7993692991 under the
+  0.80 target, service rule c=11 costing 10.36416489/h
+  more; independent witness PASS 289/289.
+- cdf/pdf family inventory (step 229): 48 of 52 names
+  already existed (binomcdf is not a MATLAB name; binocdf
+  existed, wbl* is the Weibull family); binostat and
+  weibpdf/weibcdf/weibinv added, discrete-quantile exact-
+  boundary defect fixed in core (binoinv at cdf==prob);
+  guard 16, builtins 2,694 -> 2,698.
+- Interpolation differential fuzz (step 230): 1,028 cases
+  x 3 seeds, 1,430 mismatches -> 0; interp3/interpn/
+  makima/griddatan implemented, five core classes fixed
+  (interp2 spline/makima default extrapolation, nearest
+  tie to larger coordinate, exact knot beside NaN, 3-D
+  griddata and [xq,yq,vq], spline/pchip NaN-y); guard 16,
+  builtins 2,702.
+- AOT filter (step 231): filter(b,a,x[,zi]) and [y,zf],
+  first multi-output compiled form, exact interpreter
+  semantics; 4,000 seeded cases bitwise equal, hot loop
+  814.7x in coordinator measurement under load; guard 9.
+- Assembly-line balancing IE workflow (step 232): SALBP
+  optimum 6 stations at 80.83333333% efficiency, RPW gap
+  +16.66666667%, SALBP-2 min cycle 21 min on 5 stations,
+  demand +30% optimum 8 stations; witness PASS 210/210.
+- Saturating integer arithmetic (step 233): typed integer
+  arithmetic stays in class and saturates (uint8(255)+1 is
+  255), scalar-double mixing rounds half away from zero,
+  documented scalar matrix-operator forms only; COMPAT D11
+  closed, guard 13 tests, core 1,865 green.
+- ODE/BVP/DDE differential fuzz (step 234): 477 cases x 3
+  seeds, 720 mismatches -> 0; ode113/ode78/ode89/odeget/
+  odextend/bvp5c/bvpget/bvpxtend added and ten core defect
+  classes fixed (odeset/bvpset fields, sol event fields and
+  extdata, deval idx, Mass, ode15s OutputFcn, bvp unknown
+  parameters, NonNegative, ode15s t0 event, implicit-solver
+  complex part); guard 18 tests, builtins 2,710.
+- AOT rms/rssq/peak2peak/peak2rms compile (step 235):
+  literal dim, 'all', omitnan/includenan, exact interpreter
+  semantics; guard 10 tests, rms hot loop 36.1x.
+- Cutting-stock IE workflow (step 236): Gilmore-Gomory
+  column generation, LP bound 104.2777778, integer optimum
+  105 bars (= ceil of bound), rounding 107, FFD 110;
+  witness PASS 577/577 over the full pattern set.
+- timerange/withtol/synchronize documented contract
+  (step 237): interval row selectors, deletion keeps
+  timetable, synchronize grids and fill methods;
+  guard 21 tests, core 1,865 green.
+- Sparse-matrix differential fuzz (step 238): 1,515 cases
+  x 3 seeds vs SciPy sparse, 487 mismatches -> 0;
+  spy/spparms added, eleven core defect classes closed
+  (sparse power crash, nzmax allocation, logical sparse
+  class, lu/chol/inv storage and extra outputs, spdiags
+  alignment/forms, sprand rc, unary/columnwise and
+  binary storage rules); guard 15 tests, builtins 2,712.
+- AOT flip/fliplr/flipud/flipdim/rot90 compile
+  (step 239): literal dim/k, exact interpreter semantics;
+  guard 9 tests, rot90 hot loop 125.3x.
+- Aggregate production planning IE workflow (step 240):
+  12-month exact intlinprog optimum 1,848,330, LP bound
+  1,848,246.988 (gap 0.004491%), chase +6.4745%, level
+  +4.1481%; witness PASS 554/554 (HiGHS from raw data).
+
+- movfun added (step 177): full MathWorks window contract
+  ([kb kf], dim, Endpoints, omitnan/includenan); guard 14 tests
+  (12 undefined-function errors before), core 1,866 green.
+  Flag: normalize is materially incomplete.
+- gradient/del2/trapz/cumtrapz differential fuzz (step 178):
+  1,763 cases x 3 seeds, 858 mismatches -> 0. del2 implemented;
+  core fixes: MATLAB central interior on nonuniform grids, N-D
+  gradient (one output per dim, nargout -1), empty gradient
+  shape kept, trapz(h,Y) scalar spacing, dim beyond ndims gives
+  zeros of Y's size, integrated dim reduced to 1 not dropped,
+  trapz([]) scalar 0; guard 17 tests, core 1,866 green,
+  builtins 2,624.
+- AOT cummax compiles (step 179): 4,000 seeded cases bitwise
+  equal to interpreter, hot loop 165.2x; AOT suite 227 green.
+- Knapsack capital-budgeting IE workflow (step 180): optimum
+  NPV 99 of 4,096 subsets, LP bound 99.4 (+0.404%), best greedy
+  97 (-2.020%), witness PASS 227/227.
+- normalize MathWorks contract (step 181): zscore/norm/scale/
+  center/range/medianiqr, any dim, numeric [N,C,S] outputs;
+  guard 12 tests (10 red before), core 1,866 green.
+- mov* family differential fuzz (step 182): 4,570 cases x 3
+  seeds, 1,562 mismatches -> 0 (dim beyond ndims, empty
+  discard, extreme-scale long-double, complex fill,
+  conflicting nanflags, SamplePoints, datetime/duration,
+  movstd/movvar mu output); guard 16 tests, core 1,866 green.
+- AOT cummin compiles (step 183): 4,000 seeded cases bitwise
+  equal to interpreter, hot loop 170x; AOT suite 245 green.
+- Newsvendor IE workflow (step 184): normal Q*=108.614546,
+  empirical optimum Q=100, budget-constrained 3-product
+  lambda 0.321364807; witness PASS 246/246.
+- splitapply/grouptransform/findgroups added (step 185):
+  documented group workflow, array forms; guard 18 tests
+  (17 red before), core 1,866 green, builtins 2,627.
+  Table/timetable and groupbins forms rejected by name.
+- Set-operations differential fuzz (step 186): 6,229 cases
+  x 3 seeds, 1,301/1,305/1,311 mismatches -> 0 (complex
+  truncation to real part, unique TreatMissingAsDistinct,
+  ismembertol NaN-poisoned default scale and ND input,
+  complex(a,b) part placement); guard 13 tests, core
+  1,866 green.
+- AOT 'omitnan' cumsum/cumprod compiles (step 187): 4,000
+  seeded cases bitwise equal to interpreter, hot loop
+  ~13x; AOT suite 254 green.
+- Wagner-Whitin note (step 188): workflow existed since
+  step 168, not duplicated; lotsize-fa.md added, optimum
+  2572.5, witness re-run PASS 381/381.
+
+- histcounts MathWorks contract (step 173): third output is the
+  per-element bin index, all seven Normalization forms,
+  BinLimits/NumBins/BinMethod; guard 14 tests (12 red before).
+- randsample/datasample added (step 174): 2,884-case fuzz x 3
+  seeds, 2,845 mismatches before, 0 after; guard 15 tests.
+- AOT sort compiles (step 175): 4,000 seeded cases bitwise equal
+  to interpreter, hot loop 10.6x; AOT suite 225 green.
+- Reliability redundancy-allocation IE workflow (step 176):
+  optimum R=0.9134338339 over 1,024 allocations, independent
+  witness PASS 238/238 (brute force + SciPy MILP).
+
+- Set-operation `'legacy'` + `TreatMissingAsDistinct`
+  (step 165): union/intersect/setdiff/setxor legacy row
+  indices with last occurrence; TreatMissingAsDistinct=false
+  keys NaNs equal in all four plus ismember; guard
+  `test_compat165.py` (13 tests, 12 errors before), core
+  1,866 green.
+- Quantile family corrected to MathWorks contract (step 166):
+  Hazen plotting positions in prctile/quantile/iqr (was
+  type-7), NaN removed by default in prctile/quantile/iqr/
+  mad, `quantile(A,n)` integer form, `'Method'`
+  midpoint/exact/inclusive/exclusive, output orientation
+  follows p, mad flag 0 exact at opposite-sign extremes;
+  seeded fuzz 27,432 cases, 19,221 mismatches to 0; guard
+  `test_fuzz_166.py`, core 1,866 green.
+- AOT `cumprod` compiles (step 167): dim 1/2,
+  reverse/forward/includenan, exact scaled-cumprod semantics
+  incl. overflow/underflow recovery and signed zero; 8,000
+  seeded cases bitwise equal to interpreter, hot loop
+  36.1x; AOT suite 204 green.
+- IE course dynamic lot-sizing workflow (step 168,
+  `samples/ie-course/lotsize.m`): Wagner-Whitin optimum
+  2572.5 vs six heuristics (Silver-Meal best +10.20%, EOQ
+  +47.46%), setup/holding sensitivity; witness PASS
+  381/381, brute force over 2,048 subsets agrees.
+- `sort`/`sortrows` `'ComparisonMethod'` (step 169):
+  auto/real/abs, complex order by magnitude then angle,
+  NaN in either part is missing, sortrows direction cell
+  arity exact; guard `test_compat169.py` (12 tests, 9 red
+  before), core 1,866 green.
+- `corrcoef`/`cov` corrected (step 170): unit P/RL/RU
+  diagonals, includenan/partialrows nanflags, complex
+  corrcoef, Alpha endpoints 0 and 1, `cov([])` scalar NaN,
+  pair size check, duplicate name-value error; seeded fuzz
+  5,958 cases, 2,853 mismatches to 0; guard
+  `test_fuzz_170.py`, core 1,866 green.
+- AOT `diff` compiles (step 171): literal n/dim, exact
+  repeated-subtraction semantics, verified fallbacks;
+  4,000 seeded cases bitwise equal to interpreter, hot
+  loop 52.3x; AOT suite 215 green.
+- IE course TSP workflow (step 172,
+  `samples/ie-course/tsp.m`): Held-Karp optimum
+  194.0081048 vs six heuristics (best 2-opt +1.631%, depot
+  NN +11.68%), MST bound 29.51% below optimum; witness
+  PASS 240/240, brute force over 362,880 tours agrees.
+- `unique` ic shape + `'legacy'` (step 161): ic is always a
+  column vector per MathWorks contract (matrix/N-D/cellstr/
+  empty 0x1); `'legacy'` gives row ia/ic, last occurrence;
+  guard `test_compat161.py` (12 tests, 10 red before), core
+  1,866 green.
+- `ksdensity` (step 162): univariate + bivariate KDE, four
+  kernels, pdf/cdf/icdf/survivor/cumhazard, weights, censoring,
+  boundary correction; seeded differential fuzz vs SciPy
+  2,320 cases, mismatches 2,320 to 0; guard `test_fuzz_162.py`;
+  builtins 2,620.
+- AOT `cumsum` compiles (step 163): dim 1/2, reverse/forward/
+  includenan flags, verified fallbacks; 3,000 cases bitwise
+  equal to interpreter, hot loop 26.9x; AOT suite 192 green.
+- IE course multi-level MRP workflow (step 164,
+  `samples/ie-course/mrp.m`): three-level BOM, shared
+  component, LFL/FOQ/POQ lot sizing; POQ best 3584.4 vs LFL
+  4384 (18.24% saving); witness PASS 742/742 + 374 invariants.
+- `linspace`/`logspace` documented contract (step 157):
+  `logspace` default back to 50 points, n<=0 returns empty
+  1x0, non-integer n floors, n=1 is the end point (pi itself
+  for `logspace(a,pi,1)`), complex endpoints in both,
+  datetime/duration endpoints in `linspace`, complex/Inf/NaN
+  n is a deliberate error; guard `test_compat157.py`
+  (6 tests, 5 red before), core 1,866 green.
+- `adtest`/`jbtest` differential fuzz vs SciPy (step 158,
+  2,737 cases, three seeds): 1,923 mismatches to 0 —
+  name-value `'Alpha'` no longer read as a distribution,
+  `'Distribution'` families exp/ev/logn/weibull with Stephens
+  factors and critical tables, NaN ignored in both tests,
+  extreme-scale (1e-300..1e300) overflow/underflow closed by
+  scale normalisation, `MCTol`/`Asymptotic` forms accepted,
+  duplicate Alpha is a deliberate error; guard
+  `test_fuzz_158.py`.
+- AOT `norm` reduction compiles (step 159): vector with
+  literal p 1/2/inf/-inf, `'fro'` any 2-D shape, scalar;
+  exact `_scaled_pnorm` semantics, verified fallback outside
+  the subset; 3,500 cases bitwise-equal to the interpreter,
+  hot loop 98.0 ms to 12.10 ms (8.1x); AOT suite 181 green.
+- IE course exact (s,S) inventory workflow (step 160,
+  `samples/ie-course/ssinv.m`): Poisson lambda=10, K=30,
+  h=1, p=19, all 1,350 (s,S) pairs by renewal recursion;
+  optimum (9,31) at 26.39639192/period vs best base-stock
+  37.06821153 (+40.43%) and EOQ heuristic (15,39) at
+  30.14908273 (+14.22%); 60/60 independently recomputed
+  (Markov stationary distribution over 2,295 wider pairs).
+
+- Partial name matching for `arguments` name-value options
+  (step 153, MathWorks contract): unambiguous prefixes resolve,
+  exact name wins, ambiguous prefix is a named error, optional
+  text positional does not shield a partial name, required text
+  positional is never read as a name; guard
+  `test_partialmatch153.py` (20 tests, 12 red before), core
+  1,866 green.
+- `kstest`/`kstest2` differential fuzz vs SciPy (step 154,
+  3,839 cases, three seeds): 1,102 mismatches to 0 — one-sided
+  `Tail` larger/smaller with exact p/cv implemented, name-value
+  pairs parse in any order, non-finite parameters and holed CDF
+  tables and out-of-range samples are deliberate errors, no
+  RuntimeWarning leaks; guard `test_fuzz_kstest154.py`.
+- AOT `range` reduction compiles (step 155): vector, `'all'`,
+  dim 1/2, scalar, exact interpreter semantics, verified
+  fallback outside the subset; 50,000 reductions bitwise-equal
+  to the interpreter, hot loop 83.5 ms to 1.65 ms (50.7x),
+  n=100000 611.5x; AOT suite 170 green.
+- IE course single-machine weighted-tardiness workflow
+  (step 156, `samples/ie-course/wtard.m`): 10 jobs, positional
+  lower bound 114, EDD 246, WSPT 222, ATC 176, exact optimum
+  150 by subset DP over 1,024 subsets; 158/158 printed values
+  independently recomputed.
+- `histcounts`/`histogram` Inf contract and `discretize`
+  `'categorical'` form (step 149): Inf outside the range is
+  ignored, explicit ±Inf edges bin ±Inf, NaN always ignored,
+  auto edges from finite values only; categorical output is
+  ordinal with `<undefined>` for NaN/out-of-range. Seeded fuzz
+  21,390 cases: 617 mismatches to 0; guard
+  `test_histcounts149.py`; core 1,866 and NIST 65 green.
+- Filter differential fuzz vs SciPy (step 150, 5,475 cases,
+  three seeds): 628 mismatches to 0 — `cheby1` tiny-Rp silent
+  NaN is now a deliberate error, `freqz2` empty frequency
+  vector returns empty, `freqz2` n capped at 10,000,000;
+  guard `test_fuzz_filters150.py`.
+- AOT `median` reduction compiles (step 151): vector, `'all'`,
+  dim 1/2, scalar, verified fallback outside the subset;
+  2,319 compiled samples bitwise-equal to the interpreter,
+  hot loop 106.0 ms to 7.72 ms (13.7x), n=100000 127x;
+  AOT suite 159 green.
+- IE course assembly-line balancing workflow (step 152,
+  `samples/ie-course/linebalance.m`): RPW 7 stations, LCR 6,
+  exact optimum 6 by subset DP over 4,096 subsets;
+  89/89 printed values independently recomputed.
+- `interp1` contract fixes (step 145): unsorted distinct `x` is
+  sorted with `v` rows permuted; `'cubic'`/`'v5cubic'` are cubic
+  convolution (R2020b) with spline fallback on irregular spacing;
+  `pchip`/`spline`/`makima` extrapolate by default; scalar fill
+  lands outside even with NaN in `v`. Seeded fuzz 2,800 cases:
+  1,214 mismatches to 0; guard `test_interp1_145.py` (13 tests).
+- `discretize`/`discretize2` hardened by seeded fuzzing (step
+  146, 35,520 element cases): ±Inf binning against Inf edges,
+  `withinSS` consistent with the actual assignment, complex and
+  non-finite `nbins` rejected cleanly; mismatches to 0.
+- AOT `std`/`var` reductions compile (step 147): vector, `'all'`,
+  dim 1/2, `w` flags, bitwise-equal to the interpreter on
+  1,000/1,000 fuzz checks; hot loop 209.1 ms to 38.63 ms (5.4x);
+  AOT suite 148 green.
+- IE course flow-shop workflow (step 148,
+  `samples/ie-course/flowshop.m`): Johnson/CDS/NEH against the
+  exact optimum 116 min over all 40,320 permutations; 198/198
+  printed values independently recomputed.
+- MATLAB `name=value` call syntax (step 137, R2021a+): in call
+  contexts `Name=value` desugars at parse time to the
+  `('Name', value)` pair, exactly MathWorks' contract, so
+  option-taking builtins, `varargin` (a pair counts as two
+  inputs) and `arguments` blocks work unchanged; name-value
+  never binds positional parameters, must follow positional and
+  comma-pair arguments, duplicates are last-wins, indexing is
+  untouched. Guard `test_namevalue137.py` (24 tests, 17 parse
+  errors before); core 1,866 green.
+- `shortestpath` hardened by seeded differential fuzzing
+  against SciPy `csgraph` (step 138, 5,600 cases over two seeds
+  and seven weight regimes, paths and predecessors validated
+  independently): 94 mismatches before — a 1e-12 relaxation
+  epsilon swallowed finer improvements and hid negative cycles
+  below it, and a `-Inf` edge silently meant "no edge" — 0 in
+  11,200 cases after. Guard `test_fuzz_graph138.py`.
+- AOT min/max reduction (step 139): `min(a)`/`max(a)` on a
+  vector, `'all'` forms, and `min(a,[],dim)` array assignment
+  compile with the same discipline as sum/mean/prod, NaN
+  omitted by default as in MATLAB; matrix-no-dim, empty,
+  explicit nan flags, elementwise and two-output forms fall
+  back, each verified. 71 exact compiled==interpreter checks;
+  hot reduction loop median 1,555.38 ms interpreter ->
+  27.12 ms binary (57.3x). Guard `test_aot_minmax139.py`
+  (8 tests); AOT suite 128 green.
+- RCPSP course workflow (step 140, `samples/ie-course/rcpsp.m`):
+  11 activities, two renewable resources; unconstrained CPM 17
+  days, serial SGS makespans LFT 24 / MTSLK 26 / GRPW 25 /
+  LPT 23 against a proven exact optimum of 22 (time-indexed
+  MILP/HiGHS agreed by activity-list enumeration). All 117
+  printed values match independent recomputation (PASS 117/117).
+- `arguments` blocks with all-defaulted positionals (step 141):
+  a function such as `rect(X=3, Y=4, opts.LineWidth=1)` can now
+  be called name-value-only (`rect(LineWidth=2)`), partial plus
+  options, comma-pair and options-struct forms; before, the
+  first option name landed in the first omitted positional and
+  died with a misleading char-validation error. Unknown options
+  error by name; text positionals are never reclassified.
+  Guard `test_arguments141.py` (21 tests, 11 failing before);
+  core 1,866 green. Partial option-name matching still errors.
+- `fillmissing` hardened by seeded differential fuzzing against
+  an independent MathWorks-contract reference (step 142, 2,068
+  cases, two seeds, 10 methods): 1,734 mismatches before, 0
+  after — `EndValues` defaults to `'extrap'`, `MaxGap` is a
+  SamplePoints distance (not an entry count), `'spline'` is
+  not-a-knot and `'pchip'` Fritsch-Carlson via SciPy, `'makima'`
+  added, nearest ties go to the next value, even moving windows
+  span `[t-w/2, t+w/2)`, positional `dim`, per-column
+  `'constant'` and `'MissingLocations'` supported. MathWorks
+  worked examples reproduced exactly. Guard
+  `test_fuzz_interp142.py` (19 tests); core 1,866 green. A
+  diagnostic fuzz of `interp1` (2,800 cases, 824 mismatches:
+  unsorted distinct x, `'cubic'` semantics, pchip/spline/makima
+  extrapolation default, fill value with NaN in v) is recorded
+  for the next step.
+- AOT logical reduction (step 143): `any`/`all` on vectors,
+  empty forms and `any(a,dim)` assignment compile with exact
+  interpreter semantics (NaN/Inf true, -0 false, any([])=0,
+  all([])=1, early exit); `'all'` form, non-literal dim,
+  complex input and shadowing fall back. A pre-existing crash
+  on complex literals in `transpile` now falls back instead.
+  75 exact compiled==interpreter checks; full-scan hot loop
+  median 671.84 ms interpreter -> 68.63 ms binary (9.8x).
+  Guard `test_aot_lane143.py` (9 tests); AOT suite 137 green.
+- VRPTW course workflow (step 144, `samples/ie-course/vrptw.m`):
+  9 customers, 3 vehicles capacity 50, time windows and
+  10-minute service; Clarke-Wright savings 191.37 km (6.93%
+  gap), best-improvement local search reaches 178.97 km, the
+  proven exact optimum (subset enumeration over 195 feasible
+  subsets agreed by vehicle-indexed MILP/HiGHS), final gap 0%,
+  zero window/capacity violations. All 80 printed values match
+  independent recomputation (PASS 80/80).
+- `area`/`perimeter`/`centroid` on `polyshape` implemented
+  (step 129): numeric area (holes subtracted, disjoint regions
+  summed, polyshape arrays elementwise), total boundary
+  perimeter, and 1x2 centroid; numeric `area(y)`/`area(x,y)`
+  delegates to `plot` (filled region not rendered, stated in
+  help). Witness: independent Python shoelace/edge/centroid
+  oracle over 5 polygons incl. holed (area 12, perimeter 24,
+  centroid (2,2)) at 1e-12. Guard `test_polyshape_area129.py`
+  (11 tests, 10 errors before). Builtins 2616 -> 2619.
+- Filter design hardened by seeded differential fuzzing
+  against SciPy (step 130, 2,875 cases/seed over
+  `butter2`/`cheby1`/`freqz2`): `freqz2` no longer silently
+  reinterprets contradictory argument forms (the six
+  documented MATLAB forms are enforced), and extreme designs
+  raise a deliberate error instead of leaking SciPy
+  `OverflowError`. 13 mismatches before, 0 after on three
+  seeds. Guard `test_fuzz_lane2_129.py` (4 tests).
+- FFT speed (step 131): transform engine moved to lazy
+  `scipy.fft` (import paid once on first transform, `np.fft`
+  fallback, single-threaded) and tiny-part snapping made
+  in-place single-mask. Paired interleaved medians: 1e6 FFT
+  1.73-2.12x faster, 1000x1000 fft2 1.96-1.99x, ifft no
+  measured gain. 40-case before/after battery: 34 bit-exact,
+  6 within ulps (max rel. diff 9.3e-16), zero/NaN patterns
+  exact in all 40. Guard `test_fft_speed129.py` (15 tests).
+- IE course sample: aggregate production planning
+  (`samples/ie-course/aggregate.m`, step 132) — chase
+  1,140,000, level (W=90) 1,124,000, mixed (base W=83, 700
+  overtime units) 1,101,800; all 17 printed values matched by
+  independent recomputation and an exact MILP optimum of
+  1,096,500 (mixed plan 0.483% above optimum), PASS 17/17.
+- Weighted mean (step 133), closing deviation D14 with a
+  documented premise correction: MATLAB `mean` has no weight
+  argument, so weights enter only where vecdim cannot be meant
+  (non-integer/zero/repeated second vector) or explicitly via
+  `mean(A,w,dim)` / `mean(A,w,'all')`; `mean(A,[1 2])` stays
+  vecdim. Witness: independent `np.average` at 1e-12
+  (`mean([1 2 3],[1 1 2])` 2 -> 2.25). Guard
+  `test_weighted_mean133.py` (5 tests); core 1866, NIST 65.
+- xcorr/conv2 hardened by seeded differential fuzzing against
+  SciPy + MathWorks contract (step 134, 2,539 + 2,532 cases,
+  two seeds): 1,028/1,025 mismatches before, 0/0 after. Fixed
+  even-kernel `conv2 'same'` crop offset, oversized-kernel
+  `'valid'` empty result, scaled unequal-length `xcorr` now an
+  error, `'normalized'` alias, and multichannel matrix `xcorr`.
+  Guard `test_fuzz_xcorr133.py`.
+- AOT elementwise array assignment (step 135): `b = sqrt(a)`
+  and the other whitelisted scalar calls compile instead of
+  falling back; hot loop 79.55 ms interpreter -> 5.80 ms
+  binary (13.7x, output identical), complex-domain programs
+  still fall back for exact complex results. Guard
+  `test_aot_expand133.py` (6 tests), AOT suite 114 green.
+- IE course sample: project crashing
+  (`samples/ie-course/crashing.m`, step 136) — 8-activity
+  network, normal 27 weeks, added cost to 24/21/18 weeks
+  650/1,500/3,050, overall optimum 20 weeks at total 17,650
+  with 400/week indirect; all 32 printed values matched by
+  path enumeration + exact MILP/HiGHS optima, PASS 32/32.
+
 - `rectint` and `polyxpoly` implemented, the documented
   intersection-geometry family missing beside `polyarea`/
   `inpolygon`/`convhull`: rectangle-pair intersection areas
