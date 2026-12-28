@@ -65,7 +65,9 @@ class TestDegreeTrig(unittest.TestCase):
         self.assertAlmostEqual(val("x = asecd(2);")[0, 0], 60.0)
         self.assertAlmostEqual(val("x = acscd(2);")[0, 0], 30.0)
         self.assertAlmostEqual(val("x = acotd(1);")[0, 0], 45.0)
-        self.assertAlmostEqual(val("x = acotd(-1);")[0, 0], 135.0)
+        # step 497: documented acotd range [-90,90],
+        # acotd = atand(1/x), so acotd(-1) = -45 not 135
+        self.assertAlmostEqual(val("x = acotd(-1);")[0, 0], -45.0)
         # outside the real domain the result is complex, as in MATLAB
         x = val("x = asind(2);")
         self.assertTrue(np.iscomplexobj(x))

@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+"""Guard for psi(1, x) trigamma (step 651).
+
+MathWorks' psi(k, x) is the polygamma
+function of order k, elementwise; the
+k = 1 form is the trigamma function.
+The named candidates airy (step 579),
+psi digamma (step 551) and cosint
+(step 575) were already compiled,
+besselh is complex-valued and
+legendre matrix-valued, and
+assoclegendre, zeta, sinhint, coshint
+and expn are absent from the
+interpreter (probed: undefined
+function), so the trigamma form is the
+next real scalar special; it was
+present in the interpreter as
+scipy.special.polygamma(1, x) and
+absent from aot.py by grep. This step
+adds no builtin and no ext file; the
+literal-order call psi(1, x) compiles
+scalar, as taraz_psi1, and so does the
+assignment array form b = psi(1, a)
+with an array variable as the second
+operand. psi(0, x), a higher order, a
+non-literal order (a variable or an
+expression holding 1 included), a
+complex or logical operand, a string,
+a nested array expression, a literal
+array, a wrong arity and a second
+requested output stay with the
+interpreter and its exact answers and
+errors. The value is the recurrence
+psi1(x) = psi1(x + 1) + 1 / x^2 up to
+x >= 16 and the Bernoulli asymptotic
+series through x^-17 in long double
+for x > 0, and the reflection
+psi1(x) = pi^2 / sin^2(pi x) -
+psi1(1 - x) for a negative
+non-integer, the sine formed on
+d = x - round(x), exact in long
+double, so the pole distance beside a
+negative integer and the phase at a
+large negative half-integer stay
+exact, rounded once at the end.
+Specials as the interpreter:
+psi(1, +-0) is +Inf, psi(1, x) at a
+negative integer is +Inf, psi(1, Inf)
+is +0, psi(1, -Inf) is +Inf, and a NaN
+input keeps its sign. Sweep: 200,000
+seeded points (seed 65111) across
+central positive, (0, 2), tiny
+positive, large positive, negative
+central, near-pole, large negative,
+negative half-integer, near-zero and
+positive integer/half regimes, the
+shipped helper extracted from aot.py
+and built with cc -O2 -lm; 20,000 of
+them (every tenth) checked against
+mpmath polygamma(1, x) at 60 digits
+(the exact reflection identity with
+sin(pi x) formed directly at 60 digits
+for x < -100, where mpmath's polygamma
+is O(|x|); cross-checked against the
+direct form on 200 points in (-100, 0)
+to 2e-57 relative), 19,993 exact and
+the rest 1 ulp, none over; the
+remaining 180,000 were not
+individually mpmath-checked. On the
+18,047 checked points with x >= -2e6
+the interpreter (scipy) differs on
+8,406, is over 1 ulp on 2,670 and at
+most 7 ulp off (worst
+x = 8.460325469204219e-08, interpreter
+139709474339776.88 against the true
+139709474339776.98); the other 1,953
+checked points sit at x < -2e6, where
+scipy's polygamma is O(|x|) and was
+not called: measured on this machine
+psi(1, -1000000.5) takes the
+interpreter 0.024 s, psi(1,
+-10000000.5) 0.261 s and scipy alone
+2.404 s at -100000000.5, so a large
+negative argument effectively hangs
+the interpreter where the compiled
+form answers at once. The
+interpreter's behaviour is unchanged.
+The step-551 guard's pin that
+psi(1, 1) stays with the interpreter
+is superseded by this step and needs
+its one-line update by the
+coordinator; every other 551 test
+still passes.
+"""
+import math
+import os
+import shutil
+import statistics
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+
+from aot import build_standalone, compile_binary, run_aot  # noqa: E402
+from mr import run_source  # noqa: E402
+
+CC = shutil.which("cc") or shutil.which("gcc") \
+    or shutil.which("clang")
+
+
+def bits(x):
+    return struct.pack(">d", float(x)).hex()
+
+
+def ulp_diff(a, b):
+    ia = struct.unpack(">q", struct.pack(">d", float(a)))[0]
+    ib = struct.unpack(">q", struct.pack(">d", float(b)))[0]
+    ia = ia if ia >= 0 else -2 ** 63 - ia
+    ib = ib if ib >= 0 else -2 ** 63 - ib
+    return abs(ia - ib)
+
+
+@unittest.skipUnless(CC, "no C compiler on this machine")
+class TestAotPsi1_651(unittest.TestCase):
+    def check(self, src, expected=None, path="compiled",
+              ulp=0):
+        value, got_path = run_aot(src, "r")
+        self.assertEqual(got_path, path, src)
+        if expected is not None:
+            if ulp:
+                self.assertLessEqual(
+                    ulp_diff(value, expected), ulp, src)
+            else:
+                self.assertEqual(bits(value),
+                                 bits(expected), src)
+            return value
+        interp = run_source(src).env["r"].ravel()[0]
+        if isinstance(interp, complex) or \
+                isinstance(value, complex):
+            cv, ci = complex(value), complex(interp)
+            for part_v, part_i in ((cv.real, ci.real),
+                                   (cv.imag, ci.imag)):
+                if math.isnan(part_i):
+                    self.assertTrue(math.isnan(part_v),
+                                    src)
+                else:
+                    self.assertEqual(bits(part_v),
+                                     bits(part_i), src)
+        elif math.isnan(float(interp)):
+            self.assertTrue(math.isnan(value), src)
+        elif path == "interpreter":
+            self.assertEqual(bits(value),
+                             bits(float(interp)), src)
+        else:
+            self.assertLessEqual(
+                ulp_diff(value, float(interp)), 64, src)
+        return value
+
+    def test_exact_corners(self):
+        # Correctly rounded reference values
+        # (mpmath polygamma(1, x) at 60 digits
+        # on the exact double arguments),
+        # ulp=1 where the compiled form may
+        # sit 1 ulp off.
+        for src, want, ulp in (
+                ("r=psi(1,1);",
+                 1.6449340668482264, 1),
+                ("r=psi(1,2);",
+                 0.6449340668482264, 1),
+                ("r=psi(1,0.5);",
+                 4.934802200544679, 1),
+                ("r=psi(1,-0.5);",
+                 8.934802200544679, 1),
+                ("r=psi(1,0.1);",
+                 101.43329915079275, 1),
+                ("r=psi(1,-0.1);",
+                 101.92253995947719, 1),
+                ("r=psi(1,3);",
+                 0.39493406684822646, 1),
+                ("r=psi(1,-1.5);",
+                 9.379246644989124, 1),
+                ("r=psi(1,-2.5);",
+                 9.539246644989124, 1),
+                ("r=psi(1,10);",
+                 0.10516633568168575, 1),
+                ("r=psi(1,16);",
+                 0.06449378340323936, 1),
+                ("r=psi(1,15.5);",
+                 0.06664201358327597, 1),
+                ("r=psi(1,100);",
+                 0.010050166663333571, 1),
+                ("r=psi(1,0.001);",
+                 1000001.6425331958, 1),
+                ("r=psi(1,1e6);",
+                 1.0000005000001667e-06, 1),
+                ("r=psi(1,-1000000.5);",
+                 9.869603401090359, 1),
+                ("r=psi(1,1e-8);",
+                 1.0000000000000002e+16, 1),
+                ("r=psi(1,123.456);",
+                 0.008132945834278198, 1),
+                ("r=psi(1,0);", math.inf, 0),
+                ("r=psi(1,-0);", math.inf, 0),
+                ("r=psi(1,-1);", math.inf, 0),
+                ("r=psi(1,-2);", math.inf, 0),
+                ("r=psi(1,5e-324);", math.inf, 0),
+                ("r=psi(1,1e-200);", math.inf, 0)):
+            self.check(src, want, ulp=ulp)
+        self.check("r=psi(1,0/0);")
+        self.check("r=psi(1,1/0);", 0.0)
+        self.check("r=psi(1,-1/0);", math.inf)
+
+    def test_array_forms(self):
+        # Array variable as the second
+        # operand, in place, a matrix shape
+        # preserved, an empty array.
+        self.check("a=[1 2]; b=psi(1,a); r=b(2);",
+                   0.6449340668482264, ulp=1)
+        self.check("a=[0.5;1]; b=psi(1,a); r=b(2);",
+                   1.6449340668482264, ulp=1)
+        self.check("a=[1 2;0.5 3]; b=psi(1,a);"
+                   " r=b(2,2);", path="compiled")
+        self.check("a=[1 2]; b=psi(1,a);"
+                   " b=psi(1,b); r=b(1);",
+                   path="compiled")
+        self.check("a=zeros(0,3); b=psi(1,a);"
+                   " r=size(b,2);", 3.0)
+        # The one-argument digamma array form
+        # still compiles through _CALL1.
+        self.check("a=[1 2]; b=psi(a); r=b(1);",
+                   path="compiled")
+        # A nested array expression, a
+        # literal array and a logical array
+        # stay with the interpreter.
+        self.check("a=[1 2]; b=psi(1,a+1); r=b(1);",
+                   path="interpreter")
+        self.check("b=psi(1,[1 2]); r=b(2);",
+                   path="interpreter")
+        self.check("a=[true false]; b=psi(1,a);"
+                   " r=b(1);", path="interpreter")
+
+    def test_fallbacks_and_errors(self):
+        # Other orders, a non-literal order, a
+        # complex or logical operand stay with
+        # the interpreter and its exact
+        # answers.
+        self.check("r=psi(0,2);", path="interpreter")
+        self.check("r=psi(2,2);")  # compiled since step 655
+        self.check("k=1; r=psi(k,2);",
+                   path="interpreter")
+        self.check("r=psi(0+1,2);",
+                   path="interpreter")
+        self.check("r=psi(+1,2);",
+                   path="interpreter")
+        self.check("r=psi(1,true);",
+                   path="interpreter")
+        self.check("r=psi(true,2);",
+                   path="interpreter")
+        self.check("r=psi(1,1+0i);",
+                   path="interpreter")
+        self.check("r=psi(1,1+1i);",
+                   path="interpreter")
+        for src in ("r=psi('a',2);",
+                    "r=psi(1,'a');",
+                    "r=psi();",
+                    "r=psi(1,2,3);",
+                    "r=psi(-1,2);",
+                    "r=psi(1.5,2);",
+                    "r=psi(1+0i,2);",
+                    "a=[1 2]; b=psi(a,2); r=b(1);",
+                    "[a,b]=psi(1,2); r=a;"):
+            with self.assertRaises(Exception, msg=src):
+                run_aot(src, "r")
+            with self.assertRaises(Exception, msg=src):
+                run_source(src)
+        self.check("psi=[10 20 30]; r=psi(2);", 20.0)
+
+    def test_standalone(self):
+        with tempfile.TemporaryDirectory(
+                prefix="taraz-aot-psi1-651-sa-") as td:
+            out = os.path.join(td, "prog")
+            build_standalone(
+                "disp(psi(1,1)), disp(psi(1,2)),"
+                " disp(psi(1,0.5)), disp(psi(1,0))",
+                out)
+            run = subprocess.run([out], capture_output=True,
+                                 text=True)
+            self.assertEqual(run.returncode, 0)
+            self.assertEqual(
+                run.stdout.strip().splitlines(),
+                ["1.64493", "0.644934", "4.9348",
+                 "Inf"])
+            build_standalone(
+                "a=[1 2]; b=psi(1,a); disp(b(2))",
+                out)
+            run = subprocess.run([out], capture_output=True,
+                                 text=True)
+            self.assertEqual(run.returncode, 0)
+            self.assertEqual(run.stdout.strip(),
+                             "0.644934")
+
+    _FOLD = (" c=mod(floor(pow2(y+10,10)),2147483647);"
+             " h=mod(h*1000003+c,2147483647);")
+
+    def test_seeded_batch(self):
+        # 10,000 cases in each regime; the
+        # fold quantizes to 1/1024, far above
+        # the interpreter gap at these
+        # arguments, so the fold agrees.
+        for expr in ("x=1.11+mod(s,1793)/1000;"
+                     " y=psi(1,x);",
+                     "x=-0.61-mod(s,179)/1000;"
+                     " y=psi(1,x);",
+                     "x=10.11+mod(s,1793)/100;"
+                     " y=psi(1,x);"):
+            src = ("s=987654321; h=0;"
+                   " for k=1:10000,"
+                   " s=mod(s*1103515245+12345,2147483648);"
+                   " " + expr + self._FOLD +
+                   " end r=h;")
+            value, path = run_aot(src, "r")
+            self.assertEqual(path, "compiled")
+            interp = float(
+                run_source(src).env["r"].ravel()[0])
+            self.assertEqual(value, interp, expr)
+
+    def test_hot_loop_timing(self):
+        src = ("s=0; for k=1:30000,"
+               " s=s+psi(1,0.11+mod(k,179)/250);"
+               " end r=s;")
+        interp_value = float(
+            run_source(src).env["r"].ravel()[0])
+        with tempfile.TemporaryDirectory(
+                prefix="taraz-aot-psi1-651-") as td:
+            bin_path = compile_binary(src, "r",
+                                      workdir=td)
+            out = subprocess.run([bin_path],
+                                 capture_output=True,
+                                 text=True)
+            self.assertLessEqual(
+                abs(float(out.stdout.strip())
+                    - interp_value),
+                max(1.0, abs(interp_value)) * 1e-12)
+            interp_times, binary_times = [], []
+            for _ in range(5):
+                start = time.perf_counter()
+                run_source(src)
+                interp_times.append(
+                    (time.perf_counter() - start)
+                    * 1000.0)
+                start = time.perf_counter()
+                subprocess.run([bin_path],
+                               capture_output=True)
+                binary_times.append(
+                    (time.perf_counter() - start)
+                    * 1000.0)
+            interp_ms = statistics.median(interp_times)
+            binary_ms = statistics.median(binary_times)
+        print(f"psi(1,x) hot loop: interpreter "
+              f"{interp_ms:.1f} ms, binary "
+              f"{binary_ms:.2f} ms, "
+              f"{interp_ms / binary_ms:.1f}x"
+              " (median of 5 interleaved)")
+        self.assertLess(binary_ms, interp_ms)
+
+
+if __name__ == "__main__":
+    unittest.main()

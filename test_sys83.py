@@ -233,9 +233,16 @@ class TestPid(unittest.TestCase):
         np.testing.assert_allclose(arr(e, "den"),
                                    [[0.1, 1, 0]])
 
-    def test_pid_discrete_rejected(self):
-        with self.assertRaises(EvalError):
-            env("C = pid(1, 1, 0, 0, 0.1)")
+    def test_pid_discrete(self):
+        # documented discrete pid (step 333 D9): Kp+Ki*Ts/(z-1)
+        e = env("C = pid(1, 1, 0, 0, 0.1);"
+                "n = C.Numerator; d = C.Denominator; t = C.Ts")
+        np.testing.assert_allclose(arr(e, "n"), [[1, -0.9]],
+                                   atol=1e-12)
+        np.testing.assert_allclose(arr(e, "d"), [[1, -1]],
+                                   atol=1e-12)
+        np.testing.assert_allclose(arr(e, "t"), [[0.1]],
+                                   atol=1e-12)
 
 
 class TestConversions(unittest.TestCase):

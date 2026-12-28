@@ -37,8 +37,12 @@ class TestAccumarray(unittest.TestCase):
 
     def test_scalar_val_counts_and_row_subs(self):
         # frequency table: scalar val is used for every subscript row
-        x = val("x = accumarray([1 3 3 2 3], 1);")
+        x = val("x = accumarray([1;3;3;2;3], 1);")
         self.assertTrue(np.array_equal(x, [[1], [1], [3]]))
+        # a row-vector subs is ONE multi-dimensional subscript
+        # (MathWorks; step 194 fuzz corrected the old pin)
+        x = val("x = accumarray([1 2], 10);")
+        self.assertTrue(np.array_equal(x, [[0, 10]]))
         x = val("x = accumarray([2; 2; 1], 10);")
         self.assertTrue(np.array_equal(x, [[10], [20]]))
 
