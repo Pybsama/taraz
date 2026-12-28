@@ -71,10 +71,12 @@ class TestRangeMad(unittest.TestCase):
         self.assertAlmostEqual(e["m"][0, 1], 20.0 / 3.0, places=12)
         self.assertAlmostEqual(e["m1"][0, 1], 10.0, places=12)
         self.assertEqual(e["m2"].shape, (3, 1))
-        self.assertTrue(np.isnan(val("x = mad([1 NaN 3]);")[0, 0]))
+        # MathWorks: mad removes NaN by default (step 190);
+        # [1 3] has mean 2 and mean absolute deviation 1
         self.assertAlmostEqual(
-            val("x = mad([1 NaN 3], 0, 'omitnan');")[0, 0],
-            1.0, places=12)
+            val("x = mad([1 NaN 3]);")[0, 0], 1.0, places=12)
+        self.assertTrue(np.isnan(
+            val("x = mad([1 NaN 3], 0, 'includenan');")[0, 0]))
         with self.assertRaises(EvalError):
             val("x = mad([1 2 3], 2);")
 

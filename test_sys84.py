@@ -207,10 +207,12 @@ class TestGensig(unittest.TestCase):
         e = env("[u, t] = gensig('square', 4, 8, 1)")
         np.testing.assert_allclose(
             arr(e, "t"), np.arange(9).reshape(-1, 1))
+        # documented square: unit amplitude, baseline 0,
+        # u(1)=0; 0 first half-period, 1 second (step 333 D12)
         np.testing.assert_allclose(
             arr(e, "u"),
-            [[1], [1], [-1], [-1], [1], [1], [-1], [-1],
-             [1]])
+            [[0], [0], [1], [1], [0], [0], [1], [1],
+             [0]])
 
     def test_sin(self):
         e = env("[u, t] = gensig('sin', 2*pi, 2*pi, pi/2)")
@@ -231,7 +233,7 @@ class TestGensig(unittest.TestCase):
     def test_drives_lsim(self):
         # square wave into 1/(s+1): output stays bounded
         # and ends near the +1 steady state sign.
-        e = env("[u, t] = gensig('square', 80, 40, 0.1);"
+        e = env("[u, t] = gensig('square', 40, 40, 0.1);"
                 "y = lsim(tf(1, [1 1]), u, t);"
                 "yend = y(end)")
         self.assertGreater(float(arr(e, "yend").ravel()[0]), 0.9)

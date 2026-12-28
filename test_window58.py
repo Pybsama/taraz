@@ -54,7 +54,7 @@ class TestTriangular(unittest.TestCase):
         self.assertTrue(np.allclose(col(env("w = triang(5);")),
                                     [1 / 3, 2 / 3, 1, 2 / 3, 1 / 3]))
         self.assertTrue(np.allclose(col(env("w = triang(4);")),
-                                    [0.4, 0.8, 0.8, 0.4]))
+                                    [0.25, 0.75, 0.75, 0.25]))
         self.assertTrue(np.allclose(col(env("w = triang(1);")), [1]))
 
     def test_rectwin_and_empty(self):

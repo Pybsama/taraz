@@ -76,9 +76,10 @@ def register(H):
         if not a:
             raise EvalError("discretize2: [bins, edges, info] = "
                             "discretize2(x, 'quantile', 4)")
-        X = np.asarray(H["as_array"](a[0]), dtype=float)
-        if np.iscomplexobj(X):
+        raw_x = np.asarray(H["as_array"](a[0]))
+        if np.iscomplexobj(raw_x):
             raise EvalError("discretize2: x حقیقی است")
+        X = raw_x.astype(float)
         if X.ndim > 2:
             raise EvalError("discretize2: x بردار یا ماتریس است")
         rest = list(a[1:])
@@ -97,7 +98,8 @@ def register(H):
             except EvalError:
                 raise EvalError("discretize2: شمار بازه عدد صحیح مثبت "
                                 "است") from None
-            if nbins < 1 or nbins != int(nbins) or nbins > 1000:
+            if not math.isfinite(nbins) or nbins < 1 \
+                    or nbins != int(nbins) or nbins > 1000:
                 raise EvalError("discretize2: شمار بازه میان 1 و 1000 "
                                 "است")
             nbins = int(nbins)
@@ -171,11 +173,12 @@ def register(H):
                     flat_b[i] = 1
         counts = np.array([[float(np.sum(flat_b == j + 1))]
                            for j in range(k)]).T
+        # withinSS follows the actual bin assignment, so it stays
+        # consistent with bins/counts under IncludedEdge 'right'
+        # (edge ties belong to the lower bin there, not the upper).
         within = 0.0
         for j in range(k):
-            seg = finite[(np.searchsorted(edges, finite,
-                                           side="right") - 1 == j) |
-                         ((finite == edges[-1]) & (j == k - 1))]
+            seg = flat_x[flat_b == j + 1]
             if seg.size:
                 within += float(np.sum((seg - seg.mean()) ** 2))
         fields = ["method", "binCount", "counts", "centers",

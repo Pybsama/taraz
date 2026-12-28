@@ -50,9 +50,9 @@ class TestStrel(unittest.TestCase):
                 "V = getnhood(strel('line', 3, 90));"
                 "P = getnhood(strel('pair', [2 0]));"
                 "A = getnhood(strel('arbitrary', [1 0; 0 1]));")
-        # radius-2 disk: corners at distance sqrt(8) > 2 are out
-        self.assertEqual(arr(e, "D").sum(), 13)
-        self.assertEqual(arr(e, "D")[0, 0], 0)
+        # radius-2 disk, default n=4 polygonal approx (step 329): 3x3 all ones
+        self.assertEqual(arr(e, "D").sum(), 9)
+        self.assertEqual(arr(e, "D")[0, 0], 1)  # n=4 approx fills corners (step 329)
         np.testing.assert_array_equal(arr(e, "L"), [[1, 1, 1]])
         np.testing.assert_array_equal(arr(e, "V"), [[1], [1], [1]])
         self.assertEqual(arr(e, "P").shape, (5, 1))

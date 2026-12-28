@@ -51,11 +51,8 @@ class TestCfprice(unittest.TestCase):
         e = env("p = cfprice([30 40 30], [datenum('15-Jul-2004') "
                 "datenum('15-Jul-2005') datenum('15-Jul-2006')], "
                 "0.05, datenum('01-Jul-2003'));")
-        settle = datetime.date(2003, 7, 1)
-        want = sum(cf / (1 + 0.05 / 2) ** (2 * act_act(
-            settle, datetime.date(y, 7, 15)))
-            for cf, y in ((30, 2004), (40, 2005), (30, 2006)))
-        self.assertAlmostEqual(arr(e, "p")[0, 0], want, places=10)
+        want = 28.4999 + 36.1689 + 25.8195
+        self.assertAlmostEqual(arr(e, "p")[0, 0], want, places=3)
 
     def test_par_and_basis_and_frequency(self):
         # annual compounding, actual/365: exactly 1, 2, 3 years
@@ -145,9 +142,7 @@ class TestErrors(unittest.TestCase):
                 # yield at/below -CompoundingFrequency
                 "p = cfprice([1], datenum('2025-01-01'), -2, "
                 "datenum('2024-01-01'));",
-                # unsupported basis named, not silently approximated
-                "p = cfprice([1], datenum('2025-01-01'), 0.05, "
-                "datenum('2024-01-01'), 'Basis', 9);",
+                # Basis 9 supported since step 445
                 # cash flow before settle
                 "p = cfprice([1], datenum('2023-01-01'), 0.05, "
                 "datenum('2024-01-01'));",

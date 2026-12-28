@@ -32,10 +32,10 @@ def register(H):
         W = np.asarray(W, dtype=float)
         if W.ndim != 2 or W.shape[0] != W.shape[1] or W.size == 0:
             raise EvalError("shortestpath: W باید ماتریس مربعی ناتهی باشد")
-        if np.any(np.isnan(W)):
+        if np.any(np.isnan(W)) or np.any(W == -np.inf):
             raise EvalError(
-                "shortestpath: W نباید NaN داشته باشد؛ نبودن یال را با "
-                "Inf نشان بده (وزن صفر یال واقعی است)")
+                "shortestpath: W نباید NaN یا ‎-Inf داشته باشد؛ نبودن یال "
+                "را با ‎+Inf نشان بده (وزن صفر یال واقعی است)")
         n = W.shape[0]
         s = _node(a[1], "گرهٔ مبدأ s", n)
         t = None
@@ -85,7 +85,7 @@ def register(H):
                 done[u] = True
                 for j, w in adj[u]:
                     relaxations += 1
-                    if d + w < dist[j] - 1e-12:
+                    if d + w < dist[j]:
                         dist[j] = d + w
                         pred[j] = u + 1
                         heapq.heappush(heap, (dist[j], j))
@@ -94,29 +94,33 @@ def register(H):
                 changed = False
                 for i, j, w in edges:
                     relaxations += 1
-                    if np.isfinite(dist[i]) and dist[i] + w < dist[j] - 1e-12:
+                    if np.isfinite(dist[i]) and dist[i] + w < dist[j]:
                         dist[j] = dist[i] + w
                         pred[j] = i + 1
                         changed = True
                 if not changed:
                     break
             for i, j, w in edges:
-                if np.isfinite(dist[i]) and dist[i] + w < dist[j] - 1e-12:
+                if np.isfinite(dist[i]) and dist[i] + w < dist[j]:
                     raise EvalError(
                         "shortestpath: چرخهٔ منفی دست‌یافتنی از مبدأ در "
                         "گراف هست و کوتاه‌ترین مسیر تعریف نمی‌شود")
         path = np.empty((1, 0))
         if t is not None and np.isfinite(dist[t]):
             seq = [t]
-            while seq[-1] != s:
+            while seq[-1] != s and len(seq) <= n:
                 p = int(pred[seq[-1]])
                 if p == 0:  # cannot happen when dist[t] is finite
                     seq = []
                     break
                 seq.append(p - 1)
-            if seq:
-                path = np.array([[i + 1 for i in reversed(seq)]],
-                                dtype=float)
+            if not seq or seq[-1] != s:
+                # Unreachable under strict relaxation (pred is acyclic and
+                # every finite dist has a predecessor chain to s); error
+                # rather than fabricate an empty path for a reachable t.
+                raise EvalError(
+                    "shortestpath: زنجیرهٔ پیشین به مبدأ نمی‌رسد")
+            path = np.array([[i + 1 for i in reversed(seq)]], dtype=float)
         info = H["StructArray"](
             ["method", "relaxations", "reachable"],
             [[{"method": method,
@@ -130,7 +134,7 @@ def register(H):
     help_text = (
         "[dist, path, pred, info] = shortestpath(W, s, t, method)\n"
         "کوتاه‌ترین مسیر از مبدأ s: W(i,j) وزن یال جهت‌دار i به j است، Inf "
-        "یعنی یالی نیست و وزن صفر یال واقعی است (NaN خطاست). method یکی از "
+        "یعنی یالی نیست و وزن صفر یال واقعی است (NaN و ‎-Inf خطاست). method یکی از "
         "'auto' (پیش‌فرض: بی‌وزن منفی دایکسترا با هیپ، وگرنه بلمن–فورد)، "
         "'dijkstra' (با وزن منفی خطاست) و 'bellman' است؛ چرخهٔ منفی "
         "دست‌یافتنی از مبدأ خطاست. dist سطر فاصله‌ها از s است (Inf یعنی "

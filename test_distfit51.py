@@ -101,8 +101,8 @@ class TestExactPivots(unittest.TestCase):
         e = env("[a, b, aci, bci] = unifit([2 5 3 9 4]);")
         self.assertEqual(e["a"][0, 0], 2.0)
         self.assertEqual(e["b"][0, 0], 9.0)
-        # exact pivot T=(min-a)/(max-min), P(T>t)=(1+t)^-(n-1)
-        t = 0.025 ** (-1 / 4) - 1
+        # MathWorks documented pivot: half-width span*(alpha^(-1/n)-1), alpha=0.05, n=5 (step281 D1)
+        t = 0.05 ** (-1 / 5) - 1
         self.assertTrue(np.allclose(e["aci"].ravel(),
                                     [2 - 7 * t, 2.0]))
         self.assertTrue(np.allclose(e["bci"].ravel(),

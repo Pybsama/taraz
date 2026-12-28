@@ -215,7 +215,7 @@ class TestDigitalLink(unittest.TestCase):
         for src in ("y = qammod(16, 16)",
                     "y = pskmod(0, 3)",
                     "y = pammod(-1, 4)",
-                    "y = qammod(0, 8)",
+                    "y = qammod(0, 6)",
                     "d = bi2de([0 2])",
                     "b = de2bi(-1)",
                     "b = de2bi(8, 3)"):

@@ -8,9 +8,10 @@ MathWorks link workflow (qammod -> awgn(x,snr,'measured') ->
 qamdemod -> biterr, and convertSNR for Eb/No) died at awgn.
 
 Witnesses are hand-computed from the documented definitions.
-genqammod maps symbol labels onto the given constellation
-vector positions ('bin' sequential, 'gray' default labels
-position p by gray(p)).  dpskmod adds phaserot + 2*pi*pos/M
+genqammod maps symbol x directly onto constel(x+1), as
+documented (step 421 closed the Gray-default defect;
+explicit 'gray'/custom order is a Taraz extension).
+dpskmod adds phaserot + 2*pi*pos/M
 to the previous phase, initial phase 0, so dpskmod([0 1 1 0],
 4, 0, 'bin') has phases 0, pi/2, pi, pi.  awgn assumes 0 dBW
 signal power unless 'measured' or a dBW value is given, so
@@ -43,12 +44,16 @@ class TestGenqam(unittest.TestCase):
             arr(e, "y").ravel(),
             [1 + 1j, -1 + 1j, -1 - 1j, 1 - 1j], atol=1e-14)
 
-    def test_gray_default_and_roundtrip(self):
-        # gray labels positions 0,1,3,2
+    def test_direct_default_and_roundtrip(self):
+        # documented direct mapping constel(x+1); explicit
+        # 'gray' extension labels positions 0,1,3,2
         e = env("c = [0 1 2 3]; y = genqammod(0:3, c); "
+                "g = genqammod(0:3, c, 'gray'); "
                 "z = genqamdemod(y, c)")
         np.testing.assert_allclose(
-            arr(e, "y").ravel(), [0, 1, 3, 2], atol=1e-14)
+            arr(e, "y").ravel(), [0, 1, 2, 3], atol=1e-14)
+        np.testing.assert_allclose(
+            arr(e, "g").ravel(), [0, 1, 3, 2], atol=1e-14)
         np.testing.assert_array_equal(
             arr(e, "z").ravel(), [0, 1, 2, 3])
 

@@ -10,7 +10,7 @@ import math
 import time
 
 
-_CASES = [('mean', 'x = [2 4 4 4 5 5 7 9]; m = mean(x);', 'm', [5.0]), ('variance', 'x = [2 4 4 4 5 5 7 9]; v = var(x);', 'v', [4.571428571428571]), ('std', 'x = [2 4 4 4 5 5 7 9]; s = std(x);', 's', [2.138089935299395]), ('normcdf', 'p = normcdf(1.96);', 'p', [0.9750021048517795]), ('norminv', 'q = norminv(0.975);', 'q', [1.959963984540054]), ('binocdf', 'p = binocdf(5, 10, 0.5);', 'p', [0.623046875]), ('poisscdf', 'p = poisscdf(2, 3);', 'p', [0.42319008112684353]), ('correlation', 'R = corrcoef([1 2; 2 4; 3 6; 4 8]); r = R(1, 2);', 'r', [1.0]), ('quantile-median', 'y = quantile([1 2 3 4], 0.75); md = median([3 1 4 1 5]); v = [y md];', 'v', [3.25, 3.0]), ('regression', '[b, bint, r, rint, stats] = regress([3; 5; 7; 9], [ones(4, 1) [1; 2; 3; 4]]);', 'b', [1.0, 2.0])]
+_CASES = [('mean', 'x = [2 4 4 4 5 5 7 9]; m = mean(x);', 'm', [5.0]), ('variance', 'x = [2 4 4 4 5 5 7 9]; v = var(x);', 'v', [4.571428571428571]), ('std', 'x = [2 4 4 4 5 5 7 9]; s = std(x);', 's', [2.138089935299395]), ('normcdf', 'p = normcdf(1.96);', 'p', [0.9750021048517795]), ('norminv', 'q = norminv(0.975);', 'q', [1.959963984540054]), ('binocdf', 'p = binocdf(5, 10, 0.5);', 'p', [0.623046875]), ('poisscdf', 'p = poisscdf(2, 3);', 'p', [0.42319008112684353]), ('correlation', 'R = corrcoef([1 2; 2 4; 3 6; 4 8]); r = R(1, 2);', 'r', [1.0]), ('quantile-median', 'y = quantile([1 2 3 4], 0.75); md = median([3 1 4 1 5]); v = [y md];', 'v', [3.5, 3.0]), ('regression', '[b, bint, r, rint, stats] = regress([3; 5; 7; 9], [ones(4, 1) [1; 2; 3; 4]]);', 'b', [1.0, 2.0])]
 
 
 def register(H):

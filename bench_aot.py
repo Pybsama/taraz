@@ -39,6 +39,10 @@ CASES = [
      " for i=1:8\n for j=1:8\n a(i,j)=i+j; b(i,j)=i-j;\n end\n end\n"
      "s=0; for k=1:5000\n c=a*b; s=s+c(1,1);\nend\n", "s",
      5000 * sum(j * j - 1 for j in range(1, 9))),
+    ("elementwise sqrt 5k x200 (step 135)",
+     "s=0; a=zeros(1,5000); for i=1:5000\n a(i)=i;\nend\n"
+     "for k=1:200\n b=sqrt(a); s=s+b(5000);\nend\n", "s",
+     200 * math.sqrt(5000)),
     ("scalar loop 10M (hot)",
      "s=0; for i=1:10000000\n s=s+i*0.5;\nend\n", "s",
      0.5 * 10000000 * 10000001 / 2),

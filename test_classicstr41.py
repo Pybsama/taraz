@@ -178,7 +178,7 @@ class TestSplitJoin(unittest.TestCase):
         self.assertEqual([c for c in x.data[0]],
                          ["one", "two", "three"])
         x = val("x = strsplit('a,,b,', ',');")
-        self.assertEqual([c for c in x.data[0]], ["a", "b"])
+        self.assertEqual([c for c in x.data[0]], ["a", "b", ""])
         x = val("x = strsplit('a,,b,', ',', "
                 "'CollapseDelimiters', false);")
         self.assertEqual([c for c in x.data[0]],

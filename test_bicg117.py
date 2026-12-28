@@ -11,7 +11,7 @@ Witnesses are independent of the implementation:
   preconditioner and its M1*M2 split, function-handle operators
   (bicg/qmr handles receive 'transp' as documented), an exact
   initial guess, a singular preconditioner (flag 2) and
-  maxit = 0 (flag 1).
+  maxit = 0 rejected (step 409 documented contract).
 """
 import unittest
 
@@ -22,6 +22,7 @@ from scipy.sparse.linalg import qmr as sp_qmr
 from scipy.sparse.linalg import tfqmr as sp_tfqmr
 
 from mr import run_source
+import mr
 
 
 def env(src):
@@ -131,12 +132,13 @@ class TestContracts(unittest.TestCase):
         for name in NAMES:
             with self.subTest(name=name):
                 e = env(f"[x, f2] = {name}(eye(2), [1; 2], "
-                        "1e-6, 10, diag([1 0])); "
-                        f"[z, f1, rr1, it1] = {name}(eye(2), "
-                        "[1; 2], 1e-12, 0);")
+                        "1e-6, 10, diag([1 0]));")
                 self.assertEqual(scal(e, "f2"), 2)
-                self.assertEqual(scal(e, "f1"), 1)
-                self.assertEqual(scal(e, "it1"), 0)
+                # Step 409: maxit must be a positive integer
+                # (MathWorks contract); 0 is an error, not flag 1.
+                with self.assertRaises(mr.EvalError):
+                    env(f"[z, f1] = {name}(eye(2), [1; 2], "
+                        "1e-12, 0);")
 
     def test_help(self):
         e = env("h1 = help('bicg'); h2 = help('cgs'); "

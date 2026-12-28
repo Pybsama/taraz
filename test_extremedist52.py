@@ -54,10 +54,9 @@ class TestRayleigh(unittest.TestCase):
         y = val("y = raylinv([0 1], 2);")
         self.assertEqual(y[0, 0], 0.0)
         self.assertTrue(math.isinf(y[0, 1]))
-        with self.assertRaises(EvalError):
-            run_source("y = raylpdf(1, -2);")
-        with self.assertRaises(EvalError):
-            run_source("y = raylinv(1.5, 2);")
+        # invalid parameters give NaN (MathWorks; step 277)
+        self.assertTrue(math.isnan(val("y = raylpdf(1, -2);")[0, 0]))
+        self.assertTrue(math.isnan(val("y = raylinv(1.5, 2);")[0, 0]))
 
     def test_rnd_seeded_and_fit_closed_form(self):
         e = env("rng(42); a = raylrnd(2, 1, 5);"
@@ -88,8 +87,8 @@ class TestExtremeValue(unittest.TestCase):
         self.assertAlmostEqual(y[0, 0], 1 / (2 * math.e), places=14)
         y = val("y = evcdf(1, 1, 2);")
         self.assertAlmostEqual(y[0, 0], 1 - math.exp(-1), places=14)
-        # mirror of gev k=0: evcdf(mu+z) = 1 - gevcdf(mu-z,0,mu,sigma)
-        e = env("a = evcdf(2.3, 1, 2); b = gevcdf(-0.3, 0, 1, 2);")
+        # mirror of gev k=0: evcdf(mu+z) = 1 - gevcdf(mu-z,0,sigma,mu)
+        e = env("a = evcdf(2.3, 1, 2); b = gevcdf(-0.3, 0, 2, 1);")
         self.assertAlmostEqual(e["a"][0, 0], 1 - e["b"][0, 0],
                                places=13)
 
@@ -119,26 +118,26 @@ class TestExtremeValue(unittest.TestCase):
 class TestGev(unittest.TestCase):
     def test_gev_k0_is_gumbel_maxima(self):
         # cdf(mu) = exp(-1), pdf(mu) = 1/(sigma*e)
-        y = val("y = gevcdf(1, 0, 1, 2);")
+        y = val("y = gevcdf(1, 0, 2, 1);")
         self.assertAlmostEqual(y[0, 0], math.exp(-1), places=14)
-        y = val("y = gevpdf(1, 0, 1, 2);")
+        y = val("y = gevpdf(1, 0, 2, 1);")
         self.assertAlmostEqual(y[0, 0], 1 / (2 * math.e), places=14)
         y = val("y = gevinv(exp(-1), 0, 1, 2);")
         self.assertAlmostEqual(y[0, 0], 1.0, places=13)
 
     def test_gev_shape_support_and_roundtrip(self):
         # k=0.5, mu=0, sigma=1: lower endpoint mu-sigma/k = -2
-        y = val("y = gevcdf([-3 -2], 0.5, 0, 1);")
+        y = val("y = gevcdf([-3 -2], 0.5, 1, 0);")
         self.assertEqual(y.ravel().tolist(), [0.0, 0.0])
-        y = val("y = gevpdf(-3, 0.5, 0, 1);")
+        y = val("y = gevpdf(-3, 0.5, 1, 0);")
         self.assertEqual(y[0, 0], 0.0)
         # hand cdf at x=0: t=(1+0)^(-2)=1 -> exp(-1) for any k
-        y = val("y = gevcdf(0, 0.5, 0, 1);")
+        y = val("y = gevcdf(0, 0.5, 1, 0);")
         self.assertAlmostEqual(y[0, 0], math.exp(-1), places=14)
         # k=-0.5: upper endpoint mu-sigma/k = 2
-        y = val("y = gevcdf([2 3], -0.5, 0, 1);")
+        y = val("y = gevcdf([2 3], -0.5, 1, 0);")
         self.assertEqual(y.ravel().tolist(), [1.0, 1.0])
-        y = val("y = gevcdf(gevinv(0.9, 0.3, 1, 2), 0.3, 1, 2);")
+        y = val("y = gevcdf(gevinv(0.9, 0.3, 1, 2), 0.3, 2, 1);")
         self.assertAlmostEqual(y[0, 0], 0.9, places=13)
         y = val("y = gevinv([0 1], 0.5, 0, 1);")
         self.assertEqual(y[0, 0], -2.0)
@@ -148,12 +147,13 @@ class TestGev(unittest.TestCase):
         self.assertEqual(y[0, 1], 2.0)
 
     def test_gev_rnd_seeded_in_support(self):
-        e = env("rng(3); a = gevrnd(0.5, 0, 1, 1, 50);"
-                "rng(3); b = gevrnd(0.5, 0, 1, 1, 50);")
+        e = env("rng(3); a = gevrnd(0.5, 1, 0, 1, 50);"
+                "rng(3); b = gevrnd(0.5, 1, 0, 1, 50);")
         self.assertTrue(np.array_equal(e["a"], e["b"]))
         self.assertTrue(np.all(e["a"] > -2))
-        with self.assertRaises(EvalError):
-            run_source("y = gevpdf(0, 0.1, 0, -1);")
+        # invalid sigma gives NaN (MathWorks; step 277)
+        self.assertTrue(math.isnan(
+            val("y = gevpdf(0, 0.1, -1, 0);")[0, 0]))
 
 
 class TestGp(unittest.TestCase):

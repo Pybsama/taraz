@@ -167,7 +167,7 @@ class TestUniquetol(unittest.TestCase):
         self.assertTrue(np.array_equal(
             e["ia"].data[0][0], [[1], [2], [4]]))
         self.assertTrue(np.array_equal(
-            e["ia"].data[1][0], [[3]]))
+            e["ia"].data[0][1], [[3]]))
 
     def test_preserve_range_and_nan_inf(self):
         x = val("x = uniquetol([1 1.05], 0.1, 'DataScale', 1,"

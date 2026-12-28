@@ -19,7 +19,7 @@ documented or closed-form, not the implementation:
 - Small systems with known exact solutions, a diagonal
   preconditioner and its M1*M2 split, a function-handle operator,
   an exact initial guess, a singular preconditioner (flag 2), a
-  non-SPD preconditioner (flag 5), maxit = 0 (flag 1), and an
+  non-SPD preconditioner (flag 5), maxit = 0 rejected (step 409), and an
   inconsistent singular system (least-squares stationary point
   A'*r = 0, x = 0).
 """
@@ -28,6 +28,7 @@ import unittest
 import numpy as np
 
 from mr import run_source
+import mr
 
 
 def env(src):
@@ -142,14 +143,12 @@ class TestContracts(unittest.TestCase):
         e = env("[x, f2] = minres(eye(2), [1; 2], 1e-6, 10, "
                 "diag([1 0])); "
                 "[y, f5] = symmlq(eye(2), [1; 2], 1e-6, 10, -eye(2)); "
-                "[z, f1, rr1, it1] = minres(eye(2), [1; 2], "
-                "1e-12, 0); "
                 "[w, f4, rr4] = minres(diag([1 0]), [0; 1], "
                 "1e-12, 10);")
         self.assertEqual(scal(e, "f2"), 2)
         self.assertEqual(scal(e, "f5"), 5)
-        self.assertEqual(scal(e, "f1"), 1)
-        self.assertEqual(scal(e, "it1"), 0)
+        with self.assertRaises(mr.EvalError):
+            env("[z, f1] = minres(eye(2), [1; 2], 1e-12, 0);")
         # Singular inconsistent: x = 0 is the least-squares point
         # (A'*r = 0 exactly), so this converges with CG residual 0.
         self.assertEqual(scal(e, "f4"), 0)

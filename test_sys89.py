@@ -74,7 +74,10 @@ class TestLsiminfo(unittest.TestCase):
                 "[0; 1; 2; 3], 1); st = s.SettlingTime; "
                 "mn = s.Min; mnt = s.MinTime; "
                 "mx = s.Max; mxt = s.MaxTime")
-        self.assertEqual(float(arr(e, "st")), 2.0)
+        # interpolated 2% band crossing (step 333 D11):
+        # 1.2 -> 0.99 crosses 1.02 at 1 + 0.18/0.21
+        self.assertAlmostEqual(float(arr(e, "st")),
+                               1 + 0.18 / 0.21, places=12)
         self.assertEqual(float(arr(e, "mn")), 0.0)
         self.assertEqual(float(arr(e, "mnt")), 0.0)
         self.assertAlmostEqual(float(arr(e, "mx")), 1.2)

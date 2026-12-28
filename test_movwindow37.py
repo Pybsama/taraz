@@ -128,7 +128,7 @@ class TestMovFamily(unittest.TestCase):
                     "x = movmean([1 2], [1 -1]);",
                     "x = movmean([1 2], 2, 'Endpoints', 'bogus');",
                     "x = movstd([1 2], 2, 2);",
-                    "x = movmean([1 2], 2, 'SamplePoints', [0 1]);"):
+                    "x = movmean([1 2], 2, 'SamplePoints', [0 1 2]);"):
             with self.assertRaises(EvalError, msg=src):
                 run_source(src)
 
