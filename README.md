@@ -14,7 +14,7 @@
 [![PyPI](https://img.shields.io/pypi/v/taraz-ie.svg)](https://pypi.org/project/taraz-ie/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f59e0b.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](https://www.python.org/)
-[![Core tests](https://img.shields.io/badge/core%20tests-1%2C866%20passing-22c55e.svg)](#proof-not-promises)
+[![Core tests](https://img.shields.io/badge/core%20tests-1%2C864%20passing-22c55e.svg)](#proof-not-promises)
 [![NIST StRD](https://img.shields.io/badge/NIST%20StRD-58%2F58-22c55e.svg)](#proof-not-promises)
 [![External scripts](https://img.shields.io/badge/external%20scripts-141%2F141-22c55e.svg)](#proof-not-promises)
 
@@ -61,7 +61,7 @@ because none of them gives you all of this in one install:
 | IE / OR toolbox included | ✅ free | 💲 paid add-ons | ❌ | ❌ assemble it yourself |
 | Native binary from your script | ✅ `taraz build` | 💲 Compiler add-on | ❌ | ❌ |
 | Free and open source | ✅ MIT | ❌ | ✅ | ✅ |
-| Help with a runnable example per function | ✅ 2,691 builtins | partial | partial | varies |
+| Help with a runnable example per function | ✅ 6,481 builtins | partial | partial | varies |
 
 ## Proof, not promises
 
@@ -69,8 +69,8 @@ Every number below is measured, and the evidence lives in this repository.
 
 | KPI | Result | Evidence |
 |---|---:|---|
-| Built-in functions | **2,620** | every one ships help text with a runnable example |
-| Core test suite | **1,866 passing** | `python3 test_mr.py` |
+| Built-in functions | **6,481** | every one ships help text with a runnable example |
+| Core test suite | **1,864 passing** | `python3 test_mr.py` |
 | NIST StRD reference datasets | **58 / 58** | `validation/` |
 | External real-world scripts | **141 / 141 passing** | `samples/external/` |
 | Zero to first correct result | **54 seconds** | fresh venv, docs only — [USER-SIM-fa.md](USER-SIM-fa.md) |
@@ -113,7 +113,7 @@ r = mm1(8, 10);                 % M/M/1 queue → [0.8  4  3.2  0.5  0.4]
 x = linprog([-3;-5], [1 0; 0 2; 3 2], [4; 12; 18]);
 disp(x')                        % LP optimum → 2  6
 
-help eoq                        % help with a runnable example, for all 2,691 builtins
+help eoq                        % help with a runnable example, for all 6,481 builtins
 ```
 
 ```bash
@@ -129,7 +129,7 @@ taraz build hot.m    # native binary, no Python at run time
 | **Language** | Matrix literals, 1-based indexing, cells, structs, function handles, classes, string arrays, tables — MATLAB semantics, pinned by tests |
 | **Numerics** | Linear algebra, sparse matrices, optimization (`linprog`, `fmincon`, …), ODEs, FFT, statistics, curve fitting, control systems |
 | **IE / OR toolbox** | EOQ & inventory, queueing (M/M/1 …), CPM/PERT, scheduling, facility location, SPC, reliability, simulation, forecasting, transportation |
-| **Course-ready** | 10 complete Industrial Engineering workflows in [`samples/ie-course/`](samples/ie-course/), each checked against an independent computation |
+| **Course-ready** | hundreds of complete Industrial Engineering workflows in [`samples/ie-course/`](samples/ie-course/), each checked against an independent computation |
 | **Honest edges** | Known differences from MATLAB are documented and test-pinned in [COMPAT-fa.md](COMPAT-fa.md) — Taraz is broad and heavily tested, not yet a drop-in MATLAB replacement |
 
 ## Documentation
@@ -147,15 +147,42 @@ The goal is stated plainly: **the most complete free numerical language for
 industrial engineering** — MATLAB's syntax, the toolboxes MATLAB sells,
 and speed that does not ask you to leave. The plan, in order:
 
-- [x] Language + IE toolbox, 2,691 builtins, NIST-validated
+- [x] Language + IE toolbox, 6,481 builtins, NIST-validated
 - [x] Native AOT compiler for the numeric subset (`taraz build`)
 - [x] Benchmarked head-to-head against GNU Octave
 - [x] **PyPI release `taraz-ie`** — published via Trusted Publishing; `pip install taraz-ie`
 - [ ] **X — close the measured gaps.** FFT fast path (currently 5.6× behind Octave, measured and owned) and wider AOT coverage, so more of a real script compiles instead of interprets
-- [ ] **Y — switch the engine to Rust.** The language and its 1,866-test core stay; the interpreter core moves to a compiled Rust engine, which is how the scalar-loop gap closes for good instead of being worked around
+- [ ] **Y — switch the engine to Rust.** The language and its 1,864-test core stay; the interpreter core moves to a compiled Rust engine, which is how the scalar-loop gap closes for good instead of being worked around
 - [ ] **Z — standalone distribution.** Single-binary releases for Windows, macOS and Linux, so a student installs Taraz like an app, not a Python package
 - [ ] First external users and their scripts in the test suite — every real script that fails becomes a permanent test
 
+
+## Repository map — start here
+
+The root holds the engine and its extension modules; everything else is
+grouped. If you are new, you only need four things:
+
+| Path | What it is |
+|---|---|
+| `mr.py` | The interpreter core — start here to understand Taraz |
+| `aot.py` | The native-code compiler behind `taraz build` |
+| `ext_*.py` | Extension modules, one per function family, auto-loaded by the core |
+| `test_*.py` | Guard tests; `python3 test_mr.py` runs the 1,864-test core suite |
+| [`samples/ie-course/`](samples/ie-course/) | Complete IE course workflows, each with an independent witness script |
+| [`samples/external/`](samples/external/) | Real-world external scripts Taraz is tested against |
+| [`validation/`](validation/) | NIST StRD reference validation |
+| [`assets/`](assets/) | Logo and README artwork |
+
+## Contributing — your first change in minutes
+
+Taraz grows by small, witnessed steps, and a first contribution is
+deliberately tiny: pick a
+[`good first issue`](https://github.com/alirvzv/taraz/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22),
+make the change, run `python3 test_mr.py`, and open a pull request.
+[CONTRIBUTING.md](CONTRIBUTING.md) walks the whole path — setup, the
+witness rule every change follows, and where new functions and samples
+live. Students are especially welcome: a course workflow you solved,
+turned into a sample with an independent check, is a perfect first PR.
 
 ## License
 
