@@ -10,3 +10,16 @@ tmp_*
 .taraz_history
 dist-pypi/
 *.slx
+# Generated test/tool artifacts (never source)
+*.gbr
+*.blf
+*.cvt
+*.ply
+*.arxml
+*.asc
+*.dbc
+*.ldf
+*.sbproj
+*.fis
+/covReport.html
+/*.xml

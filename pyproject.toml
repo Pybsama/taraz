@@ -22,5 +22,5 @@ dependencies = ["numpy", "scipy"]
 [project.scripts]
 taraz = "taraz_cli:console_main"
 
-# py-modules lives in setup.py: it must glob ext_*.py beside mr.py,
-# which this file cannot express (Plan-2 step 12).
+# py-modules/packages live in setup.py: the ext/<family>/ toolbox
+# modules ship as the taraz_ext package beside mr.py (Plan-2 step 12).

@@ -1,19 +1,24 @@
-"""Packaging shim: the ext_*.py toolbox modules must ship beside
-mr.py, because mr._load_extensions() globs ext_*.py next to itself.
-pyproject.toml cannot glob py-modules, so the list is built here.
-Without this the installed wheel silently loses every extension
-builtin (measured 2026-12-22, Plan-2 step 12). aot.py ships too:
-the step-18 binary cache is unreachable for an installed user if
-the module that owns it stays in the source tree.
+"""Packaging shim: the ext/<family>/ext_*.py toolbox modules must
+ship with mr.py, because mr._load_extensions() globs them beside
+itself. In the wheel they install as the taraz_ext package (a bare
+"ext" package would collide in site-packages); the loader checks
+both ext/<family>/ (source tree) and taraz_ext/<family>/
+(installed). Without this the installed wheel silently loses every
+extension builtin (measured 2026-12-22, Plan-2 step 12). aot.py
+ships too: the step-18 binary cache is unreachable for an
+installed user if the module that owns it stays in the source tree.
 
 Step 114: anchor everything to this file's directory. Invoking
-setup.py from another directory used to glob ext_*.py in the
-caller's cwd (none there) and setuptools looked for mr.py and
-pyproject.toml there too, silently producing an UNKNOWN-0.0.0
-wheel with no modules at all. chdir to the source tree first so
-the glob, the module lookup and the pyproject metadata all read
-the same tree regardless of the caller's cwd."""
-import glob
+setup.py from another directory used to look for mr.py and
+pyproject.toml in the caller's cwd, silently producing an
+UNKNOWN-0.0.0 wheel with no modules at all. chdir to the source
+tree first so the module lookup and the pyproject metadata read
+the same tree regardless of the caller's cwd.
+
+2026-12-28 repo cleanup: ext_*.py moved from the root into
+ext/<family>/ (GitHub truncates directory listings at 1,000
+entries); packaging follows the new layout.
+"""
 import os
 
 _here = os.path.dirname(os.path.abspath(__file__))
@@ -21,6 +26,11 @@ os.chdir(_here)
 
 from setuptools import setup
 
-setup(py_modules=["mr", "taraz_cli", "bench", "coverage_report", "aot"]
-      + sorted(os.path.basename(p)[:-3]
-               for p in glob.glob(os.path.join(_here, "ext_*.py"))))
+setup(py_modules=["mr", "taraz_cli", "bench", "coverage_report", "aot"],
+      packages=["taraz_ext", "taraz_ext.phase", "taraz_ext.compat",
+                "taraz_ext.fuzz", "taraz_ext.misc"],
+      package_dir={"taraz_ext": "ext",
+                   "taraz_ext.phase": "ext/phase",
+                   "taraz_ext.compat": "ext/compat",
+                   "taraz_ext.fuzz": "ext/fuzz",
+                   "taraz_ext.misc": "ext/misc"})

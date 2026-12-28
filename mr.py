@@ -89295,7 +89295,8 @@ BUILTINS = {
 
 
 # ------------------------------------------------------ extensions
-# Toolbox modules named ext_*.py beside this file each define
+# Toolbox modules named ext_*.py under ext/<family>/ (or, for
+# backward compatibility, beside this file) each define
 # register(H) -> {name: (fn, help_text, (nin, nout), category)}.
 # H carries the core helpers so extension builtins behave exactly
 # like core ones (multi-output, errors, help, arity). A name that
@@ -89402,15 +89403,31 @@ def _load_extensions():
         "month_last_day": _month_last_day,
     }
     here = os.path.dirname(os.path.abspath(__file__))
+    # Repository layout (2026-12-28 cleanup): extension modules
+    # live in ext/<family>/ext_*.py (installed wheels ship them
+    # as the taraz_ext package, same shape) so no directory exceeds
+    # GitHub's 1,000-entry listing limit. A module still sitting
+    # beside mr.py (root ext_*.py) is also loaded, for backward
+    # compatibility with in-flight work; when the same module
+    # exists in both places the ext/ copy wins and the root copy
+    # is ignored, never loaded twice.
+    _by_name = {}
+    for _pat in (os.path.join(here, "ext_*.py"),
+                 os.path.join(here, "ext", "*", "ext_*.py"),
+                 os.path.join(here, "taraz_ext", "*",
+                              "ext_*.py")):
+        for _p in _glob.glob(_pat):
+            _by_name[os.path.basename(_p)] = _p
     # Plan-2 step 181: ext_compat* modules load after ext_phase*
     # and may override a phase builtin (ext_compat181 replaces
     # phase 578's normalize with the MathWorks contract); any
     # other redefinition is still an error, never a silent
-    # shadow.
+    # shadow. Ordering is by module basename, as before.
     for path in sorted(
-            _glob.glob(os.path.join(here, "ext_*.py")),
+            _by_name.values(),
             key=lambda p: (os.path.basename(p)
-                           .startswith("ext_compat"), p)):
+                           .startswith("ext_compat"),
+                           os.path.basename(p))):
         mod_name = os.path.splitext(os.path.basename(path))[0]
         spec = _ilu.spec_from_file_location(mod_name, path)
         module = _ilu.module_from_spec(spec)
