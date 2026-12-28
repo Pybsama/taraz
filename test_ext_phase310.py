@@ -28,7 +28,7 @@ t = np.arange(0, 3.01, 0.5)
 assert np.allclose(val(src).ravel(), 1 - np.exp(-t), atol=1e-12)
 # Characteristics: no overshoot, steady state 1, settling
 # (2% band) at t = ln(50) = 3.912, rise 10-90% = ln(9)=2.197.
-src = "[y, t, info] = step(tf(1, [1 1])); "
+src = "info = stepinfo(tf(1, [1 1])); "
 assert abs(num(src + "x = info.Overshoot;")) < 1e-9
 assert abs(num(src + "x = info.SteadyState;") - 1) < 1e-12
 assert abs(num(src + "x = info.SettlingTime;")
@@ -36,13 +36,13 @@ assert abs(num(src + "x = info.SettlingTime;")
 assert abs(num(src + "x = info.RiseTime;") - math.log(9)) < 0.05
 # Second order zeta=0.5, wn=1: overshoot exp(-pi*z/sqrt(1-z^2))
 # = 16.30%, peak time pi/sqrt(1-z^2) = 3.628.
-src = "[y, t, info] = step(tf(1, [1 1 1])); "
+src = "info = stepinfo(tf(1, [1 1 1])); "
 ov = math.exp(-math.pi * 0.5 / math.sqrt(0.75)) * 100
 assert abs(num(src + "x = info.Overshoot;") - ov) < 0.2
 assert abs(num(src + "x = info.PeakTime;")
            - math.pi / math.sqrt(0.75)) < 0.05
 # Gain 2 system settles at 2; biproper starts at D.
-src = "[y, t, info] = step(tf(2, [1 1]), 0:0.1:8); "
+src = "info = stepinfo(tf(2, [1 1])); "
 assert abs(num(src + "x = info.SteadyState;") - 2) < 1e-12
 src = "[y, t] = step(tf([1 2], [1 1]), 0:0.5:2); x = y(1);"
 assert abs(num(src) - 1) < 1e-12

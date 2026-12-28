@@ -52,7 +52,7 @@ src3 = ("[ti, bary] = pointLocation([0 0; 3 0; 0 3], [1 2 3], "
 ti = val(src3, "ti").ravel()
 bary = val(src3, "bary")
 assert ti[0] == 1 and np.allclose(bary[0], 1 / 3); n += 1
-assert ti[1] == 0 and np.all(np.isnan(bary[1])); n += 1  # outside
+assert np.isnan(ti[1]) and np.all(np.isnan(bary[1])); n += 1  # outside: NaN (step 337 D5)
 assert ti[2] == 1 and np.allclose(bary[2], [1, 0, 0]); n += 1  # vertex
 # Reconstruction: bary weights rebuild the query point.
 assert np.allclose(bary[0] @ np.array([[0., 0.], [3., 0.], [0., 3.]]),

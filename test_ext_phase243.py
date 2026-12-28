@@ -20,7 +20,10 @@ close(env("v = npv(0, [1 2 3]);")["v"][0, 0], 6.0)
 # Fractional time: 100*(1.21)^0.5 = 110 at t=0.5, rate 21%.
 close(env("v = npv(0.21, [-100 110], [0 0.5]);")["v"][0, 0], 0.0)
 close(env("r = xirr([-100 110], [0 365]);")["r"][0, 0], 0.1)
-close(env("r = xirr([-100 121], [730000 730730]);")["r"][0, 0], 0.1)
+# Step 285: documented Basis 0 actual/actual (1998-09-02 ->
+# 2000-09-01 is 121/365 + 365/365 + 244/366 years), not /365.
+close(env("r = xirr([-100 121], [730000 730730]);")["r"][0, 0],
+      1.21 ** (1 / (121 / 365 + 1 + 244 / 366)) - 1)
 # Half year to +10%: annual rate 1.1^2-1 = 0.21.
 close(env("r = xirr([-100 110], [0 182.5]);")["r"][0, 0], 0.21)
 # Consistency: npv at the irr is zero for a longer flow.
@@ -30,9 +33,10 @@ close(e["v"][0, 0], 0.0, 1e-6)
 close(env("r = irr([-100 230 -132], 0.05);")["r"][0, 0], 0.1)
 close(env("r = irr([-100 230 -132], 0.3);")["r"][0, 0], 0.2)
 
-for bad in ("irr([100 200 300]);",            # no sign change
-            "irr([-100]);",
-            "xirr([-100 110], [365 0]);",     # dates not ascending
+# Step 285: irr with no root is NaN (documented), not an error.
+import math as _math
+assert _math.isnan(env("r = irr([100 200 300]);")["r"][0, 0])
+for bad in ("xirr([-100 110], [365 0]);",     # dates not ascending
             "xirr([-100 110 120], [0 365]);",  # length mismatch
             "npv(-1.5, [-100 110]);",
             "npv(0.1, [-100 110], [0 -1]);"):

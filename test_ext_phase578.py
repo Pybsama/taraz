@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Phase 578 tests: normalize. Hand-computed scalings."""
+"""Phase 578 tests: normalize, updated step 181 to the
+MathWorks contract ([N,C,S] numeric outputs, constant
+z-score slice NaN by (x-mean)/std, dim past ndims legal)."""
 import math
 
 import numpy as np
@@ -20,10 +22,10 @@ def expect_error(src):
 
 
 # zscore [1,2,3]: mean 2 std 1 -> [-1,0,1].
-src = "[y, info] = normalize([1;2;3], 'zscore'); "
+src = "[y, C, S] = normalize([1;2;3], 'zscore'); "
 assert list(val(src + "x = y;", "x").ravel()) == [-1, 0, 1]
-assert float(val(src + "x = info.center;", "x")[0, 0]) == 2
-assert float(val(src + "x = info.scale;", "x")[0, 0]) == 1
+assert float(val(src + "x = C;", "x")[0, 0]) == 2
+assert float(val(src + "x = S;", "x")[0, 0]) == 1
 
 # Default method zscore; row vector normalized along itself.
 src = "y = normalize([10 20 30]); "
@@ -44,10 +46,10 @@ for method, want in (("maxabs", [0.75, -1]), ("norm", [0.6, -0.8]),
 
 # robust [1,2,3,4,100]: median 3, MAD=1*1.4826 -> center element 0,
 # first (1-3)/1.4826.
-src = "[y, info] = normalize([1;2;3;4;100], 'robust'); "
+src = "[y, C] = normalize([1;2;3;4;100], 'robust'); "
 y = val(src + "x = y;", "x").ravel()
 assert y[2] == 0 and abs(y[0] - (-2 / 1.4826)) < 1e-12
-assert float(val(src + "x = info.center;", "x")[0, 0]) == 3
+assert float(val(src + "x = C;", "x")[0, 0]) == 3
 
 # center/scale, iqr: [1,2,3,4] median 2.5 IQR 1.5 -> first -1.
 src = "y = normalize([1;2;3;4], 'iqr'); "
@@ -68,15 +70,17 @@ y = val(src + "x = y;", "x").ravel()
 # mean 2, std sqrt(2): (1-2)/sqrt2, NaN, (3-2)/sqrt2
 assert abs(y[0] + 1 / math.sqrt(2)) < 1e-12 and math.isnan(y[1])
 src = "y = normalize([5;5;5], 'zscore'); "
-assert list(val(src + "x = y;", "x").ravel()) == [0, 0, 0]
+assert all(math.isnan(v) for v in val(src + "x = y;", "x").ravel())
 
 # Columnwise default on matrix.
-src = "[y, info] = normalize([1 10; 2 20; 3 30], 'zscore'); "
+src = "[y, C] = normalize([1 10; 2 20; 3 30], 'zscore'); "
 assert np.allclose(val(src + "x = y;", "x"),
                    [[-1, -1], [0, 0], [1, 1]])
-assert list(val(src + "x = info.center;", "x").ravel()) == [2, 20]
+assert list(val(src + "x = C;", "x").ravel()) == [2, 20]
 
 expect_error("y = normalize([1;2], 'bogus');")
 expect_error("y = normalize([1;2], 'range', 'Range', [1 0]);")
-expect_error("y = normalize([1;2], 'zscore', 'Dim', 3);")
+# dim past ndims is legal MATLAB: singleton slices, std 0, NaN
+y = val("y = normalize([1;2], 'zscore', 'Dim', 3);", "y").ravel()
+assert all(math.isnan(v) for v in y)
 print("phase 578 normalize: all tests passed")

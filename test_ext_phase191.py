@@ -83,16 +83,15 @@ e = env("I = polyintersect(polyshape([0 4 0],[0 0 4]),"
         "polyshape([0 4 4],[0 0 4])); a = I.Area;")
 assert abs(e["a"][0, 0] - 4) < 1e-9
 
-# errors: self-intersecting bowtie, too few vertices, wrong operand
+# errors: too few vertices, wrong operand (bowtie simplifies since step 269)
 errs = 0
-for bad in ("P = polyshape([0 2 0 2], [0 0 2 2]);",
-            "P = polyshape([0 1], [0 1]);",
+for bad in ("P = polyshape([0 1], [0 1]);",
             "P = polyunion(polyshape([0 1 0],[0 0 1]), [1 2 3]);",
             "a = polyarea([0 1 2], [0 1]);"):
     try:
         run_source(bad)
     except EvalError:
         errs += 1
-assert errs == 4, errs
+assert errs == 3, errs
 
 print("phase191 polyshape: all tests passed")

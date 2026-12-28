@@ -32,12 +32,13 @@ assert num("x = eomdate(2024,4) - datenum(2024,4,30);") == 0
 # yearfrac: 2024-01-01 -> 2024-07-01 is 182 actual days
 assert abs(num("x = yearfrac('2024-01-01','2024-07-01',3);") - 182/365) < 1e-12
 assert abs(num("x = yearfrac('2024-01-01','2024-07-01',2);") - 182/360) < 1e-12
-assert abs(num("x = yearfrac('2024-01-01','2024-07-01',1);") - 182/366) < 1e-12
+assert num("x = yearfrac('2024-01-01','2024-07-01',1);") == 0.5  # Basis 1 = 30/360 SIA (documented, step 353)
 assert num("x = yearfrac('2023-01-01','2024-01-01',1);") == 1.0
-# 30/360: Jan 31 -> Jul 31: dd1 31->30, dd2 31->30 (dd1>=30): 6*30/360=0.5
-assert num("x = yearfrac('2024-01-31','2024-07-31',0);") == 0.5
-assert num("x = yearfrac('2024-01-15','2024-04-15');") == 0.25
+# Basis 0 = actual/actual (documented, step 353): 182 actual days / 366
+assert abs(num("x = yearfrac('2024-01-31','2024-07-31',0);") - 182/366) < 1e-12
+assert abs(num("x = yearfrac('2024-01-15','2024-04-15');") - 91/366) < 1e-12
 expect_error("x = busdaycount('2024/01/01','2024-01-31');")
 expect_error("x = eomdate(2024, 13);")
-expect_error("x = yearfrac('2024-01-01','2024-07-01',4);")
+assert num("x = yearfrac('2024-01-01','2024-07-01',4);") == 0.5  # Basis 4 = 30/360 BMA (step 353)
+expect_error("x = yearfrac('2024-01-01','2024-07-01',7);")
 print("phase 364 busdaycount/eomdate/yearfrac: all tests passed")

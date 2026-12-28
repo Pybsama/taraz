@@ -24,23 +24,24 @@ assert np.allclose(x, [[1 / 11], [7 / 11]]), x
 x2 = val("x = spsolve([2 0; 0 4], [2 0; 0 8]);", "x")
 assert np.allclose(x2, [[1, 0], [0, 2]]), x2
 # tridiagonal ILU(0) is exact: L*U == A, L unit diagonal
-src = ("A = [4 1 0; 1 4 1; 0 1 4]; [L, U] = ilu(A);")
-lu = val(src + "P = L * U;", "P")
+src = ("A = [4 1 0; 1 4 1; 0 1 4]; [L, U] = ilu(sparse(A));")
+lu = val(src + "P = full(L * U);", "P")
 assert np.allclose(lu, [[4, 1, 0], [1, 4, 1], [0, 1, 4]]), lu
-L = val(src, "L")
-U = val(src, "U")
+L = val(src + "L = full(L);", "L")
+U = val(src + "U = full(U);", "U")
 assert np.allclose(np.diag(L), [1, 1, 1])
 # hand value: U(2,2) = 4 - (1/4)*1 = 3.75; L(2,1) = 1/4
 assert abs(U[1, 1] - 3.75) < 1e-12 and abs(L[1, 0] - 0.25) < 1e-12
 # ILU as preconditioner quality on a 2-D Laplacian-like pattern:
 # residual of L*U vs A only where fill was dropped
 src2 = ("A = [4 -1 -1 0; -1 4 0 -1; -1 0 4 -1; 0 -1 -1 4];"
-        " [L, U] = ilu(A); R = L * U - A;")
+        " [L, U] = ilu(sparse(A)); R = full(L * U) - A;")
 R = val(src2, "R")
 assert abs(R[1, 2]) > 0 and abs(R[0, 0]) < 1e-12, R
 # errors
 expect_error("x = spsolve([1 2; 2 4], [1; 2]);")       # singular
 expect_error("x = spsolve([1 2; 3 4], [1; 2; 3]);")    # b size
-expect_error("[L, U] = ilu([0 1; 1 1]);")               # zero diagonal
-expect_error("[L, U] = ilu([1 2 3; 4 5 6]);")           # not square
+expect_error("[L, U] = ilu(sparse([0 1; 1 1]));")               # zero diagonal
+expect_error("[L, U] = ilu(sparse([1 2 3; 4 5 6]));")
+expect_error("[L, U] = ilu([4 1; 1 3]);")  # dense rejected, step 409           # not square
 print("phase175 ok")

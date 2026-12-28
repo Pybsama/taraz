@@ -47,9 +47,11 @@ assert np.max(np.abs(y[8:-8] - ref[8:-8])) < 0.02
 # period 6 samples, decimate 4 -> new Nyquist period 8.
 y = val("t = 0:1023; x = decimate(sin(2*pi*t/6), 4);").ravel()
 assert np.max(np.abs(y[16:-16])) < 0.05
-# DC passes unchanged in the interior (FIR edge transient
-# at both ends is expected and bounded).
+# DC interior: documented default IIR (cheby1 order 8) has DC
+# gain 0.988553 after filtfilt (step 325); 'fir' passes DC.
 y = val("x = decimate(ones(1, 256), 4);").ravel()
+assert np.allclose(y[8:-8], 0.988553, atol=0.01)
+y = val("x = decimate(ones(1, 256), 4, 'fir');").ravel()
 assert np.allclose(y[8:-8], 1.0, atol=0.01)
 
 expect_error("y = upfirdn([1 2], [1 1], 0, 1);")

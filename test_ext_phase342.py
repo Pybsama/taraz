@@ -67,6 +67,7 @@ J = val("J = imsharpen([0 0 100 100; 0 0 100 100], 'Amount', 1, "
 assert np.allclose(J, [[0, 0, 100, 100]] * 2); n += 1
 expect_error("J = imgaussfilt(ones(3), -1);"); n += 1
 expect_error("J = imgaussfilt(ones(3), 1, 'FilterSize', 4);"); n += 1
-expect_error("J = medfilt2(ones(3), [2 2]);"); n += 1
+J = val("J = medfilt2(ones(3), [2 2]);")  # even neighbourhood, step 329
+assert J.shape == (3, 3); n += 1
 expect_error("J = imsharpen(ones(3), 'Radius', 0);"); n += 1
 print(f"phase 342 imgaussfilt/medfilt2/imsharpen: {n} tests passed")

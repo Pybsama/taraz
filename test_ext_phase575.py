@@ -28,12 +28,17 @@ PRE = ("TT1 = timetable(datetime(2026,1,1) + days([0;2]), [0;20], "
        "TT2 = timetable(datetime(2026,1,1) + days([1;3]), [100;300], "
        "'VariableNames', {'b'}); ")
 
-# Union grid days 0..3, linear: a=[0,10,20,NaN], b=[NaN,100,200,300].
+# Union grid days 0..3.  Step 237: the plain form takes
+# the MATLAB default fillwithmissing (a=[0,NaN,20,NaN],
+# b=[NaN,100,NaN,300]); the legacy 'Method' form below
+# keeps the phase-575 linear semantics.
 src = PRE + "[TT, info] = synchronize(TT1, TT2); "
 a = val(src + "x = TT.a;", "x").ravel()
 b = val(src + "x = TT.b;", "x").ravel()
-assert list(a[:3]) == [0, 10, 20] and math.isnan(a[3])
-assert math.isnan(b[0]) and list(b[1:]) == [100, 200, 300]
+assert a[0] == 0 and math.isnan(a[1]) and a[2] == 20 \
+    and math.isnan(a[3])
+assert math.isnan(b[0]) and b[1] == 100 \
+    and math.isnan(b[2]) and b[3] == 300
 assert num(src + "x = info.rows;") == 4
 assert num(src + "x = istimetable(TT);") == 1
 

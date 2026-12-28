@@ -9,3 +9,4 @@ tmp_*
 *.pdf
 .taraz_history
 dist-pypi/
+*.slx

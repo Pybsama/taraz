@@ -13,7 +13,7 @@ def expect_error(src):
     raise AssertionError(f"expected EvalError: {src}")
 
 
-# Quadratic bowl: min at (1,2), f=0, hessinv = diag(1/2, 1/8).
+# Quadratic bowl: min at (1,2), f=0, hessian = diag(2, 8) (step 317 D2).
 env = run_source(
     "[x, fval, flag, out, g, H] = fminunc("
     "@(x) (x(1)-1)^2 + 4*(x(2)-2)^2, [0; 0]);").env
@@ -21,7 +21,7 @@ assert np.allclose(env["x"].ravel(), [1, 2], atol=1e-7)
 assert abs(env["fval"][0, 0]) < 1e-14
 assert env["flag"][0, 0] == 1
 assert np.linalg.norm(env["g"]) < 1e-6
-assert np.allclose(np.diag(env["H"]), [0.5, 0.125], atol=1e-4)
+assert np.allclose(np.diag(env["H"]), [2, 8], atol=1e-4)
 assert env["out"].data[0][0]["algorithm"] == "BFGS"
 # Rosenbrock: min at (1,1), f=0.
 env = run_source(

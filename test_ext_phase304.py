@@ -22,8 +22,12 @@ x = rng.standard_normal(1024)
 y = 2.0 * x
 x_lit = "[" + " ".join(f"{v:.17g}" for v in x) + "]"
 # cpsd(x, 2x) = 2 * Pxx (real), coherence identically 1.
-f_ref, pxx_ref = signal.csd(x, x, fs=100.0, window="hann",
-                            nperseg=128, noverlap=64, nfft=256)
+# Step 250: documented MATLAB core is periodic Hamming,
+# no detrending (the old Hann+detrend pin was the defect).
+_ham = 0.54 - 0.46 * np.cos(2 * np.pi * np.arange(128) / 128)
+f_ref, pxx_ref = signal.csd(x, x, fs=100.0, window=_ham,
+                            nperseg=128, noverlap=64, nfft=256,
+                            detrend=False)
 src = (f"[pxy, f] = cpsd({x_lit}, 2*{x_lit}, 128, 64, 256, "
        "100); x = pxy;")
 pxy = val(src).ravel()

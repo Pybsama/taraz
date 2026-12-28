@@ -22,13 +22,14 @@ def expect_error(src):
         return
     raise AssertionError(f"expected EvalError: {src}")
 
-# sysbandwidth 1/(s+1) = 1 rad/s exactly; 1/(s/2+1) form
-# 2/(s+2) -> 2.
-assert abs(num("x = sysbandwidth(tf(1, [1 1]));") - 1) < 1e-10
-assert abs(num("x = sysbandwidth(tf(2, [1 2]));") - 2) < 1e-10
-# Second order 1/(s^2+s+1): |G(jw)|^2 = 1/((1-w^2)^2+w^2) = 1/2
-# -> w^4 - w^2 - 1 = 0 -> w = sqrt((1+sqrt(5))/2).
-wb = math.sqrt((1 + math.sqrt(5)) / 2)
+# sysbandwidth: documented literal dB drop (-3 dB = 70.79%,
+# step 333 D7): 1/(s+1) -> sqrt(10^0.3-1); 2/(s+2) double.
+bw1 = math.sqrt(10 ** 0.3 - 1)
+assert abs(num("x = sysbandwidth(tf(1, [1 1]));") - bw1) < 1e-10
+assert abs(num("x = sysbandwidth(tf(2, [1 2]));") - 2 * bw1) < 1e-10
+# Second order 1/(s^2+s+1): |G(jw)|^2 = 10^-0.3
+# -> w^4 - w^2 + 1 - 10^0.3 = 0.
+wb = math.sqrt((1 + math.sqrt(4 * 10 ** 0.3 - 3)) / 2)
 assert abs(num("x = sysbandwidth(tf(1, [1 1 1]));") - wb) < 1e-9
 # Pure gain never drops: Inf.
 assert math.isinf(num("x = sysbandwidth(tf(3, 1));"))

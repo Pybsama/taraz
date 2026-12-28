@@ -36,12 +36,15 @@ class TestQuantileExtreme(unittest.TestCase):
             scalar("r = median([-1e308 1e308], 'omitnan');"), 0.0)
 
     def test_prctile_quantile_iqr_extremes(self):
+        # Step 166 Hazen positions: for n=2 the quartiles are
+        # the data values themselves, so iqr overflows to Inf.
         self.assertEqual(
             val("r = prctile([-1e308 1e308], [25 50 75]);")
-            .ravel().tolist(), [-5e307, 0.0, 5e307])
+            .ravel().tolist(), [-1e308, 0.0, 1e308])
         self.assertEqual(
-            scalar("r = quantile([-1e308 1e308], 0.25);"), -5e307)
-        self.assertEqual(scalar("r = iqr([-1e308 1e308]);"), 1e308)
+            scalar("r = quantile([-1e308 1e308], 0.25);"), -1e308)
+        self.assertEqual(scalar("r = iqr([-1e308 1e308]);"),
+                         math.inf)
 
     def test_knots_and_infinities(self):
         # frac == 0 is the knot itself, even beside Inf
@@ -55,7 +58,7 @@ class TestQuantileExtreme(unittest.TestCase):
     def test_ordinary_values_unchanged(self):
         self.assertEqual(scalar("r = median([1 3 2 4]);"), 2.5)
         self.assertEqual(
-            scalar("r = prctile([1 2 3 4], 25);"), 1.75)
+            scalar("r = prctile([1 2 3 4], 25);"), 1.5)
         # close large values keep the accurate difference form
         self.assertEqual(
             scalar("r = median([1e16 1e16+2]);"), 1e16 + 1)

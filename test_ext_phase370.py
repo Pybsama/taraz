@@ -23,12 +23,15 @@ assert abs(num("x = xnpv(0.1, [-1000 1100], "
 # datenum dates agree with ISO dates
 assert abs(num("x = xnpv(0.1, [-1000 1100], "
                "[datenum(2024,1,1) datenum(2025,1,1)]);") - exp) < 1e-9
-# xnpv at the xirr of the same flows is zero (existing phase 243)
-src = ("r = xirr([-1000 300 800], [datenum(2024,1,1) "
-       "datenum(2024,7,1) datenum(2025,1,1)]); "
-       "x = xnpv(r, [-1000 300 800], "
-       "{'2024-01-01','2024-07-01','2025-01-01'});")
-assert abs(num(src)) < 1e-6
+# Step 285: xirr is documented actual/actual, xnpv stays
+# Taraz actual/365, so they no longer cancel; pin the xirr
+# value from the ISDA year fractions 182/366 and 1.
+src = ("x = xirr([-1000 300 800], [datenum(2024,1,1) "
+       "datenum(2024,7,1) datenum(2025,1,1)]);")
+from scipy.optimize import brentq as _bq
+_exp = _bq(lambda r: -1000 + 300 / (1 + r) ** (182 / 366)
+           + 800 / (1 + r), -0.99, 10)
+assert abs(num(src) - _exp) < 1e-9
 # mirr: FV=300*1.12^2+400*1.12+500=1324.32, PV=1000, n-1=3
 assert abs(num("x = mirr([-1000 300 400 500], 0.1, 0.12);")
            - (1.32432 ** (1 / 3) - 1)) < 1e-9

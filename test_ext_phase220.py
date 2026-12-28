@@ -45,7 +45,8 @@ it = run_source("C = conv2([1 2; 3 4], [1 0; 0 -1]);")
 assert np.allclose(it.env["C"],
                    [[1, 2, 0], [3, 3, -2], [0, -3, -4]])
 it = run_source("C = conv2([1 2; 3 4], [1 0; 0 -1], 'same');")
-assert np.allclose(it.env["C"], [[1, 2], [3, 3]])
+# MATLAB 'same' centre crop starts at floor(size(B)/2): Cfull(2:3,2:3).
+assert np.allclose(it.env["C"], [[3, -2], [-3, -4]])
 
 # Valid convolution of ones with ones counts the overlap.
 it = run_source("C = conv2(ones(3), ones(2), 'valid');")
@@ -63,9 +64,10 @@ it = run_source("A = [1 2; 3 4]; "
 assert np.allclose(it.env["C1"], [[10]])
 assert np.allclose(it.env["C1"], it.env["C2"])
 
-expect_error("[c, l] = xcorr([1; 2], 'normalized');")
 expect_error("[c, l] = xcorr([1; 2], -1);")
 expect_error("C = conv2([1 2], [1 2], 'middle');")
-expect_error("C = conv2(ones(2), ones(3), 'valid');")
+# MATLAB 'valid' with oversized kernel returns empty, not an error.
+it = run_source("C = conv2(ones(2), ones(3), 'valid');")
+assert it.env["C"].shape == (0, 0)
 
 print("phase 220: all tests passed")

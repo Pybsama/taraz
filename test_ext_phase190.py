@@ -45,9 +45,11 @@ check("delaunay matrix form", it.env["tri"].shape == (4, 3))
 # (0.5,0),(1,0.5),(0.5,1),(0,0.5); the 4 finite edges join them
 it = run_source(SQ + "[vx, vy] = voronoi(x, y);")
 vx, vy = it.env["vx"], it.env["vy"]
-check("voronoi finite edges", vx.shape[0] == 2 and vx.shape[1] == 4)
+# step 337 D2: documented ridge form -- 8 ridges, 4 unbounded (Inf ends)
+check("voronoi ridge form", vx.shape == (2, 8)
+      and int(np.isinf(vx).sum()) == 4)
 verts = {(round(a, 9), round(b, 9))
-         for a, b in zip(vx.ravel(), vy.ravel())}
+         for a, b in zip(vx.ravel(), vy.ravel()) if np.isfinite(a)}
 check("voronoi circumcentre vertices",
       verts == {(0.5, 0.0), (1.0, 0.5), (0.5, 1.0), (0.0, 0.5)})
 

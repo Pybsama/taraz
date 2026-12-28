@@ -27,9 +27,14 @@ src = setup + "T = innerjoin(A,B); "
 assert list(val(src + "x=T.id;").ravel()) == [2, 3]
 assert list(val(src + "x=T.v;").ravel()) == [20, 30]
 assert list(val(src + "x=T.w;").ravel()) == [200, 300]
-# outer: ids 1,2,3,4; NaN where a side is missing
-src = setup + "T = outerjoin(A,B,'Keys','id'); "
+# outer: ids 1,2,3,4; NaN where a side is missing.
+# Step 361 documented contract: default outerjoin keeps the key
+# split as id_Tleft/id_Tright; 'MergeKeys',true merges it.
+src = setup + "T = outerjoin(A,B,'Keys','id','MergeKeys',true); "
 assert list(val(src + "x=T.id;").ravel()) == [1, 2, 3, 4]
+src = setup + "T = outerjoin(A,B,'Keys','id'); "
+assert list(val(src + "x=T.id_Tleft;").ravel())[0] == 1
+assert list(val(src + "x=T.id_Tright;").ravel())[3] == 4
 v = val(src + "x=T.v;").ravel()
 w = val(src + "x=T.w;").ravel()
 assert v[0] == 10 and math.isnan(w[0])
@@ -46,9 +51,9 @@ assert list(val(src + "x=T.w;").ravel()) == [3, 4, 3, 4]
 setup3 = ("A = table({'a';'b'},[1;2],'VariableNames',{'k','v'}); "
           "B = table({'b';'c'},[9;8],'VariableNames',{'k','v'}); ")
 src = setup3 + "T = outerjoin(A,B,'Keys','k'); "
-assert list(val(src + "x=T.v_T1;").ravel())[1] == 2
-assert math.isnan(list(val(src + "x=T.v_T1;").ravel())[2])
-assert list(val(src + "x=T.v_T2;").ravel())[2] == 8
+assert list(val(src + "x=T.v_Tleft;").ravel())[1] == 2
+assert math.isnan(list(val(src + "x=T.v_Tleft;").ravel())[2])
+assert list(val(src + "x=T.v_Tright;").ravel())[2] == 8
 expect_error(setup + "T = innerjoin(A,B,'Keys','nope');")
 expect_error("T = innerjoin([1 2],[3 4]);")
 expect_error("A=table([1],'VariableNames',{'a'}); "

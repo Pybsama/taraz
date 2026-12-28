@@ -42,7 +42,11 @@ src4 = "[Gm, Pm, Wcg, Wcp] = margin(tf(1, [1 3 3 1]));"
 assert abs(val(src4, "Gm")[0, 0] - 8) < 0.01, val(src4, "Gm")
 assert abs(val(src4, "Wcg")[0, 0] - np.sqrt(3)) < 0.001
 # errors
-expect_error("sys = tf([1 2 3], [1 1]);")          # improper
+# improper tf is documented and allowed (step 333 D1);
+# consumers that need a state space reject it by name
+assert val("sys = tf([1 2 3], [1 1]); x = isproper(sys);",
+           "x")[0, 0] == 0
+expect_error("[y, t] = step(tf([1 2 3], [1 1]), [0 1]);")
 expect_error("sys = tf(1, [0 0]);")                 # zero denominator
 expect_error("[mag, phase, w] = bode(tf(1, [1 1]), [-1 1]);")
 print("phase180 ok")

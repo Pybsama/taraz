@@ -69,8 +69,10 @@ class TestFinance(unittest.TestCase):
                    "9000);"),
             0.01, places=9)
         self.assertAlmostEqual(
-            scalar("x = annuterm(0.01, payper(0.01, 36, 9000), "
-                   "9000);"),
+            # Step 285: documented savings sign convention --
+            # loan repayment enters as negative Payment.
+            scalar("x = annuterm(0.01, -payper(0.01, 36, 9000), "
+                   "9000, 0);"),
             36.0, places=9)
         self.assertAlmostEqual(
             scalar("x = nomrr(effrr(0.12, 12), 12);"), 0.12,

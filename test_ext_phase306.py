@@ -66,5 +66,10 @@ assert np.allclose(e, 2.0, atol=1e-10)
 
 expect_error("[c, lags] = xcov([1 1 1], 'coeff');")
 expect_error("[c, lags] = xcov([1 2], 'bogus');")
-expect_error("z = hilbert([1 2; 3 4]);")
+# Step 250: hilbert is documented columnwise on matrices
+# (the old error pin was the defect).
+from scipy import signal as _sig
+assert np.allclose(
+    val("x = hilbert([1 2; 3 4]);"),
+    _sig.hilbert(np.array([[1.0, 2], [3, 4]]), axis=0))
 print("phase 306 xcov/hilbert/envelope: all tests passed")

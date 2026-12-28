@@ -34,15 +34,10 @@ assert env["resvec"][-1, 0] <= env["resvec"][0, 0]
 # Consistent square system: exact solution.
 env = run_source("[x, flag] = lsqr([2 1; 1 3], [5; 10], 1e-12, 50);").env
 assert np.allclose(env["x"].ravel(), [1, 3], atol=1e-10)
-# Damped: min ||Ax-b||^2 + damp^2||x||^2 vs augmented lstsq.
-damp = 0.5
-src = (f"A = {lit(A)}; b = {lit(b.reshape(-1, 1))}; "
-       f"[x, flag] = lsqr(A, b, 1e-12, 200, [], [], [], {damp});")
-env = run_source(src).env
-Aa = np.vstack([A, damp * np.eye(12)])
-ba = np.concatenate([b, np.zeros(12)])
-want, *_ = np.linalg.lstsq(Aa, ba, rcond=None)
-assert np.allclose(env["x"].ravel(), want, atol=1e-8)
+# Step 409: MATLAB lsqr has no damp argument (that is SciPy);
+# an eighth input is rejected per the documented contract.
+expect_error("[x, f] = lsqr([2 1; 1 3], [5; 10], 1e-12, 50, "
+             "[], [], [], 0.5);")
 # Rank-deficient consistent system: minimum-norm solution.
 env = run_source(
     "[x, flag] = lsqr([1 1; 2 2; 3 3], [2; 4; 6], 1e-12, 50);").env

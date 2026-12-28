@@ -32,13 +32,17 @@ assert list(val(src + "x = y;", "x").ravel()) == [0, 3, 9]
 
 # previous/next/nearest/constant.
 cases = [("'previous'", [1, 1, 3]), ("'next'", [1, 3, 3]),
-         ("'nearest'", [1, 1, 3]), ("'constant', -7", [1, -7, 3])]
+         # nearest tie defaults to next (step 142)
+         ("'nearest'", [1, 3, 3]), ("'constant', -7", [1, -7, 3])]
 for args, want in cases:
     src = f"y = fillmissing([1 NaN 3], {args}); "
     assert list(val(src + "x = y;", "x").ravel()) == want, args
 
-# EndValues: linear leaves ends by default; nearest/extrap/number fill.
+# EndValues defaults to 'extrap' (MathWorks; step 142): linear ends
+# extrapolate; 'none' leaves them, nearest/number fill as given.
 src = "y = fillmissing([NaN 2 4 NaN], 'linear'); "
+assert list(val(src + "x = y;", "x").ravel()) == [0, 2, 4, 6]
+src = "y = fillmissing([NaN 2 4 NaN], 'linear', 'EndValues', 'none'); "
 y = val(src + "x = y;", "x").ravel()
 assert math.isnan(y[0]) and math.isnan(y[3])
 src = ("y = fillmissing([NaN 2 4 NaN], 'linear', 'EndValues', "
@@ -51,20 +55,19 @@ assert list(val(src + "x = y;", "x").ravel()) == [0, 2, 4, 6]
 src = "y = fillmissing([NaN 2 4], 'linear', 'EndValues', 99); "
 assert list(val(src + "x = y;", "x").ravel()) == [99, 2, 4]
 
-# MaxGap 1: single gap filled, double gap left.
+# MaxGap is a sample-point distance (step 142): the single gap has
+# size 2 and the double gap size 3, so MaxGap 2 fills only the first.
 src = ("[y, info] = fillmissing([0 NaN 2 NaN NaN 5], 'linear', "
-       "'MaxGap', 1); ")
+       "'MaxGap', 2); ")
 y = val(src + "x = y;", "x").ravel()
 assert y[1] == 1 and math.isnan(y[3]) and math.isnan(y[4])
 assert float(val(src + "x = info.remaining;", "x")[0, 0]) == 2
 
-# Spline through (0,0),(1,1),(2,0) natural: at x=0.5 value 0.6875?
-# m = [0,-3,0]; segment0 a=b=0.5: 0.5*0+0.5*1 + ((0.125-0.5)*0 +
-# (0.125-0.5)*(-3))/6 = 0.5 + 1.125/6 = 0.6875. SamplePoints 0,.5,1,2
-# with NaN at .5.
+# Spline is not-a-knot (as interp1 'spline'; step 142): through
+# (0,0),(1,1),(2,0) it is the parabola 1-(x-1)^2, value 0.75 at 0.5.
 src = ("y = fillmissing([0;NaN;1;0], 'spline', 'SamplePoints', "
        "[0;0.5;1;2]); ")
-assert abs(val(src + "x = y;", "x").ravel()[1] - 0.6875) < 1e-12
+assert abs(val(src + "x = y;", "x").ravel()[1] - 0.75) < 1e-12
 
 # pchip monotone data stays within segment bounds: (0,0),(1,1),(2,1)
 # gap at 0.5 between 0 and 1.
