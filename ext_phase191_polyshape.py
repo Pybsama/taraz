@@ -362,6 +362,47 @@ def register(H):
             raise EvalError(f"{name}: یک polyshape می‌خواهد")
         return fn
 
+    def _shape_elements(v):
+        """Polyshape struct array -> (nrows, ncols, [element dicts in
+        MATLAB linear (column-major) order])."""
+        rows = v.data
+        nrows = len(rows)
+        ncols = len(rows[0]) if nrows else 0
+        elems = [rows[r][c] for c in range(ncols) for r in range(nrows)]
+        return nrows, ncols, elems
+
+    def _field_measure(name, field):
+        """MATLAB perimeter(p) / centroid(p): stored field per element.
+        Scalar polyshape -> scalar (or 1x2 centroid); an array of
+        polyshapes -> same-shape array (centroid: numel x 2)."""
+        def fn(it, a):
+            if len(a) != 1 or not _is_shape(a[0]):
+                raise EvalError(f"{name}: یک polyshape می‌خواهد")
+            nrows, ncols, elems = _shape_elements(a[0])
+            if field == "Centroid":
+                return np.array(
+                    [np.asarray(e[field], dtype=float).ravel()
+                     for e in elems], dtype=float).reshape(-1, 2)
+            vals = [float(np.asarray(e[field], dtype=float).ravel()[0])
+                    for e in elems]
+            # elems are column-major; reshape via Fortran order
+            return np.array(vals, dtype=float).reshape(
+                (nrows, ncols), order="F")
+        return fn
+
+    def area(it, a):
+        """MATLAB area: polyshape -> numeric area; numeric arguments
+        are the area plot.  Taraz had no area plot before step 129,
+        so the numeric form delegates to the existing plot renderer
+        (curve drawn, filled region not rendered in a text figure)."""
+        if len(a) == 1 and _is_shape(a[0]):
+            return _field_measure("area", "Area")(it, a)
+        if not a:
+            raise EvalError(
+                "area: area(P) برای polyshape یا area(y) / "
+                "area(x, y) برای رسم")
+        return it.call_named("plot", list(a), 0)
+
     def _bool_fn(name, op):
         def fn(it, a):
             if len(a) != 2:
@@ -405,6 +446,21 @@ def register(H):
             "c = polycentroid(P)\n"
             "مرکز هندسی (مرکز جرم ورق یکنواخت) چندضلعی به صورت [x y].\n"
             "مثال: c = polycentroid(polyshape([0 2 2 0], [0 0 2 2]))",
+            (1, 1), cat),
+        "area": (area,
+            "a = area(P)  یا  area(y)  یا  area(x, y)\n"
+            "برای polyshape مساحت عددی است (سوراخ کم و ناحیه‌های جدا جمع می‌شوند؛ آرایهٔ polyshape آرایهٔ هم‌اندازه می‌دهد). با ورودی عددی رسم مساحتی است و به رسم‌گر plot واگذار می‌شود (منحنی رسم می‌شود، ناحیهٔ پرشده در شکل متنی رندر نمی‌شود).\n"
+            "مثال: a = area(polyshape([0 2 2 0], [0 0 1 1]))",
+            (-1, 1), cat),
+        "perimeter": (_field_measure("perimeter", "Perimeter"),
+            "p = perimeter(P)\n"
+            "محیط polyshape: مجموع طول همهٔ مرزها (بیرونی و سوراخ‌ها)؛ آرایهٔ polyshape آرایهٔ هم‌اندازه می‌دهد.\n"
+            "مثال: p = perimeter(polyshape([0 3 3 0], [0 0 4 4]))",
+            (1, 1), cat),
+        "centroid": (_field_measure("centroid", "Centroid"),
+            "c = centroid(P)\n"
+            "مرکز هندسی polyshape به صورت [x y]؛ برای آرایهٔ polyshape هر سطر مرکز یک عنصر است.\n"
+            "مثال: c = centroid(polyshape([0 2 2 0], [0 0 2 2]))",
             (1, 1), cat),
         "polyintersect": (_bool_fn("polyintersect", "intersect"),
             "P = polyintersect(A, B)\n"
