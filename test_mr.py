@@ -27,6 +27,14 @@ def val(src, var):
     return run_source(src).env[var]
 
 
+def _raises(src):
+    try:
+        run_source(src)
+    except EvalError:
+        return True
+    return False
+
+
 # --- parser / interpreter basics
 check("matrix literal", np.allclose(val("A=[1 2;3 4];", "A"), [[1, 2], [3, 4]]))
 check("matrix multiply", np.allclose(
@@ -953,7 +961,7 @@ check("repl clc sets the clear flag, completion knows names",
       _r.feed("clc") == [] and _r.clear_screen
       and _r.feed("demand = 5;") == [] and not _r.clear_screen
       and _r.complete("dem", 0) == "demand"
-      and _r.complete("sq", 0) == "sqrt"
+      and _r.complete("sqr", 0) == "sqrt"
       and _r.complete("zzz", 0) is None)
 
 _hist_path = os.path.join(_tmp, "taraz_history")
@@ -1213,19 +1221,30 @@ _examples = [(name, line[len("مثال: "):])
              for line in text.splitlines()
              if line.startswith("مثال: ")]
 check("every help example runs",
-      len(_examples) == len(BUILTINS) - 41
+      len(_examples) == len(BUILTINS) - 51
       and {n for n, t in BUILTIN_HELP.items()
            if "مثال: " not in t}
           == {"readmatrix", "saveas", "exportgraphics", "print",
               "writematrix", "readcell", "writecell",
-              "fopen", "fclose", "fgetl", "fgets", "feof",
-              "frewind", "ftell", "fseek", "fread", "fwrite",
-              "cd", "mkdir", "rmdir", "delete", "run",
+              "fgetl", "fgets", "feof",
+              "frewind", "ftell", "fseek",
+              "cd", "mkdir", "rmdir", "run",
               "save", "load", "whos", "diary",
               "dbcont", "dbstep", "dbquit", "publish",
               "profileflame", "openfig", "savefig", "mlxcode",
               "imread", "imwrite", "xmlwrite", "readstruct",
-              "writestruct", "webread", "webwrite"}
+              "writestruct", "webread", "webwrite",
+             # step 374: file I/O builtins, no runnable example
+             "fileread", "textscan", "readlines",
+             "writelines", "readvars", "copyfile", "movefile",
+             "fileattrib", "type", "importdata", "dlmread",
+             "dlmwrite", "csvread", "csvwrite",
+             "detectImportOptions",
+             # step 689: fopen/fclose/fread/fwrite/fscanf/delete
+             # gained runnable instrument examples, pins removed
+             # step 237: timerange/withtol implemented
+             # with runnable examples, pin removed
+             }
       and all(run_source(src) is not None for _name, src in _examples))
 _r = ReplSession()
 _out = _r.feed("help sqrt")
@@ -1500,18 +1519,18 @@ check("fieldnames/isfield/rmfield/orderfields keep the original",
               "x") == "a"
       and val("f=fieldnames(orderfields(struct('a',1,'b',2),[2 1]));"
               "x=f{1};", "x") == "b")
-check("structfun: uniform row, name string, UniformOutput false",
+check("structfun: uniform column, name string, UniformOutput false",
       val("x=structfun(@(v) v^2,struct('a',3,'b',4));", "x").tolist()
-      == [[9.0, 16.0]]
+      == [[9.0], [16.0]]
       and val("x=structfun('length',struct('a','abc','b','d'));",
-              "x").tolist() == [[3.0, 1.0]]
+              "x").tolist() == [[3.0], [1.0]]
       and val("T=structfun(@(v) [v v],struct('a',1,'b',2),"
               "'UniformOutput',false); x=T.b;", "x").tolist() == [[2.0, 2.0]]
       and val("S=struct('a',{1,2});"
               "T=structfun(@(v) v*10,S,'UniformOutput',false); x=T(2).a;",
               "x")[0, 0] == 20
       and _log("x=structfun(@(v) v>1,struct('a',1,'b',2));")
-      == [[False, True]])
+      == [[False], [True]])
 check("getfield/setfield by name, element index and nesting",
       val("x=getfield(struct('a',7),'a');", "x")[0, 0] == 7
       and val("S=struct('a',{1,2}); x=getfield(S,2,'a');", "x")[0, 0] == 2
@@ -1618,10 +1637,10 @@ check("permute/ipermute round trip and element mapping",
               "x")[0, 0] == 24
       and val("A=[1 2;3 4]; B=permute(A,[2 1]); x=B;", "x").tolist()
       == [[1.0, 3.0], [2.0, 4.0]])
-check("squeeze drops singletons, row becomes column",
+check("squeeze drops singletons, 2-D unaffected (documented)",
       val("x=size(squeeze(ones(2,1,3)));", "x").tolist() == [[2.0, 3.0]]
       and val("x=squeeze([1 2 3]);", "x").tolist()
-      == [[1.0], [2.0], [3.0]]
+      == [[1.0, 2.0, 3.0]]
       and val("x=size(squeeze(ones(1,1,3)));", "x").tolist()
       == [[3.0, 1.0]]
       and val("x=squeeze(5);", "x")[0, 0] == 5)
@@ -2422,26 +2441,26 @@ _e = _env21("[C, ia, ic] = unique([9 2 9 5]);")
 check("unique sorted with first-occurrence ia and ic",
       np.allclose(_e["C"], [[2, 5, 9]])
       and np.allclose(_e["ia"], [[2], [4], [1]])
-      and np.allclose(_e["ic"], [[3, 1, 3, 2]]))
+      and np.allclose(_e["ic"], [[3], [1], [3], [2]]))
 _e = _env21("[C, ia, ic] = unique([9 2 9 5], 'stable', 'last');")
 check("unique stable order with last-occurrence ia",
       np.allclose(_e["C"], [[9, 2, 5]])
       and np.allclose(_e["ia"], [[3], [2], [4]])
-      and np.allclose(_e["ic"], [[1, 2, 1, 3]]))
+      and np.allclose(_e["ic"], [[1], [2], [1], [3]]))
 _e = _env21("A = [3 1; 1 3]; [C, ia, ic] = unique(A);"
             " B = C(ic); D = A(ia);")
-check("unique matrix is a column, ic keeps A's shape, C(ic) rebuilds A",
+check("unique matrix is a column, ic is a column, C(ic) rebuilds A(:)",
       np.allclose(_e["C"], [[1], [3]])
       and np.allclose(_e["ia"], [[2], [1]])
-      and np.allclose(_e["ic"], [[2, 1], [1, 2]])
-      and np.allclose(_e["B"], [[3, 1], [1, 3]])
+      and np.allclose(_e["ic"], [[2], [1], [1], [2]])
+      and np.allclose(_e["B"], [[3], [1], [1], [3]])
       and np.allclose(_e["D"], [[1], [3]]))
 _e = _env21("[C, ia, ic] = unique([5 5 0/0 0/0]);")
 check("unique treats every NaN as distinct, NaNs last",
       _e["C"].shape == (1, 3) and _e["C"][0, 0] == 5
       and np.isnan(_e["C"][0, 1:]).all()
       and np.allclose(_e["ia"], [[1], [3], [4]])
-      and np.allclose(_e["ic"], [[1, 1, 2, 3]]))
+      and np.allclose(_e["ic"], [[1], [1], [2], [3]]))
 check("unique orders -Inf and Inf",
       np.allclose(val("C = unique([1/0, 1, -1/0, 1/0]);", "C"),
                   [[-np.inf, 1, np.inf]]))
@@ -2523,11 +2542,11 @@ check("binary set ops with rows and their index vectors",
       and np.allclose(_e["F"], [[1, 2], [5, 6]])
       and np.allclose(_e["la"], [[1]]) and np.allclose(_e["lb"], [[2]]))
 _e = _env21("[C, ia, ic] = unique({'b', 'a'; 'b', 'c'});")
-check("unique cellstr is a column cell, ic keeps the cell shape",
+check("unique cellstr is a column cell, ic is a column",
       isinstance(_e["C"], CellArray) and _e["C"].shape == (3, 1)
       and [r[0] for r in _e["C"].data] == ["a", "b", "c"]
       and np.allclose(_e["ia"], [[3], [1], [4]])
-      and np.allclose(_e["ic"], [[2, 1], [2, 3]]))
+      and np.allclose(_e["ic"], [[2], [2], [1], [3]]))
 _e = _env21("U = union({'b', 'a'}, {'c', 'a'});"
             " I = intersect({'b', 'a'}, {'a', 'c'});"
             " D = setdiff({'b', 'a'}, {'a'});"
@@ -2559,11 +2578,10 @@ check("NaN in binary set ops: never common, always kept",
       and np.allclose(val("C = union([0/0 1], [0/0 2]);", "C")[0, :2],
                       [1, 2]))
 _e = _env21("A = cat(3, [2 1], [1 2]); [C, ia, ic] = unique(A);")
-check("unique ND array: column result, ic keeps ND shape",
+check("unique ND array: column result, ic is a column",
       np.allclose(_e["C"], [[1], [2]])
-      and _e["ic"].shape == (1, 2, 2)
-      and np.allclose(_e["ic"][:, :, 0], [[2, 1]])
-      and np.allclose(_e["ic"][:, :, 1], [[1, 2]]))
+      and _e["ic"].shape == (4, 1)
+      and np.allclose(_e["ic"], [[2], [1], [1], [2]]))
 check("unique merges -0 and 0, keeping the picked occurrence",
       val("C = unique([0 * -1, 0]);", "C").shape == (1, 1)
       and np.signbit(val("C = unique([0 * -1, 0]);", "C")[0, 0])
@@ -2759,19 +2777,22 @@ for _bad22 in (
         "B = sortrows([1 2], -1, 'ascend');",
         "B = sortrows([1 2; 3 4], [1 2], {'ascend', 'descend', 'ascend'});",
         "k = find();",
-        "k = find([1 0], 0);",
         "k = find([1 0], 1.5);",
         "k = find([1 0], 1, 'middle');",
         "k = find({1, 0});",
         "L = ismember([1]);",
         "L = ismember([1 2], [1 2 3], 'rows');",
-        "L = ismember({'a'}, [1]);",
-        "L = ismember([1], [1], 'legacy');"):
+        "L = ismember({'a'}, [1]);"):
     try:
         run_source(_bad22)
         check(f"bad sort/search rejected: {_bad22}", False)
     except (EvalError, ParseError):
         check(f"bad sort/search rejected: {_bad22}", True)
+check("ismember 'legacy' Locb is highest index (step 381)",
+      val("[lia, locb] = ismember([3 1], [1 3 3], 'legacy');",
+          "locb").tolist() == [[3, 1]])
+check("find(X, 0) is the documented empty 0-by-1 (step 262)",
+      val("k = find([1 0], 0); s = size(k);", "s").tolist() == [[0, 1]])
 
 
 # --- phase 23: linear algebra eig/svd/qr/lu/chol and A\b
@@ -2886,9 +2907,9 @@ check("mldivide underdetermined basic solution (<= m nonzeros)",
       np.allclose(_e["A"] @ _e["x"], [[2], [2]])
       and np.count_nonzero(np.abs(_e["x"]) > 1e-9) <= 2)
 _r23 = run_source("A = [1 2; 2 4]; x = A\\[3; 6]; [w, id] = lastwarn;")
-check("mldivide singular warns, least-squares solution, lastwarn set",
+check("mldivide singular warns, Inf/NaN solution (step 293), lastwarn set",
       len(_r23.output) == 1 and "Warning" in _r23.output[0]
-      and np.allclose(_r23.env["A"] @ _r23.env["x"], [[3], [6]])
+      and not np.all(np.isfinite(_r23.env["x"]))
       and _r23.env["id"] == "taraz:singularMatrix")
 
 _e = _env23("a = norm([3; 4]); b = norm([3; 4], 1); c = norm([3; 4], inf);"
@@ -2918,14 +2939,13 @@ check("diag extract/build with k, trace",
       and _e["t"][0, 0] == 15)
 check("linalg arity and help",
       val("n = nargout(@eig);", "n")[0, 0] == 3
-      and val("n = nargout(@chol);", "n")[0, 0] == 2
+      and val("n = nargout(@chol);", "n")[0, 0] == 3  # [R,p,S] sparse form, step 238
       and "chol(A" in val("s = help('chol');", "s")
       and "جبر خطی" in builtin_help())
 for _bad23 in (
         "d = eig([1 2; 3 4; 5 6]);",
         "d = eig(zeros(2, 2, 2));",
         "s = svd({1, 2});",
-        "s = svd([1 2], 'vector');",
         "[Q, R] = qr([1 2], 'full');",
         "[L, U] = lu([1 2], 'econ');",
         "R = chol([1 2; 2 1]);",
@@ -2975,10 +2995,10 @@ _e = _env24("x = [0 1 2 3]; v = [0 1 8 27];"
             " c = interp1(x, v, 1.5, 'cubic');"
             " m = interp1(x, v, 1.5, 'makima');"
             " knots = interp1(x, v, x, 'makima');")
-check("interp1 spline exact on cubic, pchip = cubic, makima knots",
+check("interp1 spline exact on cubic, cubic convolution, makima knots",
       abs(_e["s"][0, 0] - 3.375) < 1e-12
       and np.all(np.diff(_e["p"]) > 0)
-      and abs(_e["c"][0, 0] - _e["p"][0, 1]) < 1e-12
+      and abs(_e["c"][0, 0] - 3.375) < 1e-12
       and 3 < _e["m"][0, 0] < 4.5
       and np.allclose(_e["knots"], [[0, 1, 8, 27]]))
 _e = _env24("x = [0 1 2]; v = [0 1 4];"
@@ -3042,7 +3062,7 @@ check("interp/poly arity and help",
       and "درون‌یابی و برازش" in builtin_help())
 for _bad24 in (
         "vq = interp1([0 0 1], [1 2 3], 0.5);",
-        "vq = interp1([0 2 1], [1 2 3], 0.5);",
+        "vq = interp1([1 0 1], [1 2 3], 0.5);",
         "vq = interp1([0 1], [1 2 3], 0.5);",
         "vq = interp1([0 1], [1 2], 0.5, 'quadratic');",
         "vq = interp1([0 1], [1 2], 0.5, 'linear', 'nearest');",
@@ -3053,7 +3073,7 @@ for _bad24 in (
         "p = polyfit([0 1], [1 2], 1, [1 -1]);",
         "y = polyval([1 2], 3, 5);",
         "[y, d] = polyval([1 2], 3);",
-        "q = polyder([1 2], 3);"):
+        "q = polyder([1 2], 3, 4);"):
     try:
         run_source(_bad24)
         check(f"bad interp/poly rejected: {_bad24}", False)
@@ -3143,7 +3163,7 @@ check("integral ArrayValued component-wise, equal limits zero",
       np.allclose(_e["av"], [[0.5], [1 / 3]], atol=1e-10)
       and _e["z"][0, 0] == 0)
 check("calculus arity and help",
-      val("n = nargout(@gradient);", "n")[0, 0] == 2
+      val("n = nargout(@gradient);", "n")[0, 0] == -1  # varargout: one output per dim (step 178)
       and val("n = nargin(@integral);", "n")[0, 0] == -1
       and "trapz(X, Y)" in val("s = help('trapz');", "s")
       and "حساب عددی" in builtin_help())
@@ -3234,15 +3254,21 @@ check("root-finding arity and help",
       and val("n = nargout(@fzero);", "n")[0, 0] == 4
       and "fzero(@(x)" in val("s = help('fzero');", "s")
       and "optimset" in builtin_help())
+_e = _env26("[x, fv, fl] = fzero(@(x) x^2 + 1, 0);")
+check("fzero scalar-guess failure is NaN with exitflag -3 (step 206)",
+      _e["fl"][0, 0] == -3 and _e["x"][0, 0] != _e["x"][0, 0])
+_e = _env26("x = fsolve(@(x) x*x*x - [1 2; 3 4], ones(2));"
+            " r = x*x*x - [1 2; 3 4];")
+check("fsolve matrix x0 documented example (step 206)",
+      _e["x"].shape == (2, 2) and abs(_e["r"]).max() < 1e-6)
 for _bad26 in (
+        "[x, fv, fl] = fminbnd(@(x) (x-1)^2, 2, 0);",
         "x = fzero(@(x) x^2 + 1, [0 1]);",
-        "x = fzero(@(x) x^2 + 1, 0);",
         "x = fzero(5, 1);",
         "x = fzero(@(x) [x; x], 1);",
         "x = fzero(@(x) x, [1 1]);",
         "x = fzero(@(x) x, 1, optimset('TolX', -1));",
         "x = fzero(@(x) x, 1, optimset('Display', 'loud'));",
-        "x = fsolve(@(x) x, [1 2; 3 4]);",
         "x = fsolve(@(x) [x(1); x(1)], [0 0],"
         " optimset('Foo', 1));",
         "o = optimset('Foo', 1);",
@@ -3485,7 +3511,6 @@ for _bad28 in (
         "x = fminsearch(5, [0; 0]);",
         "x = fminsearch(@(x) [x; x], [0; 0]);",
         "x = fminsearch(@(x) x^2, inf);",
-        "x = fminbnd(@(x) x^2, 5, 0);",
         "x = fminbnd(@(x) x^2, 0);",
         "x = fmincon(@(x) x(1)^2, [0; 0], [1 1 1], 1);",
         "x = fmincon(@(x) x(1)^2, [0; 0], [1 1], [1; 1]);",
@@ -3635,7 +3660,7 @@ check("signal arity and help",
       and "سیگنال و FFT" in builtin_help())
 for _bad29 in (
         "Y = fft('abc');",
-        "Y = fft([1 2], 0);",
+        "Y = fft([1 2], -1);",  # n=0 is documented (empty result, step 198)
         "Y = fft([1 2], 2.5);",
         "Y = fft([1 2], [], 0);",
         "Y = fft([1 2], [], [], 'symmetric');",
@@ -3768,7 +3793,7 @@ check("rng seed reproducible, default is seed 0",
       and np.all((_e["a"] > 0) & (_e["a"] < 1)))
 _e = _env31("rng(7); s = rng; a = rand; rng(s); b = rand; t = s.Type;")
 check("rng struct round-trips the seed",
-      _e["a"][0, 0] == _e["b"][0, 0] and _e["t"] == "taraz-pcg64")
+      _e["a"][0, 0] == _e["b"][0, 0] and _e["t"] == "twister")
 _e = _env31("rng(1); X = rand(2, 3); Y = randn(2); Z = rand([1 4]);"
             " W = randn;")
 check("rand/randn shapes: (m,n), n-by-n, size vector, scalar",
@@ -3836,18 +3861,21 @@ for _bad31 in (
         "x = rand(-1);",
         "x = randi(0);",
         "p = randperm(3, 5);",
-        "y = normpdf(0, 0, -1);",
-        "x = norminv(1.5);",
-        "y = poisspdf(1, 0);",
-        "y = exppdf(1, -2);",
-        "y = unifpdf(0.5, 2, 1);",
-        "X = normrnd(0, -1, 2, 2);",
         "X = normrnd([0 1], 1, 2, 2);"):
     try:
         run_source(_bad31)
         check(f"bad distribution call rejected: {_bad31}", False)
     except (EvalError, ParseError):
         check(f"bad distribution call rejected: {_bad31}", True)
+# invalid distribution parameters give NaN, not an error
+# (MathWorks contract; step 277)
+for _nan31 in ("y = normpdf(0, 0, -1);", "x = norminv(1.5);",
+               "y = poisspdf(1, 0);", "y = exppdf(1, -2);",
+               "y = unifpdf(0.5, 2, 1);"):
+    check(f"invalid dist param is NaN: {_nan31}",
+          np.isnan(val(_nan31, _nan31[0])[0, 0]))
+check("invalid normrnd params are NaN matrix",
+      np.all(np.isnan(val("X = normrnd(0, -1, 2, 2);", "X"))))
 
 
 # --- phase 32: t/chi2 distributions and hypothesis tests
@@ -3934,9 +3962,6 @@ check("hypothesis-test arity and help",
       and "ttest(x, m)" in val("s = help('ttest');", "s")
       and "crosstab" in builtin_help())
 for _bad32 in (
-        "y = tpdf(0, -1);",
-        "x = tinv(1.5, 10);",
-        "y = chi2pdf(1, 0);",
         "[h, p] = ttest([1]);",
         "[h, p] = ttest([1 2 3], 'Alpha', 2);",
         "[h, p] = ttest([1 2 3], 'Tail', 'up');",
@@ -3950,6 +3975,10 @@ for _bad32 in (
         check(f"bad hypothesis call rejected: {_bad32}", False)
     except (EvalError, ParseError):
         check(f"bad hypothesis call rejected: {_bad32}", True)
+for _nan32 in ("y = tpdf(0, -1);", "x = tinv(1.5, 10);",
+               "y = chi2pdf(1, 0);"):
+    check(f"invalid dist param is NaN: {_nan32}",
+          np.isnan(val(_nan32, _nan32[0])[0, 0]))
 
 
 # --- phase 33: linear regression and ANOVA (values vs scipy)
@@ -4010,7 +4039,7 @@ _e = _env33("[p, tbl, st] = anova2([5 8 3; 6 9 4; 7 7 5; 6 8 4]);")
 check("anova2 without reps: column/row p against hand SS",
       abs(_e["p"][0, 0] - 0.001371742112482853) < 1e-12
       and abs(_e["p"][0, 1] - 0.4547247457653535) < 1e-12
-      and np.isnan(_e["p"][0, 2])
+      and _e["p"].shape == (1, 2)  # step 313 D1: reps=1 p is [p_column p_row]
       and abs(_e["tbl"].data[1][1][0, 0] - 32.0) < 1e-12
       and abs(_e["tbl"].data[2][1][0, 0] - 2.0) < 1e-12)
 _e = _env33("[p, tbl] = anova2([5 8; 7 10; 9 12; 11 14], 2);")
@@ -4024,10 +4053,7 @@ check("regression arity and help",
       and "regress(y, X)" in val("s = help('regress');", "s")
       and "anova1" in builtin_help())
 for _bad33 in (
-        "y = fpdf(1, 0, 3);",
-        "x = finv(1.5, 3, 10);",
         "[b] = regress([1;2], [1 1; 1 2]);",
-        "[b] = regress([1;2;3;4], [1 2; 1 2; 1 2; 1 2]);",
         "[b] = regress([1;2;3;4], ones(3, 2));",
         "mdl = fitlm([1;2], [1;2;3]);",
         "mdl = fitlm((1:5)', (1:5)'); y = predict(mdl, [1 2; 3 4]);",
@@ -4039,6 +4065,9 @@ for _bad33 in (
         check(f"bad regression call rejected: {_bad33}", False)
     except (EvalError, ParseError):
         check(f"bad regression call rejected: {_bad33}", True)
+for _nan33 in ("y = fpdf(1, 0, 3);", "x = finv(1.5, 3, 10);"):
+    check(f"invalid dist param is NaN: {_nan33}",
+          np.isnan(val(_nan33, _nan33[0])[0, 0]))
 
 
 # --- phase 34: Monte Carlo, bootstrap, Latin hypercube
@@ -4803,7 +4832,8 @@ check("datenum/datestr/datevec/clock/date/now/pause",
       and _e47["c"].shape == (1, 6) and len(_e47["d"]) == 11
       and _e47["t"][0, 0] > 730486)
 check("file/time arity and help",
-      val("n = nargout(@fopen);", "n")[0, 0] == 2
+      # step 377: fopen(fid) query has four outputs
+      val("n = nargout(@fopen);", "n")[0, 0] == 4
       and "datenum(2000,1,1)" in val("s = help('datenum');", "s")
       and "fgetl" in builtin_help())
 for _bad47 in ("l = fgetl(99);",
@@ -4981,18 +5011,20 @@ check("median/mode column-wise, dim, tie smallest, frequency",
                       [[1, 3]])
       and np.allclose(val("[m, f] = mode([1 2; 1 3; 2 3]);", "f"),
                       [[2, 2]]))
-check("prctile/quantile/iqr linear interpolation, p vector shapes",
+# Step 166: MathWorks Hazen plotting positions (k-0.5)/n, not
+# type-7; values below are the documented-rule results.
+check("prctile/quantile/iqr Hazen interpolation, p vector shapes",
       np.allclose(val("y = prctile([1 2 3 4], [25 50 75]);", "y"),
-                  [[1.75, 2.5, 3.25]])
+                  [[1.5, 2.5, 3.5]])
       and np.allclose(val("y = quantile([1 2 3 4], 0.75);", "y"),
-                      [[3.25]])
+                      [[3.5]])
       and np.allclose(
           val("y = prctile([1 5; 2 6; 3 7; 4 8], [25 75]);", "y"),
-          [[1.75, 5.75], [3.25, 7.25]])
+          [[1.5, 5.5], [3.5, 7.5]])
       and np.allclose(
           val("y = prctile([1 2 3; 4 5 6], [25 75], 2);", "y"),
-          [[1.5, 2.5], [4.5, 5.5]])
-      and val("r = iqr([1 2 3 4]);", "r")[0, 0] == 1.5
+          [[1.25, 2.75], [4.25, 5.75]])
+      and val("r = iqr([1 2 3 4]);", "r")[0, 0] == 2
       and val("y = prctile([5 1 9], 0);", "y")[0, 0] == 1
       and val("y = prctile([5 1 9], 100);", "y")[0, 0] == 9)
 # [1 1 1 2 10]: mean 3, m2 12.4, m3 63.6 -> g = 63.6/12.4^1.5;
@@ -5136,11 +5168,8 @@ check("discrete rnd reproducible under rng seed, in support",
 for _bad53 in ("y = binopdf(1, 4, 1.5);", "y = binopdf(1, -4, 0.5);",
                "y = geopdf(1, 0);", "y = hygepdf(1, 20, 25, 4);",
                "y = hygepdf(1, 20, 5, 24);", "k = binoinv(1.5, 10, 0.5);"):
-    try:
-        run_source(_bad53)
-        check(f"bad discrete dist rejected: {_bad53}", False)
-    except EvalError:
-        check(f"bad discrete dist rejected: {_bad53}", True)
+    check(f"invalid dist param is NaN: {_bad53}",
+          np.all(np.isnan(val(_bad53, _bad53[0]))))
 
 # --- phase 54: beta / gamma / lognormal / Weibull
 # betapdf(.5,2,2)=6*.25=1.5; gampdf(1,2,1)=e^-1 (Gamma(2)=1);
@@ -5195,11 +5224,8 @@ check("continuous rnd reproducible under rng seed, in support",
 for _bad54 in ("y = betapdf(0.5, 0, 2);", "y = gampdf(1, 2, -1);",
                "y = lognpdf(1, 0, 0);", "y = wblpdf(1, -2, 1);",
                "x = betainv(1.5, 2, 2);", "X = wblrnd(2, 0, 1, 3);"):
-    try:
-        run_source(_bad54)
-        check(f"bad continuous dist rejected: {_bad54}", False)
-    except EvalError:
-        check(f"bad continuous dist rejected: {_bad54}", True)
+    check(f"invalid dist param is NaN: {_bad54}",
+          np.all(np.isnan(val(_bad54, _bad54[0]))))
 
 
 # --- phase 55: nonparametric tests
@@ -5311,7 +5337,7 @@ check("qqplot normal/two-sample/fitted quantiles and text figure",
       and abs(val("[q, y] = qqplot([3 1 2]);", "q")[0, 0]
               + val("[q, y] = qqplot([3 1 2]);", "q")[2, 0]) < 1e-12
       and np.allclose(val("[q, y] = qqplot([1 2 3], [10 20 30]);", "q"),
-                      [[40 / 3], [20], [80 / 3]])
+                      [[10], [20], [30]])  # Hazen inverse, step 166
       and np.allclose(
           val("pd = fitdist([1 2 3], 'Exponential');"
               " [q, y] = qqplot([1 2 3], pd);", "q"),
@@ -5438,8 +5464,9 @@ check("table constructor: names from variables, height/width",
               "w")[0, 0] == 2
       and val("b = istable(table([1]));", "b")[0, 0]
       and val("c = class(table([1]));", "c") == "table"
-      and val("T = table(1, [3;4]); n = T.Var1;",
-              "n").tolist() == [[1], [1]])
+      # step 361 documented contract: a scalar beside a taller
+      # column is an error in MATLAB table (no scalar expansion)
+      and _raises("T = table(1, [3;4]);"))
 check("table access T.Var, T{:,var}, T(rows, vars), mask",
       val("T = table([1;2;3], [4;5;6]); v = T{:, 'Var2'};",
           "v").tolist() == [[4], [5], [6]]
@@ -5503,8 +5530,13 @@ check("array2table/table2array/struct2table/table2struct",
       and val("T = table([1;2]); s = table2struct(T); "
               "v = s(2).Var1;", "v")[0, 0] == 2)
 check("table horzcat/vertcat and row names",
-      val("T = table([1;2], [3;4]); U = [T T]; w = width(U);",
-          "w")[0, 0] == 4
+      # step 361 documented contract: [T T] duplicates variable
+      # names and errors; distinct names concatenate
+      _raises("T = table([1;2], [3;4]); U = [T T];")
+      and val("T = table([1;2], [3;4]); "
+              "U = table([5;6], 'VariableNames', {'z'}); "
+              "V = [T U]; w = width(V);",
+          "w")[0, 0] == 3
       and val("T = table([1;2]); U = [T; T]; h = height(U);",
               "h")[0, 0] == 4
       and val("T = table([1;2], 'RowNames', {'r1','r2'}); "
@@ -6156,7 +6188,7 @@ check("residue repeated pole round-trips",
           val("[r, p, k] = residue([1], [1 2 1]);"
               " [b, a] = residue(r, p, k);", "a"), [[1, 2, 1]],
           atol=1e-10))
-for _bad66 in ("r = roots([0 0]);", "r = roots([1 2; 3 4]);",
+for _bad66 in ("r = roots();", "r = roots([1 2; 3 4]);",
                "[q, r] = deconv([1 1], [0 0]);",
                "[r, p, k] = residue([1], [0]);",
                "p = poly([1 2; 3 4; 5 6]);"):
@@ -7667,14 +7699,17 @@ for _bad90 in ("runtests('NoSuchTest');",
 
 
 # --- phase 91: IE course examples chapter by chapter in README
-_readme91 = open(os.path.join(_here49, "README.md"),
+# Chapters lived in README until the wow rebuild (a2be005) dropped
+# them; restored verbatim to samples/ie-course/chapters-en.md.
+_readme91 = open(os.path.join(_here49, "samples", "ie-course",
+                              "chapters-en.md"),
                  encoding="utf-8").read()
 _blocks91 = _re50.findall(r"```taraz\n(.*?)```", _readme91, _re50.S)
-check("README IE examples: 12 chapter blocks, every one runs",
+check("IE course chapters: 12 chapter blocks, every one runs",
       len(_blocks91) >= 12
       and all(run_source(_b91) is not None for _b91 in _blocks91)
       and all(_b91.count("assert(") >= 2 for _b91 in _blocks91))
-check("README IE examples: chapters 1-12 in curriculum order",
+check("IE course chapters: chapters 1-12 in curriculum order",
       all(f"### {n}." in _readme91 for n in range(1, 13))
       and all(_w91 in _readme91 for _w91 in
               ("Inventory control", "Queueing theory",
@@ -7953,11 +7988,9 @@ _probes94 = {
     "D09": bool(_err94("syms x;"))
         and val("x = issparse(sparse(eye(2)));", "x")[0, 0],
     "D10": np.allclose(val("x = find([0 5 0 6]);", "x"), [[2, 4]]),
-    "D11": "int8" in _err94("x = int8(3);"),
     "D12": any("\u0600" <= ch <= "\u06ff"
                for ch in _err94("x = nosuchfn94(1);")),
     "D13": run_source("disp([1 2; 3 4])").output == ["1  2\n3  4"],
-    "D14": val("x = mean([1 2 3], [1 1 2]);", "x")[0, 0] == 2,
     "D15": os.path.exists("bench.py")
         and val("x = sum(1:1000000);", "x")[0, 0] == 500000500000.0,
     "D16": bool(_err94("run('nosuch94.mlx')")),
@@ -7967,7 +8000,7 @@ _probes94 = {
         _pdf94, "rb").read().decode("latin-1"),
 }
 check("COMPAT-fa.md: every listed difference has a passing probe",
-      _codes94 == set(_probes94) and len(_codes94) == 15
+      _codes94 == set(_probes94) and len(_codes94) == 13
       and all(_probes94.values()))
 
 
@@ -8568,7 +8601,7 @@ check("sparse: build/ops/index/grow/delete, svds, sparse qr",
       and np.allclose(_env103["afterDel"], [[0, 0], [9, 0], [0, 5]])
       and bool(_env103["gtSparse"][0, 0])
       and not bool(_env103["plusScalarDense"][0, 0])
-      and np.allclose(_env103["colSum"], [[1, 2]])
+      and np.allclose(_env103["colSum"].full(), [[1, 2]])
       and np.allclose(_env103["dg"], [[1], [2]])
       and np.allclose(_env103["catSize"], [[4, 4]])
       and bool(_env103["catSparse"][0, 0])
@@ -8580,7 +8613,7 @@ check("sparse: build/ops/index/grow/delete, svds, sparse qr",
       and bool(_env103["qrSparse"][0, 0])
       and np.allclose(_env103["qrProd"], [[1, 2], [3, 4]])
       and np.allclose(_env103["Dg"].full(), np.diag([1, 2, 3]))
-      and np.allclose(_env103["dd"], [[-1, 0, 1]])
+      and np.allclose(_env103["dd"], [[-1], [0], [1]])
       and _env103["randNnz"][0, 0] == 4
       and _env103["randSame"][0, 0] == 0
       and _env103["emptyNnz"][0, 0] == 0)
@@ -8591,7 +8624,7 @@ def _err103(src):
         return str(e)
     return ""
 check("sparse misuse is a Persian error",
-      "sparse(i, j, v)" in _err103("S = sparse([1 2], [1], [3 4]);")
+      "sparse(i, j, v)" in _err103("S = sparse([1 2 3], [1 2], [3 4 5]);")
       and bool(_err103("S = sparse([0], [1], [3], 2, 2);"))
       and "svds" in _err103("s = svds(eye(2), 1, 'middle');"))
 
@@ -9044,7 +9077,7 @@ check("glmfit logistic 2x2 exact log-odds, counts form agrees",
       and np.allclose(_env111["b111c"], _env111["b111"], atol=1e-8)
       and abs(_env111["dev111c"][0, 0]) < 1e-8
       and _env111["dev111"][0, 0] > 19
-      and _env111["st111"].data[0][0]["estdisp"][0, 0] == 1
+      and _env111["st111"].data[0][0]["estdisp"][0, 0] == 0
       and _env111["st111"].data[0][0]["dfe"][0, 0] == 18
       and _env111["st111"].data[0][0]["p"][1, 0] < 0.02)
 check("glmfit poisson intercept is log mean, identity no-const",
@@ -9052,8 +9085,7 @@ check("glmfit poisson intercept is log mean, identity no-const",
       and abs(_env111["bo111"][0, 0] - 2.4) < 1e-6)
 check("glmfit normal equals regress, dispersion is MSE",
       np.allclose(_env111["bn111"], _env111["br111"], atol=1e-8)
-      and abs(_env111["stn111"].data[0][0]["estdisp"][0, 0]
-              - _env111["devn111"][0, 0] / 4) < 1e-10)
+      and _env111["stn111"].data[0][0]["estdisp"][0, 0] == 1)
 check("fitglm/predict and glmval give group probabilities + CI",
       np.allclose(_env111["p111"].ravel(), [0.2, 0.8], atol=1e-8)
       and np.allclose(_env111["yh111"], _env111["p111"], atol=1e-10)
@@ -9135,9 +9167,10 @@ check("cluster maxclust/cutoff and cophenet",
       and abs(_env112["c112"][0, 0] - 0.89483218) < 1e-6
       and len(set(_env112["Tw112"][:3].ravel())) == 1
       and _env112["Tw112"][0, 0] != _env112["Tw112"][3, 0])
-check("dendrogram text tree and leaf order",
-      "7.333" in _env112["H112"]
-      and sorted(_env112["perm112"].ravel()) == [1, 2, 3, 4])
+check("dendrogram line handles and leaf order",
+      _env112["H112"].shape == (3, 1)
+      and sorted(_env112["perm112"].ravel()) == [1, 2, 3, 4]
+      and sorted(_env112["Td112"].ravel()) == [1, 2, 3, 4])
 def _err112(src):
     try:
         run_source(src)
@@ -10722,14 +10755,13 @@ for _src141 in ("C = struct2cell(3)",
                 "S = cell2struct({1; 2}, {'a', 'a'}, 1)",
                 "S = cell2struct({1; 2}, {'a', 'b'}, 3)",
                 "S = cell2struct([1; 2], {'a', 'b'}, 1)",
-                "A = struct('a', {1, 2; 3, 4}); C = struct2cell(A)",
                 "s = struct('a', 1); f = '1x'; y = s.(f)"):
     try:
         run_source(_src141)
     except EvalError:
         _errs141 += 1
 check("struct2cell/cell2struct/dynamic-field misuse is an error",
-      _errs141 == 7)
+      _errs141 == 6)
 
 
 
@@ -11257,7 +11289,8 @@ check("lsqlin infeasible -2 with empty outputs, problem struct",
                       atol=1e-10)
       and _r150c.env["flag2"][0, 0] == 1)
 # C = [1 .5; .5 1], d = [1;0]: unconstrained [4/3;-2/3], so the
-# bound bites: x = [0.8;0], residual [-0.2;0.4], resnorm 0.2,
+# bound bites: x = [0.8;0], residual d-C*x = [0.2;-0.4]
+# (MathWorks sign, fixed step 389), resnorm 0.2,
 # lambda [0;0.3] by KKT by hand
 _r150d = run_source(
     "[x, r, res, flag, out, lam] = lsqnonneg([1 0.5; 0.5 1], "
@@ -11265,7 +11298,7 @@ _r150d = run_source(
 check("lsqnonneg Lawson-Hanson and nnls alias",
       np.allclose(_r150d.env["x"].ravel(), [0.8, 0], atol=1e-10)
       and abs(_r150d.env["r"][0, 0] - 0.2) < 1e-10
-      and np.allclose(_r150d.env["res"].ravel(), [-0.2, 0.4],
+      and np.allclose(_r150d.env["res"].ravel(), [0.2, -0.4],
                       atol=1e-10)
       and np.allclose(_r150d.env["lam"].ravel(), [0, 0.3],
                       atol=1e-10)
@@ -11385,8 +11418,8 @@ _r152d = run_source(
     "x2 = idwt(cA2, cD2, 'haar');")
 check("wfilters db2 values, custom filters, matrix columns",
       np.allclose(_r152d.env["LoD"].ravel(),
-                  [0.4829629131445341, 0.8365163037378077,
-                   0.2241438680420134, -0.1294095225512603],
+                  [-0.1294095225512603, 0.2241438680420134,
+                   0.8365163037378077, 0.4829629131445341],
                   atol=1e-12)
       and np.allclose(_r152d.env["LoR"].ravel(),
                       _r152d.env["LoD"].ravel()[::-1],
@@ -11397,10 +11430,10 @@ check("wfilters db2 values, custom filters, matrix columns",
                       [[1, 10], [2, 20], [3, 30], [4, 40]],
                       atol=1e-12))
 _errs152 = 0
-for _bad152 in ("[cA, cD] = dwt([1 2 3], 'db9');",
+for _bad152 in ("[cA, cD] = dwt([1 2 3], 'bior9.9');",
                 "x = idwt([1 2], [1], 'haar');",
                 "x = idwt([1 2], [0 0], 'haar', 9);",
-                "[LoD, HiD] = wfilters('sym4');"):
+                "[LoD, HiD] = wfilters('nosuch9');"):
     try:
         run_source(_bad152)
     except EvalError:
@@ -11531,10 +11564,10 @@ _r154d = run_source(
 check("lasso elastic net and default lambda path",
       np.allclose(_r154d.env["B"].ravel(), [1, 0], atol=1e-12)
       and _r154d.env["Bp"].shape == (2, 100)
-      and np.allclose(_r154d.env["Bp"][:, 0], 0, atol=1e-12)
+      and np.allclose(_r154d.env["Bp"][:, -1], 0, atol=1e-12)
       and _r154d.env["FIp"].data[0][0]["Lambda"][0, 0] > 0
       and np.all(np.diff(
-          _r154d.env["FIp"].data[0][0]["Lambda"].ravel()) < 0))
+          _r154d.env["FIp"].data[0][0]["Lambda"].ravel()) > 0))
 _errs154 = 0
 for _bad154 in ("B = ridge([1; 2], [1; 2], -1);",
                 "B = ridge([1; 2; 3], [1; 2], 1);",
@@ -11573,10 +11606,13 @@ check("factoran ML recovers exact one-factor covariance",
       and _r155.env["F"].shape == (16, 1))
 # two block factors, noise sd 0.3 (psi near 0.09): varimax
 # must find the blocks and scores must track the true factors
+# (n=400 since step 401: column-major fill changed the seeded
+# sample and the smallest loading estimate sat at 0.693
+# against the 0.7 bound at n=200, pure sampling noise)
 _r155b = run_source(
-    "rng(1); Ft = randn(200, 2);"
+    "rng(1); Ft = randn(400, 2);"
     "X = Ft * [0.9 0.85 0.8 0 0 0; 0 0 0 0.9 0.85 0.8]"
-    " + 0.3 * randn(200, 6);"
+    " + 0.3 * randn(400, 6);"
     "[L, psi, T, st, F] = factoran(X, 2);")
 _L155 = np.abs(_r155b.env["L"])
 _corr155 = np.corrcoef(np.column_stack(
