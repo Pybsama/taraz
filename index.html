@@ -3,31 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taraz — تراز</title>
-<meta name="description" content="Taraz: a free MATLAB-like numerical computing environment with an Industrial Engineering toolbox built in.">
+<title>Taraz — تراز | MATLAB syntax, Industrial Engineering brain</title>
+<meta name="description" content="Taraz is a free, open-source numerical language with MATLAB-like syntax and a full Industrial Engineering toolbox built in. 6,481 builtins, 1,864 core tests, MIT licensed.">
 <style>
-body{font-family:system-ui,sans-serif;max-width:44rem;margin:3rem auto;padding:0 1rem;line-height:1.6;color:#111;background:#fff}
-code,pre{font-family:ui-monospace,monospace;background:#f4f4f4}
-pre{padding:1rem;overflow-x:auto}
-h1{font-size:2.2rem;margin-bottom:.2rem}
-.fa{direction:rtl;text-align:right}
+:root{
+  --ink:#16130e; --muted:#4d463a; --bg:#faf7f0; --card:#ffffff;
+  --line:#ddd3c0; --accent:#9a5b00; --accent-ink:#ffffff;
+  --code-bg:#1c1913; --code-ink:#f5efe2; --ok:#1d6b3c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header{padding:3.5rem 0 2rem;text-align:center}
+header img.logo{width:96px;height:96px}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:.6rem 0 .2rem;letter-spacing:-.02em}
+.tag{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--muted);margin:.2rem auto 1.4rem;max-width:40rem}
+.install{display:inline-block;background:var(--code-bg);color:var(--code-ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;
+  padding:.8rem 1.4rem;border-radius:.6rem}
+.cta{margin-top:1.4rem;display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.cta a{text-decoration:none;font-weight:600;padding:.7rem 1.3rem;border-radius:.6rem;
+  border:2px solid var(--accent)}
+.cta a.primary{background:var(--accent);color:var(--accent-ink)}
+.cta a.ghost{color:var(--accent);background:var(--card)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));
+  gap:.8rem;margin:2.2rem 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:.8rem;
+  padding:1rem;text-align:center}
+.kpi b{display:block;font-size:1.7rem;line-height:1.15}
+.kpi span{color:var(--muted);font-size:.92rem}
+section{padding:1.6rem 0}
+h2{font-size:1.55rem;margin:0 0 .8rem;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem}
+.card h3{margin:.1rem 0 .4rem;font-size:1.05rem}
+.card p{margin:0;color:var(--muted)}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:.8rem;
+  padding:1.1rem 1.2rem;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;
+  font-size:.95rem;line-height:1.55}
+table{width:100%;border-collapse:collapse;background:var(--card);
+  border:1px solid var(--line);border-radius:.8rem;overflow:hidden}
+th,td{padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f1e9d8}
+tr:last-child td{border-bottom:none}
+.ok{color:var(--ok);font-weight:700}
+.road li{margin:.45rem 0}
+.fa{direction:rtl;text-align:right;font-size:1.05rem}
+footer{border-top:1px solid var(--line);margin-top:2.5rem;padding:1.6rem 0 2.4rem;
+  color:var(--muted);text-align:center}
+footer a{color:var(--accent);font-weight:600}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:480px){header{padding-top:2.2rem}.install{font-size:.95rem}}
 </style>
 </head>
 <body>
-<h1>Taraz <span lang="fa">تراز</span></h1>
-<p>A free, open-source numerical computing environment with MATLAB-like
-syntax — matrix-first, 1-based indexing — and an Industrial Engineering /
-Operations Research toolbox built in, not sold separately.</p>
-<pre>A = [1 2; 3 4];
-disp(inv(A))
+<div class="wrap">
+<header>
+  <img class="logo" src="assets/logo.svg" alt="Taraz logo">
+  <h1>Taraz <span lang="fa">تراز</span></h1>
+  <p class="tag">Write MATLAB. Get an Industrial Engineering toolbox for
+  free. Compile hot loops to native code.</p>
+  <div class="install">pip install taraz-ie</div>
+  <div class="cta">
+    <a class="primary" href="https://github.com/alirvzv/taraz">Source on GitHub</a>
+    <a class="ghost" href="https://pypi.org/project/taraz-ie/">PyPI package</a>
+    <a class="ghost" href="https://github.com/alirvzv/taraz/blob/main/CONTRIBUTING.md">Contribute</a>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>6,481</b><span>built-in functions, each with help and a runnable example</span></div>
+    <div class="kpi"><b>1,864</b><span>core tests passing</span></div>
+    <div class="kpi"><b>58 / 58</b><span>NIST StRD reference datasets</span></div>
+    <div class="kpi"><b>≈400×</b><span>compiled hot loop vs GNU Octave, measured</span></div>
+  </div>
+</header>
 
-[Q, TC] = eoq(10000, 50, 2);   % economic order quantity
-r = mm1(8, 10);                % M/M/1 queue
-help eoq</pre>
-<p>Status: pre-alpha, heavily tested, not yet a drop-in MATLAB replacement.</p>
-<p><a href="https://github.com/alirvzv/alirvzv.github.io/tree/main/taraz">Source code</a> ·
-<a href="README-fa.md">فارسی</a></p>
-<p class="fa" lang="fa">تراز محیط محاسبات عددی آزاد با نحو شبیه متلب و جعبه‌ابزار
-مهندسی صنایع داخلی است.</p>
+<section>
+  <h2>Why Taraz</h2>
+  <div class="grid">
+    <div class="card"><h3>You already know the syntax</h3>
+      <p>MATLAB-style, matrix-first, 1-based indexing. Course scripts and
+      habits carry over — no relearning, no translation layer.</p></div>
+    <div class="card"><h3>The IE toolbox is built in, not sold</h3>
+      <p>EOQ and inventory, queueing, CPM/PERT, scheduling, facility
+      location, SPC, simulation — one function call away, free, where
+      MATLAB sells them as separate toolboxes.</p></div>
+    <div class="card"><h3>Hot loops compile</h3>
+      <p><code>taraz build</code> turns the numeric subset of your script
+      into a standalone native binary. The measured hot loop runs
+      ≈400× faster than Octave on the same script.</p></div>
+    <div class="card"><h3>Free, for students first</h3>
+      <p>Open source under the MIT license. One install, zero license
+      servers — that is the point.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Sixty seconds of Taraz</h2>
+<pre>A = [1 2; 3 4];
+disp(inv(A))                    % -2  1 / 1.5  -0.5
+
+Q = eoq(10000, 50, 2);          % economic order quantity → 707.107
+r = mm1(8, 10);                 % M/M/1 queue → [0.8  4  3.2  0.5  0.4]
+x = linprog([-3;-5], [1 0; 0 2; 3 2], [4; 12; 18]);
+disp(x')                        % LP optimum → 2  6
+
+help eoq                        % help with a runnable example, for all 6,481 builtins</pre>
+</section>
+
+<section>
+  <h2>Proof, not promises</h2>
+  <table>
+    <tr><th>Measure</th><th>Result</th></tr>
+    <tr><td>Built-in functions</td><td class="ok">6,481</td></tr>
+    <tr><td>Core test suite</td><td class="ok">1,864 passing</td></tr>
+    <tr><td>NIST StRD reference datasets</td><td class="ok">58 / 58</td></tr>
+    <tr><td>External real-world scripts</td><td class="ok">141 / 141 passing</td></tr>
+    <tr><td>Matrix multiply 500×500 vs Octave 8.4</td><td>0.198 s vs 0.199 s — level</td></tr>
+    <tr><td>FFT 1M points vs Octave 8.4</td><td>0.161 s vs 0.029 s — behind, owned, on the roadmap</td></tr>
+  </table>
+  <p>Taraz is broad and heavily tested, not yet a drop-in MATLAB
+  replacement. Known differences are documented and pinned by tests in
+  the repository.</p>
+</section>
+
+<section>
+  <h2>Roadmap</h2>
+  <ul class="road">
+    <li><b>X — close the measured gaps.</b> FFT fast path and wider AOT
+    coverage, so more of a real script compiles instead of interprets.</li>
+    <li><b>Y — switch the engine to Rust.</b> The language and its
+    1,864-test core stay; the interpreter core becomes a compiled engine.</li>
+    <li><b>Z — standalone distribution.</b> Single-binary releases for
+    Windows, macOS and Linux, installed like an app.</li>
+    <li><b>First external users.</b> Every real script that fails becomes
+    a permanent test.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Contribute in minutes</h2>
+  <p>Pick a <a href="https://github.com/alirvzv/taraz/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">good
+  first issue</a>, make the change, run <code>python3 test_mr.py</code>,
+  open a pull request. A solved course workflow with an independent
+  witness script is a perfect first contribution —
+  <a href="https://github.com/alirvzv/taraz/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
+  walks the whole path.</p>
+  <p class="fa" lang="fa">تراز محیط محاسبات عددی آزاد با نحو شبیه متلب و
+  جعبه‌ابزار مهندسی صنایع داخلی است؛ رایگان و متن‌باز، برای دانشجوها.</p>
+</section>
+
+<footer>
+  Taraz is free and open source under the
+  <a href="https://github.com/alirvzv/taraz/blob/main/LICENSE">MIT License</a>.
+  Copyright Alireza Bozorgi.<br>
+  <a href="https://github.com/alirvzv/taraz">GitHub</a> ·
+  <a href="https://pypi.org/project/taraz-ie/">PyPI</a> ·
+  <a href="README-fa.md">فارسی</a>
+</footer>
+</div>
 </body>
 </html>
